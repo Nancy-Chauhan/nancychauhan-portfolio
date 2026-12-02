@@ -120,6 +120,7 @@ const fmt = (date: Date) => date.toLocaleDateString("en-US", { month: "short", y
   .lead-content p { margin-top: 0.6rem; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.55; }
   .post-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 2px solid var(--pixel-ink); }
   .post-list li { flex: 1; display: flex; border-bottom: 2px dashed color-mix(in srgb, var(--pixel-ink) 35%, transparent); }
+  .post-list li:last-child { border-bottom: 0; }
   .post-row { position: relative; display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 0.35rem; padding: 1.15rem 2.5rem 1.15rem 0.25rem; color: var(--pixel-ink); }
   .post-row-title { font-family: var(--pixel-font); font-size: 1rem; font-weight: 700; line-height: 1.35; transition: color 0.15s; }
   .post-row-tags { color: var(--text-muted); font-family: var(--font-mono, monospace); font-size: 0.75rem; white-space: pre; }
