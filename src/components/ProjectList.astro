@@ -1,8 +1,9 @@
 ---
 // Project rows (homepage "Products & Tools" and /projects): name, tagline, AI concepts + one language, arrow.
 import type { CollectionEntry } from "astro:content";
-interface Props { projects: CollectionEntry<"projects">[] }
-const { projects } = Astro.props;
+interface Props { projects: CollectionEntry<"projects">[]; compact?: boolean }
+// compact (homepage): one concept tag per row; full (/projects): concepts + one language.
+const { projects, compact = false } = Astro.props;
 ---
 
 <ol class="project-list card-brutal">
@@ -15,10 +16,10 @@ const { projects } = Astro.props;
           <span class="project-tagline">{project.data.tagline}</span>
         </span>
         <span class="project-stack">
-          {project.data.aiConcepts.map((concept) => (
+          {project.data.aiConcepts.slice(0, compact ? 1 : undefined).map((concept) => (
             <span class="project-chip">{concept}</span>
           ))}
-          {project.data.techStack.filter((t) => !/claude|openai|anthropic|plugin|api\b/i.test(t)).slice(0, 1).map((tech) => <span class="project-chip">{tech}</span>)}
+          {!compact && project.data.techStack.filter((t) => !/claude|openai|anthropic|plugin|api\b/i.test(t)).slice(0, 1).map((tech) => <span class="project-chip">{tech}</span>)}
         </span>
         <span class="project-arrow" aria-hidden="true">→</span>
       </a>
