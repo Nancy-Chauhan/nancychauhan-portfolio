@@ -4,7 +4,7 @@ import { featureArt } from "../../lib/pixel-art";
 
 const features = [
   { icon: "product", title: "Product Thinking", description: "User research, roadmaps, and shipping ideas that stick.", bg: "#ede9fe", accent: "#7557d9" },
-  { icon: "ai", title: "All Things AI", description: "LLMs, agents, MCP, RAG, and evals.", bg: "#dbeafe", accent: "#438bd1" },
+  { icon: "ai", title: "All Things AI", description: "Building, evaluating, and securing AI agents in production.", bg: "#dbeafe", accent: "#438bd1" },
   { icon: "security", title: "Security", description: "Breaking systems to build them better.", bg: "#fce7f3", accent: "#e94b91" },
   { icon: "opensource", title: "Open Source", description: "Women in Cloud Native Founder · GSoC · K8s Release Team", bg: "#d1fae5", accent: "#2ea36e" },
 ];
@@ -12,43 +12,56 @@ const features = [
 
 <section>
   <div class="mb-10 animate-on-scroll">
-    <h2 class="text-3xl md:text-4xl font-extrabold font-sans tracking-tight mb-2">
-      What I Build & Ship
+    <h2 class="text-3xl md:text-4xl font-extrabold font-sans tracking-tight mb-3">
+      <span class="section-heading">What I Build & Ship</span>
     </h2>
     <p class="text-lg text-[var(--color-stone-500)] font-sans">
       Product, AI, security, and open source.
     </p>
   </div>
 
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
-    {features.map((feature, index) => (
-      <div class={`animate-on-scroll stagger-${index + 1} card-brutal overflow-hidden flex flex-col h-full`}>
-        <div
-          class="feature-visual aspect-[4/3] overflow-hidden border-b-2 border-[var(--color-stone-800)]"
-          style={`--feature-bg:${feature.bg};--feature-accent:${feature.accent};`}
-          aria-hidden="true"
-        >
-          <PixelArt rows={featureArt[feature.icon]} />
-        </div>
-        <div class="p-3 md:p-5 flex-1">
-          <h3 class="text-sm md:text-base font-bold font-sans text-[var(--color-stone-900)] mb-0.5 md:mb-1">{feature.title}</h3>
-          <p class="text-xs md:text-sm text-[var(--color-stone-500)] font-sans leading-relaxed">{feature.description}</p>
-        </div>
-      </div>
+  <ul class="skill-strip card-brutal animate-on-scroll">
+    {features.map((feature, i) => (
+      <li class="skill" style="--feature-accent: var(--pixel-purple);">
+        <span class="skill-head">
+          <span class="skill-icon" aria-hidden="true"><PixelArt rows={featureArt[feature.icon]} /></span>
+          <span class="skill-num" aria-hidden="true">0{i + 1}</span>
+        </span>
+        <h3 class="skill-title">{feature.title}</h3>
+        <p class="skill-desc">{feature.description}</p>
+      </li>
     ))}
-  </div>
+  </ul>
 </section>
 
 <style>
-  .feature-visual {
-    position: relative;
-    display: grid;
-    place-items: center;
-    background: var(--feature-bg);
-    background-image:
-      linear-gradient(color-mix(in srgb, var(--feature-accent) 7%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--feature-accent) 7%, transparent) 1px, transparent 1px);
-    background-size: 20px 20px;
+  .skill-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; overflow: hidden; }
+  .skill {
+    position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: 1.6rem 1.5rem 1.6rem;
+    transition: background 0.15s;
   }
-  .feature-visual :global(.pixel-art) { width: 100%; height: 100%; padding: 0.75rem; }
+  .skill:hover { background: var(--bg-subtle); }
+  .skill + .skill { border-left: 2px solid var(--pixel-ink); }
+  .skill-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.6rem; }
+  .skill-icon {
+    display: block; width: 5.25rem; aspect-ratio: 4 / 3; overflow: hidden;
+    border: 2px solid var(--pixel-ink); background: var(--pixel-paper); box-shadow: 3px 3px 0 var(--pixel-shadow);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .skill:hover .skill-icon { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pixel-shadow); }
+  .skill-icon :global(.pixel-art) { display: block; width: 100%; height: 100%; }
+  .skill-num { color: var(--text-muted); font-family: var(--pixel-font); font-size: 0.8rem; font-weight: 700; }
+  .skill-title { color: var(--text-primary); font-size: 1.1rem; font-weight: 800; line-height: 1.3; }
+  .skill-desc { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .skill-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skill:nth-child(3) { border-left: 0; }
+    .skill:nth-child(n + 3) { border-top: 2px solid var(--pixel-ink); }
+  }
+  @media (max-width: 480px) {
+    .skill { padding: 1.1rem 1rem 1.2rem; }
+    .skill-icon { width: 4rem; }
+    .skill-title { font-size: 0.95rem; }
+    .skill-desc { font-size: 0.82rem; }
+  }
 </style>

@@ -6,6 +6,9 @@ github: "https://github.com/LuD1161/agentjail"
 demo: "https://agentjail.io/"
 featured: false
 order: 0
+aiConcepts:
+  - Coding-agent guardrails
+  - Policy enforcement
 techStack:
   - Go
   - Open Policy Agent

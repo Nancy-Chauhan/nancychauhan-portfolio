@@ -6,6 +6,9 @@ featured: true
 order: 1
 github: "https://github.com/Nancy-Chauhan/preflight"
 image: "/projects/preflight-overview.png"
+aiConcepts:
+  - Coding-agent plugin
+  - Agentic code analysis
 techStack:
   - Claude Code Plugin
   - TypeScript

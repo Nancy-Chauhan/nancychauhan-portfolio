@@ -1,116 +1,8 @@
 ---
-const testimonials = [
-  {
-    quote: "Nancy is great. Her technical chops are great, and she excels at communication. She rolls with the punches in a fast-changing startup and works incredibly hard. She's particularly good at in-person events where her ability to adapt quickly makes her able to carry on a productive conversation no matter what angle someone brings to the interaction.",
-    name: "Laurie Voss",
-    title: "Head of DevRel at Kaggle, part of Google DeepMind · Co-founder of npm",
-    img: "/logos/laurie.jpeg",
-  },
-  {
-    quote: "Nancy is an incredible dev advocate with deep technical skills. She is versatile and able to adjust to changing priorities, and does so with thoughtfulness and minimal supervision. For example, she was tasked with running a webinar program, and was able to bring together all the stakeholders across the company, work with marketing on building and running the series, then connected with internal and external people to present content. This work had a noticeable uptick in YouTube views for the team, and built the foundations for a program that is slowly growing. She is highly skilled in AI engineering and evals, working on hard problems and building in depth content around it. She is also very good at working with customers, as demonstrated by her ability to be dropped into a conference and give high quality customer demos of newly released features despite only having seen them the day before. Nancy is an asset to any dev rel team, and someone I'm very happy to work with.",
-    name: "Jim Bennett",
-    title: "Principal DevX Engineer at Arize AI · Microsoft MVP",
-    img: "/logos/jim.jpeg",
-  },
-  {
-    quote: "Nancy makes an immediate impact through her positive attitude, strong work ethic, and ability to quickly grasp complex domains. She excels at turning challenging topics into clear, actionable insights. Any team would be fortunate to have her.",
-    name: "Dan Mattox",
-    title: "Director of Engineering, Qualcomm",
-    img: "/logos/dan.jpeg",
-  },
-  {
-    quote: "She worked in the relatively new DevRel team at Gitpod, where she delivered some incredible projects including the launch of our community-curated templates (gitpod-samples), wrote a number of high-quality technical blog posts, and built meaningful relationships with our partners. I've known Nancy to be reliable with high attention to detail in everything she creates, she's a real team player and is a joy to collaborate with. She has so much potential to be even better, and I'm excited to continue to watch her career grow! 🌱 Best of luck in the future, Nancy - I hope we can cross paths again.",
-    name: "Pauline P. Narvas",
-    title: "Developer Experience at OpenAI, prev Vercel",
-    img: "/logos/pauline.jpeg",
-  },
-  {
-    quote: "She is very skilled technically and a good communicator too, these strengths do not always come together :) The technical articles she worked on were really well written and always valuable content. I really appreciated her approach and execution.",
-    name: "Julia Leyton",
-    title: "CSM Automation Architect, IBM",
-    img: "/logos/julia.jpeg",
-  },
-  {
-    quote: "Nancy is an enthusiastic person. She conducted and participated in lot of meetups and online conferences. She has a great knowledge blog which covers some hard technology problems she solved at grofers.",
-    name: "Devika Razdan",
-    title: "Design Product Tech @ LXME",
-    img: "/logos/devika.jpeg",
-  },
-  {
-    quote: "What I really liked about her is her all-around skill. She never backs down from any challenge and has experience in DevOps and Backend - a Jack of all trades. She impressed everyone with her sheer dedication to work.",
-    name: "Avinash Jain",
-    title: "Security @ Quince | Ex-Microsoft",
-    img: "/logos/avinash.jpeg",
-  },
-  {
-    quote: "Nancy has great enthusiasm in everything she does. She supercharged the content initiatives at Gitpod and empowered others. She is highly creative, technical, collaborative, humble and knows her craft. She's also into open-source, so that's a plus :)",
-    name: "Aminur Rahman",
-    title: "Community Engineer, Gitpod",
-    img: "/logos/aminur.jpeg",
-  },
-  {
-    quote: "Nancy proved she had the technical skills to pull off a project requiring skills from digital design to software development to DevOps. She was also excellent in communicating and documenting her progress. A combination of skills hard to find even among people with much longer experience.",
-    name: "Olof Kindgren",
-    title: "Engineer and Actor at Qamcom",
-    img: "/logos/olof.jpeg",
-  },
-  {
-    quote: "Nancy was working on CI pipelines for the OpenRISC project during her GSoC. The project was a success - all major goals achieved within the timeframe, and code quality was compliant with standards. It was adopted by several open hardware projects including OpenRISC.",
-    name: "Oleg Nenashev",
-    title: "FOSS Maintainer, CNCF/CDF Ambassador, PhD",
-    img: "/logos/oleg.png",
-  },
-  {
-    quote: "Nancy makes an immediate impact through her positive attitude, strong work ethic, and ability to quickly grasp complex domains. She excels at turning challenging topics into clear, actionable insights. Any team would be fortunate to have her.",
-    name: "Ashish Dubey",
-    title: "Engineering Lead",
-    img: "/logos/ashish.jpeg",
-  },
-  {
-    quote: "I had the pleasure of working directly with Nancy on the same team. Nancy's standout quality is her remarkable ability to rapidly grasp complex new domains. Particularly evident in her quick mastery of our GPU platform products she worked in Exostellar. She didn't just learn, she approached it with impressive creativity to find efficient paths to understanding. Beyond her technical aptitude, Nancy brings significant influence from the CNCF community. This perspective and her network are invaluable assets for any product operating in the cloud-native space. Any organization would be incredibly fortunate to have Nancy on their team. She delivers tangible benefits and elevates the work around her.",
-    name: "Zain Malik",
-    title: "Senior Staff Engineer, Qualcomm",
-    img: "/logos/zain.jpeg",
-  },
-  {
-    quote: "She was a standout from day one. Sharp, full of proactive energy, and brought a ton of momentum to every project. Nancy is incredibly well connected in the Kubernetes space and brings both technical insight and strong communication skills to the table.",
-    name: "Nick Cox",
-    title: "VP of Products, Exostellar",
-    img: "/logos/nick.jpeg",
-  },
-  {
-    quote: "Her contributions, especially through engaging videos and well-organized meetups, significantly elevated our outreach and community engagement. Nancy's collaborative spirit, openness to feedback, and friendly demeanor make her a joy to work with.",
-    name: "Anca Ghenade",
-    title: "Customer Education Engineer @ Postman | AWS Community Builder",
-    img: "/logos/anca.jpeg",
-  },
-  {
-    quote: "Nancy joined the Developer Relations & Design Team at LocalStack at an early stage and quickly ramped up efforts in developer education, developer experience, documentation, partnerships, and more. She was instrumental in launching LocalStack Academy, taking it from a rough idea to production while producing high-quality content that served our customers and users better. We also worked together to organize various in-person and virtual meetups, with over 1,000 RSVPs, built relationships with technical partners through case studies and videos, and supported the wider open-source community in collaboration with Engineering and GTM. From my perspective, Nancy has been someone I can always count on. Her attention to detail is remarkable, and she brings a great degree of creativity and passion to the table. Throughout this experience, Nancy has been authentic, empathetic, open to feedback, and has an infectious personality. It was a pleasure working with her, and I'm sure Nancy's work will make a strong impact wherever she goes next!",
-    name: "Harsh Mishra",
-    title: "Engineer @ LocalStack",
-    img: "/logos/harsh.jpeg",
-  },
-  {
-    quote: "Nancy is really diligent and sincere. Her willingness to take initiatives and make sure all her teammates work harmoniously is commendable. She will be an asset to every company or organization she works for.",
-    name: "Manaswini Das",
-    title: "Software Engineer at Red Hat",
-    img: "/logos/manaswini.jpeg",
-  },
-  {
-    quote: "She consistently gave 100 percent effort and played a significant role in ensuring we completed many projects with perfection & keen details. She had a knack for keeping everyone calm and productive during intense crunch periods. Any team would be lucky to have Nancy.",
-    name: "Siddhant Khare",
-    title: "Engineer @ Okta",
-    img: "/logos/siddhant.jpeg",
-  },
-  {
-    quote: "Her passion was evident in the conduct of her coding workshop for young girls in our Udayan Shalini Fellowship Programme. Clear headed, confident and articulate, she was able to inspire them to pursue a career in Coding.",
-    name: "Kiran Modi",
-    title: "Founder, Udayan Care, an NGO",
-    img: "/logos/kiran.jpeg",
-  },
-];
+import { testimonials, featuredNames } from "../../data/testimonials";
+import FeaturedQuotes from "../FeaturedQuotes.astro";
 
-const visibleTestimonials = testimonials;
+const visibleTestimonials = testimonials.filter((t) => !featuredNames.has(t.name));
 ---
 
 <section>
@@ -124,28 +16,29 @@ const visibleTestimonials = testimonials;
           From colleagues, mentors, and collaborators.
         </p>
       </div>
-      <div class="hidden sm:flex items-center gap-2 shrink-0">
-        <button
-          id="testimonial-prev"
-          type="button"
-          class="inline-flex items-center justify-center w-10 h-10 border-2 border-[var(--border)] bg-[var(--bg-card)] shadow-brutal-sm hover:bg-[var(--color-purple)] hover:text-white transition-colors cursor-pointer"
-          aria-label="Previous testimonials"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" /></svg>
-        </button>
-        <button
-          id="testimonial-next"
-          type="button"
-          class="inline-flex items-center justify-center w-10 h-10 border-2 border-[var(--border)] bg-[var(--bg-card)] shadow-brutal-sm hover:bg-[var(--color-purple)] hover:text-white transition-colors cursor-pointer"
-          aria-label="Next testimonials"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
-        </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="/wall-of-love" class="btn-brutal btn-brutal-secondary text-sm">Wall of Love →</a>
       </div>
     </div>
   </div>
 
-  <div class="relative">
+  <FeaturedQuotes class="mb-8" />
+
+  <div class="flex items-center justify-between gap-4 mb-4">
+    <p class="font-sans text-sm font-semibold text-[var(--text-secondary)]">
+      More from colleagues <span class="text-[var(--text-muted)] font-normal">· {visibleTestimonials.length} more · <span class="hidden sm:inline">use the arrows or scroll</span><span class="sm:hidden">swipe</span> →</span>
+    </p>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="testimonial-prev" type="button" class="inline-flex items-center justify-center w-10 h-10 border-2 border-[var(--border)] bg-[var(--bg-card)] shadow-brutal-sm hover:bg-[var(--color-purple)] hover:text-white transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default disabled:hover:bg-[var(--bg-card)] disabled:hover:text-current" aria-label="Previous testimonials" disabled>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" /></svg>
+      </button>
+      <button id="testimonial-next" type="button" class="inline-flex items-center justify-center w-10 h-10 border-2 border-[var(--border)] bg-[var(--bg-card)] shadow-brutal-sm hover:bg-[var(--color-purple)] hover:text-white transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default disabled:hover:bg-[var(--bg-card)] disabled:hover:text-current" aria-label="Next testimonials">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="relative carousel-wrap" data-at-end="false" data-at-start="true">
     <div id="testimonial-carousel" class="flex gap-5 overflow-x-auto scroll-smooth no-scrollbar" role="region" aria-label="Testimonials" tabindex="0">
       {visibleTestimonials.map((t, i) => (
         <article
@@ -173,7 +66,7 @@ const visibleTestimonials = testimonials;
                   <p class="font-sans text-xs text-[var(--text-muted)]">{t.title}</p>
                 </div>
               </div>
-              <p class="text-sm font-sans text-[var(--text-secondary)] leading-relaxed line-clamp-5 flex-1">
+              <p class="text-sm font-sans text-[var(--text-secondary)] leading-relaxed flex-1 min-h-0 overflow-hidden quote-fade">
                 {t.quote}
               </p>
               <p class="mt-2 text-xs font-sans text-[var(--color-purple)] font-semibold">Read full →</p>
@@ -199,16 +92,22 @@ const visibleTestimonials = testimonials;
         </article>
       ))}
     </div>
-    <p class="flex sm:hidden items-center justify-end gap-1 mt-3 font-mono text-xs text-[var(--color-stone-400)]">
-      swipe
-      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
-    </p>
   </div>
 </section>
 
 <style>
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
+  #testimonial-carousel { padding-bottom: 6px; padding-right: 6px; }
+  .quote-fade { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+  .carousel-wrap::before,
+  .carousel-wrap::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 4rem; z-index: 2; pointer-events: none; transition: opacity 0.2s;
+  }
+  .carousel-wrap::before { left: 0; background: linear-gradient(to right, var(--pixel-paper), transparent); }
+  .carousel-wrap::after { right: 0; background: linear-gradient(to left, var(--pixel-paper), transparent); }
+  .carousel-wrap[data-at-start="true"]::before,
+  .carousel-wrap[data-at-end="true"]::after { opacity: 0; }
   .flip-card {
     perspective: 1000px;
     cursor: pointer;
@@ -258,6 +157,23 @@ const visibleTestimonials = testimonials;
       next.dataset.carouselBound = 'true';
       next.addEventListener('click', () => carousel?.scrollBy({ left: scrollAmount, behavior: 'smooth' }));
     }
+
+    const wrap = carousel?.parentElement;
+    const updateEdges = () => {
+      if (!carousel) return;
+      const atStart = carousel.scrollLeft <= 4;
+      const atEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 4;
+      if (prev) prev.disabled = atStart;
+      if (next) next.disabled = atEnd;
+      wrap?.setAttribute('data-at-start', String(atStart));
+      wrap?.setAttribute('data-at-end', String(atEnd));
+    };
+    if (carousel && !carousel.dataset.edgesBound) {
+      carousel.dataset.edgesBound = 'true';
+      carousel.addEventListener('scroll', updateEdges, { passive: true });
+      window.addEventListener('resize', updateEdges);
+    }
+    updateEdges();
 
     document.querySelectorAll<HTMLElement>('[data-testimonial-card]').forEach((card) => {
       if (card.dataset.flipBound) return;

@@ -1,0 +1,55 @@
+---
+// Project rows (homepage "Products & Tools" and /projects): name, tagline, AI concepts + one language, arrow.
+import type { CollectionEntry } from "astro:content";
+interface Props { projects: CollectionEntry<"projects">[] }
+const { projects } = Astro.props;
+---
+
+<ol class="project-list card-brutal">
+  {projects.map((project, i) => (
+    <li>
+      <a href={`/projects/${project.id}`} class="project-row group" transition:name={`project-${project.id}`}>
+        <span class="project-num">{String(i + 1).padStart(2, "0")}</span>
+        <span class="project-main">
+          <span class="project-title">{project.data.title}</span>
+          <span class="project-tagline">{project.data.tagline}</span>
+        </span>
+        <span class="project-stack">
+          {project.data.aiConcepts.map((concept) => (
+            <span class="project-chip">{concept}</span>
+          ))}
+          {project.data.techStack.filter((t) => !/claude|openai|anthropic|plugin|api\b/i.test(t)).slice(0, 1).map((tech) => <span class="project-chip">{tech}</span>)}
+        </span>
+        <span class="project-arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .project-list { margin: 0; padding: 0; list-style: none; }
+  .project-list li + li { border-top: 2px solid var(--pixel-ink); }
+  .project-row {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 1.25rem;
+    padding: 1.15rem 1.5rem; color: inherit; text-decoration: none; transition: background 0.15s;
+  }
+  .project-row:hover { background: color-mix(in srgb, var(--color-purple) 9%, var(--bg-card)); }
+  .project-num { color: var(--color-purple); font-family: var(--pixel-font); font-size: 0.85rem; font-weight: 700; }
+  .project-main { display: grid; gap: 0.15rem; }
+  .project-title { color: var(--text-primary); font-size: 1.15rem; font-weight: 800; line-height: 1.3; }
+  .project-row:hover .project-title { color: var(--color-purple); }
+  .project-tagline { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.45; }
+  .project-stack { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; max-width: 20rem; }
+  .project-chip {
+    padding: 0.12rem 0.45rem; border: 1.5px solid var(--pixel-ink); background: var(--pixel-card);
+    color: var(--pixel-ink); font-family: var(--font-mono, monospace); font-size: 0.72rem; white-space: nowrap;
+  }
+  .project-arrow { color: var(--text-primary); font-size: 1.25rem; font-weight: 800; transition: transform 0.15s; }
+  .project-row:hover .project-arrow { color: var(--color-purple); transform: translateX(3px); }
+  @media (max-width: 760px) {
+    .project-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem 0.9rem; padding: 1rem 1.1rem; }
+    .project-num { display: none; }
+    .project-stack { grid-column: 1 / 2; justify-content: flex-start; max-width: none; }
+    .project-arrow { grid-row: 1; grid-column: 2; }
+  }
+</style>

@@ -1,13 +1,14 @@
 ---
 // Each logo gets a tailored width to ensure equal visual weight
 // Square icons get narrow widths, horizontal wordmarks get wider
-const logos = [
-  { name: "Arize AI", href: "https://arize.com/", src: "/logos/arize.svg", style: "height:24px;width:auto;" },
-  { name: "ONA", href: "https://ona.com/", src: "/logos/ona.svg", style: "height:24px;width:auto;" },
+// Order matters: the first few are what visitors see before the marquee starts moving.
+const logos: { name: string; href: string; src: string; style: string; note?: string }[] = [
+  { name: "Arize AI", note: "now part of Dynatrace", href: "https://arize.com/", src: "/logos/arize.svg", style: "height:24px;width:auto;" },
+  { name: "Exostellar", note: "now part of Qualcomm", href: "https://www.qualcomm.com/data-center", src: "/logos/exostellar.svg", style: "height:20px;width:auto;" },
   { name: "LocalStack", href: "https://www.localstack.cloud/", src: "/logos/localstack.svg", style: "height:26px;width:auto;" },
   { name: "Blinkit", href: "https://blinkit.com/", src: "/logos/blinkit.svg", style: "height:24px;width:auto;" },
+  { name: "ONA", note: "formerly Gitpod, now part of OpenAI", href: "https://ona.com/", src: "/logos/ona.svg", style: "height:24px;width:auto;" },
   { name: "Rootly", href: "https://rootly.com/", src: "/logos/rootly.png", style: "height:22px;width:auto;" },
-  { name: "Exostellar", href: "https://www.qualcomm.com/data-center", src: "/logos/exostellar.svg", style: "height:20px;width:auto;" },
   { name: "Processing Foundation", href: "https://processingfoundation.org/", src: "/logos/processing-foundation.png", style: "height:36px;width:36px;" },
   { name: "FOSSi Foundation", href: "https://fossi-foundation.org/", src: "/logos/fossi.svg", style: "height:26px;width:auto;" },
   { name: "Zeotap", href: "https://zeotap.com/", src: "/logos/zeotap.svg", style: "height:22px;width:auto;" },
@@ -28,7 +29,8 @@ const logos = [
           target="_blank"
           rel="noopener noreferrer"
           class="logo-item shrink-0 flex items-center justify-center"
-          aria-label={index < logos.length ? `Visit ${logo.name}` : undefined}
+          title={logo.note ? `${logo.name} (${logo.note})` : logo.name}
+          aria-label={index < logos.length ? `Visit ${logo.name}${logo.note ? ` (${logo.note})` : ""}` : undefined}
           aria-hidden={index >= logos.length ? "true" : undefined}
           tabindex={index >= logos.length ? -1 : undefined}
         >
@@ -42,7 +44,7 @@ const logos = [
 
 <style>
   .logo-heading { position: relative; display: flex; align-items: center; justify-content: center; min-height: 2.5rem; }
-  .marquee-track { animation: marquee var(--marquee-duration, 22s) linear infinite; }
+  .marquee-track { animation: marquee var(--marquee-duration, 22s) linear 2.5s infinite; }
   .marquee-track:hover,
   .marquee-track:focus-within { animation-play-state: paused; }
   .logo-item {

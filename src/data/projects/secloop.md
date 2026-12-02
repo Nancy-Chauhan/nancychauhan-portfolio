@@ -6,6 +6,9 @@ featured: true
 order: 2
 github: "https://github.com/Nancy-Chauhan/secloop"
 image: "/projects/secloop-architecture.svg"
+aiConcepts:
+  - Agentic fix loop
+  - LLM auto-remediation
 techStack:
   - Python
   - pip-audit

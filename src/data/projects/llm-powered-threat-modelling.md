@@ -6,6 +6,9 @@ featured: true
 order: 3
 github: "https://github.com/Nancy-Chauhan/llm-powered-threat-modelling"
 image: "/projects/threat-modelling-architecture.png"
+aiConcepts:
+  - LLM threat analysis
+  - AI security
 techStack:
   - React 18
   - TypeScript

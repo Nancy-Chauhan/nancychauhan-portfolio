@@ -6,6 +6,9 @@ featured: false
 order: 1
 github: "https://github.com/Nancy-Chauhan/skillfeed"
 image: "/projects/skillfeed-architecture.svg"
+aiConcepts:
+  - LLM categorization
+  - AI news digest
 techStack:
   - Next.js 16
   - TypeScript

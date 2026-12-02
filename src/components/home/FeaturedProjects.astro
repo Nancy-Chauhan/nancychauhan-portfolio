@@ -1,10 +1,11 @@
 ---
 import { getCollection } from "astro:content";
-import ProjectCard from "../cards/ProjectCard.astro";
+import ProjectList from "../ProjectList.astro";
 
 const projects = (await getCollection("projects"))
   .filter((p) => p.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
+
 ---
 
 <section id="projects">
@@ -15,7 +16,7 @@ const projects = (await getCollection("projects"))
           <span class="section-heading">Products & Tools I've Shipped</span>
         </h2>
         <p class="text-lg text-[var(--color-stone-500)] font-sans">
-          From side projects to production systems.
+          AI agents, LLM tools and coding-agent plugins. From side projects to production systems.
         </p>
       </div>
       <div class="hidden sm:block shrink-0">
@@ -28,19 +29,9 @@ const projects = (await getCollection("projects"))
       </div>
     </div>
   </div>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    {projects.map((project, i) => (
-      <div class={`animate-on-scroll stagger-${i + 1} h-full`}>
-        <ProjectCard
-          title={project.data.title}
-          tagline={project.data.tagline}
-          techStack={project.data.techStack}
-          slug={project.id}
-        />
-      </div>
-    ))}
-  </div>
+  <div class="animate-on-scroll"><ProjectList projects={projects} /></div>
   <div class="mt-8 text-center sm:hidden">
     <a href="/projects" class="inline-flex btn-brutal btn-brutal-secondary text-sm">Explore more</a>
   </div>
 </section>
+

@@ -6,6 +6,9 @@ github: "https://github.com/Nancy-Chauhan/info-disclosure-scanner"
 image: "/projects/info-scanner-screenshot.png"
 featured: false
 order: 7
+aiConcepts:
+  - LLM vulnerability scanning
+  - AI security
 techStack:
   - Python
   - Claude API

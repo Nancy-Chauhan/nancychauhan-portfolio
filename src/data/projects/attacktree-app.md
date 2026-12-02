@@ -6,6 +6,9 @@ github: "https://github.com/Nancy-Chauhan/attacktree-app"
 image: "/projects/attacktree-demo.png"
 featured: false
 order: 6
+aiConcepts:
+  - LLM attack trees
+  - AI threat modeling
 techStack:
   - Python
   - FastAPI

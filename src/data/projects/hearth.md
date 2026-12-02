@@ -7,6 +7,9 @@ order: 0
 github: "https://github.com/Nancy-Chauhan/hearth-jev-rental-search"
 image: "/projects/hearth-backdrop.jpg"
 video: "/projects/hearth-demo.mp4"
+aiConcepts:
+  - Browser agent
+  - Agent decision model
 techStack:
   - Python
   - JavaScript

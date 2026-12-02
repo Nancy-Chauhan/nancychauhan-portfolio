@@ -14,6 +14,8 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     order: z.number().default(0),
     techStack: z.array(z.string()).default([]),
+    // AI concepts shown as highlighted tags on the homepage.
+    aiConcepts: z.array(z.string()).default([]),
     steps: z
       .array(
         z.object({

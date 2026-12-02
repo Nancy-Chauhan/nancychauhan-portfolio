@@ -6,6 +6,9 @@ featured: false
 order: 5
 github: "https://github.com/Nancy-Chauhan/mcp-agent-os"
 image: "/projects/mcp-agent-os-architecture.png"
+aiConcepts:
+  - MCP chaining
+  - Agent OS
 techStack:
   - Python
   - Agno Framework
