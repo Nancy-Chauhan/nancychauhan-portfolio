@@ -516,9 +516,9 @@ footer a { background: var(--pixel-card) !important; box-shadow: 3px 3px 0 var(-
 
 @media (max-width: 767px) {
   .pixel-title { font-size: clamp(2.55rem, 11.5vw, 3.65rem); }
-  .pixel-profile-shell { width: 100%; max-width: 18rem; transform: none; box-shadow: 6px 6px 0 var(--pixel-shadow); }
+  .pixel-profile-shell { width: 100%; max-width: 20rem; transform: none; box-shadow: 6px 6px 0 var(--pixel-shadow); }
   .pixel-profile-shell:hover { transform: translate(2px, 2px); }
-  .pixel-profile-image { height: 13rem; }
+  .pixel-profile-image { height: 17rem; }
   .pixel-quick-nav { grid-template-columns: 1fr; }
   .pixel-quick-nav a { border-right: 0; border-bottom: 2px solid var(--pixel-ink); }
   .pixel-quick-nav a:last-child { border-bottom: 0; }

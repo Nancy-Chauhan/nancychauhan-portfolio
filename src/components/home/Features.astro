@@ -59,9 +59,16 @@ const features = [
     .skill:nth-child(n + 3) { border-top: 2px solid var(--pixel-ink); }
   }
   @media (max-width: 480px) {
-    .skill { padding: 1.1rem 1rem 1.2rem; }
-    .skill-icon { width: 4rem; }
-    .skill-title { font-size: 0.95rem; }
-    .skill-desc { font-size: 0.82rem; }
+    .skill-strip { grid-template-columns: 1fr; }
+    .skill {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr;
+      column-gap: 1rem; row-gap: 0.2rem; padding: 1rem;
+    }
+    .skill + .skill { border-left: 0; border-top: 2px solid var(--pixel-ink); }
+    .skill-head { grid-row: 1 / 3; margin: 0; }
+    .skill-num { display: none; }
+    .skill-icon { width: 3.5rem; }
+    .skill-title { font-size: 0.98rem; align-self: end; }
+    .skill-desc { font-size: 0.85rem; }
   }
 </style>

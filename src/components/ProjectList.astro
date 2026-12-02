@@ -48,7 +48,11 @@ const { projects, compact = false } = Astro.props;
   .project-arrow { color: var(--text-primary); font-size: 1.25rem; font-weight: 800; transition: transform 0.15s; }
   .project-row:hover .project-arrow { color: var(--color-purple); transform: translateX(3px); }
   @media (max-width: 760px) {
-    .project-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem 0.9rem; padding: 1rem 1.1rem; }
+    .project-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 0.75rem; padding: 0.85rem 1rem; }
+    .project-title { font-size: 0.98rem; }
+    .project-tagline { font-size: 0.84rem; line-height: 1.4; }
+    .project-chip { font-size: 0.66rem; padding: 0.08rem 0.4rem; }
+    .project-arrow { font-size: 1.05rem; }
     .project-num { display: none; }
     .project-stack { grid-column: 1 / 2; justify-content: flex-start; max-width: none; }
     .project-arrow { grid-row: 1; grid-column: 2; }
