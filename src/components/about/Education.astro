@@ -1,76 +1,52 @@
 ---
 import { profile } from "../../data/profile";
-
 const education = profile.education;
 ---
 
-<section>
-  <h2 class="text-3xl md:text-4xl font-extrabold font-sans tracking-tight mb-8 animate-on-scroll">
-    <span class="section-heading">Education</span>
-  </h2>
-  <div class="grid gap-6">
-    {education.map((edu, i) => (
-      <div class={`animate-on-scroll stagger-${i + 1} card-dashed p-6 ${edu.photo ? "edu-with-photo" : ""}`}>
-        <div class="flex-1">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1">
-            <h3 class="text-lg font-bold font-sans text-[var(--color-stone-900)]">{edu.school}</h3>
-            <span class="font-sans text-sm text-[var(--color-stone-400)]">{edu.period}</span>
-          </div>
-          <p class="font-sans text-base text-[var(--color-purple)]">{edu.degreeShort ?? edu.degree}</p>
-          <p class="text-sm font-sans text-[var(--color-stone-500)] mt-1">{edu.location}</p>
-          {edu.post && (
-            <a href={edu.post} target="_blank" rel="noopener noreferrer" class="pixel-button pixel-button-ghost text-sm mt-5">
-              Read the graduation post ↗
-            </a>
-          )}
-        </div>
-        {edu.photo && (
-          <a href={edu.post ?? edu.photo} target="_blank" rel="noopener noreferrer" class="edu-photo">
-            <img src={edu.photo} alt={edu.photoAlt ?? ""} loading="lazy" decoding="async" width="800" height="1021" />
-          </a>
+<section class="section wrap">
+  <div class="section-head">
+    <div>
+      <h2>Education</h2>
+    </div>
+  </div>
+
+  {education.map((edu) => (
+    <article class="edu">
+      <div class="edu-text">
+        <span class="label">{edu.period}</span>
+        <h3 class="serif">{edu.school}</h3>
+        <p class="degree">{edu.degreeShort ?? edu.degree}</p>
+        <p class="meta">{edu.location}</p>
+        {edu.post && (
+          <a href={edu.post} target="_blank" rel="noopener noreferrer" class="text-link">Read the graduation post ↗</a>
         )}
       </div>
-    ))}
-  </div>
+      {edu.photo && (
+        <a href={edu.post ?? edu.photo} target="_blank" rel="noopener noreferrer" class="media edu-photo">
+          <img src={edu.photo} alt={edu.photoAlt ?? ""} loading="lazy" decoding="async" width="800" height="1021" />
+        </a>
+      )}
+    </article>
+  ))}
 </section>
 
 <style>
-  .edu-with-photo {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+  .edu {
+    display: grid;
+    grid-template-columns: 1fr 18rem;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
   }
+  .edu-text .label { margin-bottom: 0.85rem; }
+  h3 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.05; }
+  .degree { margin: 0.5rem 0 0.25rem; color: var(--text-muted); }
+  .text-link { margin-top: 1.75rem; }
+  .edu-photo { display: block; aspect-ratio: 4 / 5; border: 1px solid var(--border); }
 
-  .edu-photo {
-    display: block;
-    width: 100%;
-    max-width: 15rem;
-    overflow: hidden;
-    border: 2px solid var(--pixel-ink);
-    box-shadow: 5px 5px 0 var(--pixel-shadow);
-    transform: rotate(1.5deg);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  .edu-photo:hover {
-    box-shadow: 2px 2px 0 var(--pixel-shadow);
-    transform: translate(3px, 3px) rotate(0deg);
-  }
-
-  .edu-photo img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center 35%;
-  }
-
-  @media (max-width: 639px) {
-    .edu-photo { max-width: 10.5rem; margin-inline: auto; box-shadow: 3px 3px 0 var(--pixel-shadow); }
-  }
-
-  @media (min-width: 640px) {
-    .edu-with-photo { flex-direction: row; align-items: center; }
-    .edu-photo { width: 13rem; flex-shrink: 0; }
+  @media (max-width: 640px) {
+    .edu { grid-template-columns: 1fr; }
+    .edu-photo { max-width: 18rem; }
   }
 </style>

@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Hero from "../../../components/home/Hero.astro";
+import LogoMarquee from "../../../components/home/LogoMarquee.astro";
+import Features from "../../../components/home/Features.astro";
+import WritingFeature from "../../../components/home/WritingFeature.astro";
+import FeaturedProjects from "../../../components/home/FeaturedProjects.astro";
+import TalkGrid from "../../../components/TalkGrid.astro";
+import Community from "../../../components/home/Community.astro";
+import Testimonials from "../../../components/home/Testimonials.astro";
+import PhotoGallery from "../../../components/PhotoGallery.astro";
+import { homeTalks } from "../../../lib/talks";
+import { getCollection } from "astro:content";
+
+const featuredProjects = (await getCollection("projects"))
+  .filter((project) => project.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+const featuredProjectsSchema = {
+  "@type": "ItemList",
+  "@id": "https://nancychauhan.com/#featured-projects",
+  name: "Featured projects by Nancy Chauhan",
+  itemListElement: featuredProjects.map((project, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    url: `https://nancychauhan.com/projects/${project.id}`,
+    name: project.data.title,
+  })),
+};
+import Switcher from "../../../components/lab/Switcher.astro";
+import Strip from "../../../components/lab/shipped/Strip.astro";
+import Lead from "../../../components/lab/shipped/Lead.astro";
+import Index from "../../../components/lab/shipped/Index.astro";
+
+// Temporary preview of homepage "Products & Tools I've Shipped" variants. Delete src/pages/lab when done.
+export function getStaticPaths() {
+  return ["a", "b", "c", "d"].map((v) => ({ params: { v } }));
+}
+const variants = [
+  { key: "a", name: "List + preview" },
+  { key: "b", name: "Strip" },
+  { key: "c", name: "Lead + three" },
+  { key: "d", name: "Index" },
+];
+const { v } = Astro.params;
+---
+
+<BaseLayout
+  title="Nancy Chauhan | AI, Security & Open Source Engineer"
+  description="Nancy Chauhan is an engineer and product builder creating AI, security, developer tooling, and open-source systems—and sharing practical lessons from shipping them."
+  preloadImage="/nancy-speaking-1400.webp"
+  structuredData={featuredProjectsSchema}
+>
+  <Hero />
+  <LogoMarquee />
+  <Features />
+  <WritingFeature />
+  {v === "a" && <FeaturedProjects />}
+  {v === "b" && <Strip />}
+  {v === "c" && <Lead />}
+  {v === "d" && <Index />}
+
+  <section id="talks" class="section wrap">
+    <div class="section-head">
+      <div>
+        <h2>I Talk Tech at Conferences</h2>
+        <p>Sharing ideas on stage, from meetups to global events.</p>
+      </div>
+      <a href="https://www.youtube.com/playlist?list=PL-0wUDKSiP4rYhEiKlOQQ433nh1KxCOx1" target="_blank" rel="noopener noreferrer" class="text-link">All talks</a>
+    </div>
+    <TalkGrid talks={homeTalks.slice(0, 3)} />
+  </section>
+
+  <Community />
+  <Testimonials />
+
+  <section id="beyond-work" class="section wrap">
+    <div class="section-head">
+      <div>
+        <h2>Beyond Work</h2>
+        <p>Places, people, art, culture, and the moments I keep coming back to.</p>
+      </div>
+      <a href="https://lens.nancychauhan.com/" target="_blank" rel="noopener noreferrer" class="text-link">Photos &amp; zines ↗</a>
+    </div>
+    <PhotoGallery />
+  </section>
+  <Switcher base="/lab/home" current={v} live="/#projects" variants={variants} />
+</BaseLayout>

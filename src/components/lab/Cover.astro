@@ -1,0 +1,56 @@
+---
+// One cover treatment for every project: greyscale image in a neutral frame,
+// or a typographic cover when there's no image. Colour returns on hover.
+import type { CollectionEntry } from "astro:content";
+interface Props { project: CollectionEntry<"projects">; video?: boolean; ratio?: string; }
+const { project, video = false, ratio = "4 / 3" } = Astro.props;
+const { image, title } = project.data;
+const showVideo = video && project.data.video;
+---
+
+<div class="cover duo" style={`aspect-ratio:${ratio}`}>
+  {showVideo ? (
+    <video src={project.data.video} poster={image} muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+  ) : image ? (
+    <img src={image} alt="" loading="lazy" decoding="async" class:list={{ fill: image.endsWith(".jpg") }} />
+  ) : (
+    <span class="type serif" aria-hidden="true">{title}</span>
+  )}
+</div>
+
+<style>
+  .cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  img, video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: clamp(0.75rem, 5%, 1.75rem);
+    object-fit: contain;
+    filter: grayscale(1) contrast(1.05);
+    mix-blend-mode: multiply;
+    transition: filter 0.5s ease, transform 0.7s var(--ease);
+  }
+  img.fill, video { padding: 0; object-fit: cover; }
+  :global(a:hover) .cover img,
+  :global(a:hover) .cover video,
+  :global(.card:hover) .cover img,
+  :global(.card:hover) .cover video { filter: none; transform: scale(1.03); }
+  :global([data-theme="dark"]) .cover img,
+  :global([data-theme="dark"]) .cover video { mix-blend-mode: normal; filter: grayscale(1) brightness(0.85); }
+
+  .type {
+    padding: 1rem;
+    color: var(--text-light);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-style: italic;
+    font-weight: 300;
+    text-align: center;
+  }
+</style>

@@ -110,178 +110,108 @@ const testimonials = [
   },
 ];
 
-const visibleTestimonials = testimonials;
 ---
 
-<section>
-  <div class="mb-10">
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-      <div>
-        <h2 class="text-3xl md:text-4xl font-extrabold font-sans tracking-tight mb-3 animate-on-scroll">
-          <span class="section-heading">What People Say</span>
-        </h2>
-        <p class="text-lg text-[var(--color-stone-500)] font-sans animate-on-scroll">
-          From colleagues, mentors, and collaborators.
-        </p>
-      </div>
-      <div class="hidden sm:flex items-center gap-2 shrink-0">
-        <button
-          id="testimonial-prev"
-          type="button"
-          class="inline-flex items-center justify-center w-10 h-10 border-2 border-[var(--border)] bg-[var(--bg-card)] shadow-brutal-sm hover:bg-[var(--color-purple)] hover:text-white transition-colors cursor-pointer"
-          aria-label="Previous testimonials"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" /></svg>
-        </button>
-        <button
-          id="testimonial-next"
-          type="button"
-          class="inline-flex items-center justify-center w-10 h-10 border-2 border-[var(--border)] bg-[var(--bg-card)] shadow-brutal-sm hover:bg-[var(--color-purple)] hover:text-white transition-colors cursor-pointer"
-          aria-label="Next testimonials"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
-        </button>
-      </div>
+<section id="kind-words" class="section band">
+  <div class="wrap">
+  <div class="section-head">
+    <div>
+      <h2>What People Say</h2>
+      <p>From colleagues, mentors, and collaborators.</p>
+    </div>
+    <div class="arrows">
+      <button type="button" class="round" data-dir="-1" aria-label="Previous testimonials">←</button>
+      <button type="button" class="round" data-dir="1" aria-label="Next testimonials">→</button>
     </div>
   </div>
 
-  <div class="relative">
-    <div id="testimonial-carousel" class="flex gap-5 overflow-x-auto scroll-smooth no-scrollbar" role="region" aria-label="Testimonials" tabindex="0">
-      {visibleTestimonials.map((t, i) => (
-        <article
-          class="shrink-0 w-[250px] md:w-[320px] h-[260px] md:h-[280px] flip-card"
-          data-testimonial-card
-          data-testimonial-name={t.name}
-          role="button"
-          tabindex="0"
-          aria-expanded="false"
-          aria-label={`Read full testimonial from ${t.name}`}
-        >
-          <div class="flip-card-inner">
-            {/* Front */}
-            <div class="flip-card-front card-brutal p-4 md:p-5 flex flex-col" data-testimonial-front>
-              <div class="flex items-center gap-3 mb-4">
-                {t.img ? (
-                  <img src={t.img} alt={t.name} width="40" height="40" loading="lazy" decoding="async" class="w-10 h-10 rounded-full object-cover border-2 border-[var(--color-stone-300)]" />
-                ) : (
-                  <div class="w-10 h-10 rounded-full bg-[var(--color-purple)] flex items-center justify-center text-white font-bold font-sans text-sm border-2 border-[var(--color-stone-300)]">
-                    {t.name.split(' ').map((n: string) => n[0]).join('')}
-                  </div>
-                )}
-                <div>
-                  <p class="font-sans text-sm font-bold text-[var(--text-primary)]">{t.name}</p>
-                  <p class="font-sans text-xs text-[var(--text-muted)]">{t.title}</p>
-                </div>
-              </div>
-              <p class="text-sm font-sans text-[var(--text-secondary)] leading-relaxed line-clamp-5 flex-1">
-                {t.quote}
-              </p>
-              <p class="mt-2 text-xs font-sans text-[var(--color-purple)] font-semibold">Read full →</p>
-            </div>
-            {/* Back */}
-            <div class="flip-card-back card-brutal p-4 md:p-5 flex flex-col" data-testimonial-back aria-hidden="true" inert>
-              <div class="flex items-center gap-3 mb-3">
-                {t.img ? (
-                  <img src={t.img} alt="" width="32" height="32" loading="lazy" decoding="async" class="w-8 h-8 rounded-full object-cover border-2 border-[var(--color-stone-300)]" />
-                ) : (
-                  <div class="w-8 h-8 rounded-full bg-[var(--color-purple)] flex items-center justify-center text-white font-bold font-sans text-xs border-2 border-[var(--color-stone-300)]">
-                    {t.name.split(' ').map((n: string) => n[0]).join('')}
-                  </div>
-                )}
-                <p class="font-sans text-xs font-bold text-[var(--text-primary)]">{t.name}</p>
-              </div>
-              <p class="text-xs font-sans text-[var(--text-secondary)] leading-relaxed overflow-y-auto flex-1 no-scrollbar">
-                {t.quote}
-              </p>
-              <p class="mt-2 text-xs font-sans text-[var(--color-purple)] font-semibold">← Back</p>
-            </div>
-          </div>
-        </article>
-      ))}
-    </div>
-    <p class="flex sm:hidden items-center justify-end gap-1 mt-3 font-mono text-xs text-[var(--color-stone-400)]">
-      swipe
-      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
-    </p>
+  <ul class="quotes" role="region" aria-label="Testimonials" tabindex="0">
+    {testimonials.map((t) => (
+      <li>
+        <figure>
+          <figcaption>
+            <img src={t.img} alt="" width="40" height="40" loading="lazy" decoding="async" />
+            <span>
+              <span class="name">{t.name}</span>
+              <span class="role">{t.title}</span>
+            </span>
+          </figcaption>
+          <blockquote class:list={[t.quote.length > 480 && "is-long"]}>“{t.quote}”</blockquote>
+          {t.quote.length > 480 && <button type="button" class="text-link is-muted more" aria-expanded="false">Read more</button>}
+        </figure>
+      </li>
+    ))}
+  </ul>
   </div>
 </section>
 
 <style>
-  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-  .flip-card {
-    perspective: 1000px;
+  .arrows { display: flex; gap: 0.5rem; }
+  .round {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
     cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease;
   }
+  .round:hover { color: var(--text); border-color: var(--border-strong); }
 
-  .flip-card-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    transform-style: preserve-3d;
+  .quotes {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(24rem, 84%);
+    gap: 3rem;
+    align-items: start;
+    margin: 0;
+    padding: 0 0 1rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
+  .quotes::-webkit-scrollbar { display: none; }
+  li { scroll-snap-align: start; padding-top: 1.75rem; border-top: 1px solid var(--border); }
 
-  .flip-card.flipped .flip-card-inner {
-    transform: rotateY(180deg);
+  figcaption { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem; }
+  img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+  .name { display: block; font-size: 0.85rem; font-weight: 500; }
+  .role { display: block; color: var(--text-light); font-size: 0.78rem; line-height: 1.4; }
+  blockquote {
+    color: var(--text);
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.5;
   }
-
-  .flip-card-front,
-  .flip-card-back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
+  .is-long {
+    display: -webkit-box;
     overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 8;
   }
-
-  .flip-card-back {
-    transform: rotateY(180deg);
-  }
+  .is-long.open { display: block; }
+  .more { margin-top: 1rem; padding: 0 0 4px; border: 0; background: none; cursor: pointer; }
 </style>
 
 <script>
-  function initTestimonialCarousel() {
-    const carousel = document.getElementById('testimonial-carousel');
-    const prev = document.getElementById('testimonial-prev') as HTMLButtonElement | null;
-    const next = document.getElementById('testimonial-next') as HTMLButtonElement | null;
-    const firstCard = carousel?.querySelector<HTMLElement>('[data-testimonial-card]');
-    const gap = carousel ? Number.parseFloat(getComputedStyle(carousel).columnGap) || 0 : 0;
-    const scrollAmount = (firstCard?.offsetWidth || 320) + gap;
+  document.querySelectorAll<HTMLButtonElement>("#kind-words .more").forEach((button) => {
+    button.addEventListener("click", () => {
+      const open = button.previousElementSibling?.classList.toggle("open") ?? false;
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = open ? "Show less" : "Read more";
+    });
+  });
 
-    if (prev && !prev.dataset.carouselBound) {
-      prev.dataset.carouselBound = 'true';
-      prev.addEventListener('click', () => carousel?.scrollBy({ left: -scrollAmount, behavior: 'smooth' }));
-    }
-    if (next && !next.dataset.carouselBound) {
-      next.dataset.carouselBound = 'true';
-      next.addEventListener('click', () => carousel?.scrollBy({ left: scrollAmount, behavior: 'smooth' }));
-    }
-
-    document.querySelectorAll<HTMLElement>('[data-testimonial-card]').forEach((card) => {
-      if (card.dataset.flipBound) return;
-      card.dataset.flipBound = 'true';
-      const front = card.querySelector<HTMLElement>('[data-testimonial-front]');
-      const back = card.querySelector<HTMLElement>('[data-testimonial-back]');
-      const name = card.dataset.testimonialName || 'this person';
-      const toggle = () => {
-        const flipped = card.classList.toggle('flipped');
-        card.setAttribute('aria-expanded', String(flipped));
-        card.setAttribute('aria-label', flipped ? `Show summary of testimonial from ${name}` : `Read full testimonial from ${name}`);
-        front?.setAttribute('aria-hidden', String(flipped));
-        back?.setAttribute('aria-hidden', String(!flipped));
-        if (back) back.inert = !flipped;
-      };
-      card.addEventListener('click', toggle);
-      card.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          toggle();
-        }
+  document.querySelectorAll<HTMLElement>("#kind-words").forEach((section) => {
+    const list = section.querySelector<HTMLElement>(".quotes");
+    section.querySelectorAll<HTMLButtonElement>("[data-dir]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const step = (list?.firstElementChild as HTMLElement | null)?.offsetWidth ?? 360;
+        list?.scrollBy({ left: Number(button.dataset.dir) * (step + 48), behavior: "smooth" });
       });
     });
-  }
-  initTestimonialCarousel();
-  document.addEventListener('astro:page-load', initTestimonialCarousel);
+  });
 </script>

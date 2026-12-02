@@ -1,0 +1,104 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+  columns?: 2 | 3;
+}
+
+const { projects, columns = 3 } = Astro.props;
+
+---
+
+<ul class:list={["project-grid", `cols-${columns}`]} role="list">
+  {projects.map((project, i) => (
+    <li>
+      <a href={`/projects/${project.id}`} class="project">
+        <div class="frame duo">
+          {project.data.image ? (
+            <img src={project.data.image} alt="" loading="lazy" decoding="async" />
+          ) : (
+            <span class="placeholder serif" aria-hidden="true">{project.data.title}</span>
+          )}
+        </div>
+        <div class="body">
+          <h3 class="serif">{project.data.title}</h3>
+          <p>{project.data.tagline}</p>
+          <div class="foot">
+            <span class="stack">{project.data.techStack.slice(0, 3).join(" · ")}</span>
+            <span class="go" aria-hidden="true">→</span>
+          </div>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .project-grid {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+  .project { display: flex; flex-direction: column; height: 100%; }
+
+  .frame {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    padding: clamp(1rem, 3.5%, 2rem);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.7s var(--ease);
+  }
+  .project:hover .frame img { transform: scale(1.035); }
+
+  .placeholder {
+    color: #3b2d78;
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-style: italic;
+    font-weight: 300;
+    text-align: center;
+  }
+  :global([data-theme="dark"]) .placeholder { color: #b9a8f5; }
+
+  .body { display: grid; gap: 0.45rem; padding-top: 1.25rem; }
+  h3 { font-size: 1.85rem; line-height: 1.1; }
+  p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.55; }
+  .foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+  .stack {
+    color: var(--text-light);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .go { color: var(--text-light); transition: transform 0.4s var(--ease), color 0.3s ease; }
+  .project:hover .go { color: var(--text); transform: translateX(4px); }
+
+  @media (max-width: 900px) {
+    .cols-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .cols-2,
+    .cols-3 { grid-template-columns: 1fr; }
+  }
+</style>

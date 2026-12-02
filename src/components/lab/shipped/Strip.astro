@@ -1,0 +1,40 @@
+---
+// B — "Strip": all four projects in one row of equal cards. Greyscale covers, colour on hover.
+import { getCollection } from "astro:content";
+import Head from "./Head.astro";
+import Cover from "../Cover.astro";
+const projects = (await getCollection("projects")).filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="projects" class="section wrap">
+  <Head />
+  <ul class="strip hairline-grid" role="list">
+    {projects.map((p, i) => (
+      <li>
+        <a href={`/projects/${p.id}`}>
+          <Cover project={p} ratio="4 / 3" />
+          <span class="num serif">{String(i + 1).padStart(2, "0")}</span>
+          <span class="title serif">{p.data.title}</span>
+          <span class="tagline">{p.data.tagline}</span>
+          <span class="label">{p.data.techStack.slice(0, 2).join(" · ")}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+  li { transition: background-color 0.4s ease; }
+  li:hover { background: var(--bg-alt); }
+  a { display: flex; flex-direction: column; gap: 0.35rem; height: 100%; padding: 0.9rem 0.9rem 1.25rem; }
+  a :global(.cover) { margin-bottom: 0.9rem; border: 0; }
+  .num { color: var(--text-light); font-size: 0.95rem; font-style: italic; }
+  .title { font-size: 1.6rem; font-weight: 300; line-height: 1.1; }
+  .tagline { flex: 1; color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; }
+  .label { margin-top: 0.5rem; }
+  a:hover .num, a:hover .title { color: var(--accent); }
+  a:hover .title { font-style: italic; }
+  @media (max-width: 960px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .strip { grid-template-columns: 1fr; } }
+</style>

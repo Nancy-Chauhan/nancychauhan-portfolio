@@ -21,21 +21,12 @@ const communitySchema = {
   description="Founder of Women in Cloud Native, CNCF TAG Environmental Sustainability co-chair, and organiser of meetups and events across the cloud native community."
   structuredData={communitySchema}
 >
-  <section class="pixel-page-hero py-16 md:py-20">
-    <div class="relative z-10 mx-auto max-w-6xl px-6 md:px-24">
-      <p class="pixel-date mb-4">COMMUNITY_LOG.txt</p>
-      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">Community</h1>
-      <p class="max-w-2xl text-lg leading-relaxed">
-        Communities I’ve built, groups I lead, events I organise, and the people I’ve been lucky to build alongside.
-      </p>
-    </div>
-  </section>
+  <header class="page-header">
+    <h1>Community</h1>
+    <p>Communities I’ve built, groups I lead, events I organise, and the people I’ve been lucky to build alongside.</p>
+  </header>
 
-  <div class="pixel-page homepage-pixel-zone mx-auto max-w-6xl px-6 py-16 md:px-24 md:py-20">
-    <CommunityBuilt />
-    <hr class="section-divider my-16" />
-    <Community />
-    <hr class="section-divider my-16" />
-    <Testimonials />
-  </div>
+  <CommunityBuilt />
+  <Community />
+  <Testimonials />
 </BaseLayout>

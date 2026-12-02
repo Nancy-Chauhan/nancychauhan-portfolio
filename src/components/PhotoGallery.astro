@@ -1,139 +1,55 @@
 ---
-const row1 = [
-  "IMG_20191015_231543_120.jpg",
-  "IMG_20191020_212458_301.jpg",
-  "IMG_20230705_230147_929.jpg",
-  "IMG_20240214_190414_631.jpg",
+// Prints from lens.nancychauhan.com. Twelve divides evenly into 6, 4, 3 and 2 columns.
+const photos = [
   "IMG_20240704_140041_613.jpg",
-  "IMG_20250103_174227_963.jpg",
-  "IMG_20251005_180417_354.jpg",
+  "SCR-20260124-lcok.jpeg",
+  "IMG_20191020_212458_301.jpg",
   "SCR-20260124-lbzv.jpeg",
+  "IMG_20230705_230147_929.jpg",
+  "SCR-20260124-ldhb.jpeg",
+  "IMG_20240214_190414_631.jpg",
+  "SCR-20260124-lcsm.jpeg",
+  "IMG_20250103_174227_963.jpg",
+  "SCR-20260124-lerf.jpeg",
+  "IMG_20251005_180417_354.jpg",
+  "SCR-20260128-rdba.jpeg",
+  "IMG_20191015_231543_120.jpg",
   "SCR-20260124-lcbl.jpeg",
   "SCR-20260124-lcjc.jpeg",
-];
-
-const row2 = [
-  "SCR-20260124-lcok.jpeg",
-  "SCR-20260124-lcsm.jpeg",
   "SCR-20260124-lcuj.jpeg",
   "SCR-20260124-lczl.jpeg",
   "SCR-20260124-ldbg.jpeg",
-  "SCR-20260124-ldhb.jpeg",
   "SCR-20260124-ldpa.jpeg",
-  "SCR-20260124-lerf.jpeg",
   "SCR-20260124-leux.png",
   "SCR-20260124-lews.png",
-  "SCR-20260128-rdba.jpeg",
 ];
 
-const optimizedImage = (filename: string) => `optimized-${filename.replace(/\.(jpe?g|png)$/i, ".webp")}`;
+interface Props {
+  count?: number;
+  offset?: number;
+}
+
+const { count = 12, offset = 0 } = Astro.props;
+const shown = [...photos.slice(offset), ...photos.slice(0, offset)].slice(0, count);
+const optimized = (file: string) => `/gallery/optimized-${file.replace(/\.(jpe?g|png)$/i, ".webp")}`;
 ---
 
-<section aria-label="Personal photo gallery">
-  <div class="overflow-hidden rounded-lg">
-    <div class="gallery-track gallery-left" tabindex="0" aria-label="Photo gallery, row one">
-      {[...row1, ...row1].map((img) => (
-        <div class="gallery-item">
-          <img src={`/gallery/${optimizedImage(img)}`} alt="" width="680" height="880" loading="lazy" decoding="async" fetchpriority="low" />
-        </div>
-      ))}
+<a class="gallery hairline-grid dim-siblings" href="https://lens.nancychauhan.com/" target="_blank" rel="noopener noreferrer" aria-label="Photos and zines on lens.nancychauhan.com (opens in a new tab)">
+  {shown.map((file, i) => (
+    <div class="media media-zoom" style={`--i:${i}`}>
+      <img src={optimized(file)} alt="" width="680" height="880" loading="lazy" decoding="async" />
     </div>
-  </div>
+  ))}
+</a>
 
-  <div class="overflow-hidden rounded-lg mt-3">
-    <div class="gallery-track gallery-right" tabindex="0" aria-label="Photo gallery, row two">
-      {[...row2, ...row2].map((img) => (
-        <div class="gallery-item">
-          <img src={`/gallery/${optimizedImage(img)}`} alt="" width="680" height="880" loading="lazy" decoding="async" fetchpriority="low" />
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
+<style>
+  .gallery { grid-template-columns: repeat(6, 1fr); }
+  .media { aspect-ratio: 1; }
 
-<style is:global>
-  .gallery-track {
-    display: flex;
-    gap: 0.5rem;
-    width: max-content;
+  @media (max-width: 900px) {
+    .gallery { grid-template-columns: repeat(4, 1fr); }
   }
-
-  .gallery-left {
-    animation: gallery-scroll-left var(--gallery-duration, 30s) linear infinite;
-  }
-
-  .gallery-right {
-    animation: gallery-scroll-right var(--gallery-duration, 30s) linear infinite;
-  }
-
-  .gallery-track:hover,
-  .gallery-track:focus { animation-play-state: paused; }
-
-  .gallery-item {
-    flex-shrink: 0;
-    width: 110px;
-    height: 140px;
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .gallery-item img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  @media (min-width: 480px) {
-    .gallery-item {
-      width: 140px;
-      height: 180px;
-      border-radius: 10px;
-    }
-
-    .gallery-track {
-      gap: 0.75rem;
-    }
-  }
-
-  @media (min-width: 640px) {
-    .gallery-item {
-      width: 170px;
-      height: 220px;
-      border-radius: 12px;
-    }
-
-    .gallery-track {
-      gap: 1rem;
-    }
-  }
-
-  @keyframes gallery-scroll-left {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  @keyframes gallery-scroll-right {
-    0% { transform: translateX(-50%); }
-    100% { transform: translateX(0); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .gallery-left, .gallery-right {
-      animation: none;
-    }
+  @media (max-width: 600px) {
+    .gallery { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
-
-<script>
-  function initGallerySpeed() {
-    const PIXELS_PER_SECOND = 50;
-    document.querySelectorAll('.gallery-track').forEach((track) => {
-      const halfWidth = track.scrollWidth / 2;
-      const duration = halfWidth / PIXELS_PER_SECOND;
-      (track as HTMLElement).style.setProperty('--gallery-duration', `${duration}s`);
-    });
-  }
-  initGallerySpeed();
-  document.addEventListener('astro:page-load', initGallerySpeed);
-</script>

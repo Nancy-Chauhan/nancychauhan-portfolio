@@ -1,0 +1,39 @@
+---
+// Temporary: compare design iterations. Delete src/pages/lab + src/components/lab when done.
+interface Props { base: string; current: string; live: string; variants: { key: string; name: string }[] }
+const { base, current, live, variants } = Astro.props;
+---
+
+<nav class="switcher" aria-label="Design iterations">
+  <a href={live}>Live page</a>
+  {variants.map((v) => (
+    <a href={`${base}/${v.key}#projects`} class:list={{ on: current === v.key }}>
+      <b>{v.key.toUpperCase()}</b> {v.name}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .switcher {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    z-index: 50;
+    display: flex;
+    gap: 0.25rem;
+    max-width: calc(100vw - 2rem);
+    padding: 0.3rem;
+    overflow-x: auto;
+    transform: translateX(-50%);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  a { padding: 0.4rem 0.8rem; border-radius: 999px; color: var(--text-muted); }
+  a:hover { color: var(--text); }
+  a.on { background: var(--text); color: var(--bg); }
+  b { font-weight: 600; }
+</style>

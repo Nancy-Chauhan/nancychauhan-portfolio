@@ -1,46 +1,120 @@
 ---
 import { getCollection } from "astro:content";
-import ProjectCard from "../cards/ProjectCard.astro";
 
 const projects = (await getCollection("projects"))
-  .filter((p) => p.data.featured)
+  .filter((project) => project.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
 ---
 
-<section id="projects">
-  <div class="mb-10 animate-on-scroll">
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-      <div>
-        <h2 class="text-3xl md:text-4xl font-extrabold font-sans tracking-tight mb-3">
-          <span class="section-heading">Products & Tools I've Shipped</span>
-        </h2>
-        <p class="text-lg text-[var(--color-stone-500)] font-sans">
-          From side projects to production systems.
-        </p>
-      </div>
-      <div class="hidden sm:block shrink-0">
-        <a href="/projects" class="btn-brutal btn-brutal-secondary text-sm">
-          Explore more
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
+<section id="projects" class="section wrap">
+  <div class="section-head">
+    <div>
+      <h2>Products &amp; Tools I've Shipped</h2>
+      <p>From side projects to production systems.</p>
     </div>
+    <a href="/projects" class="text-link">Explore more</a>
   </div>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    {projects.map((project, i) => (
-      <div class={`animate-on-scroll stagger-${i + 1} h-full`}>
-        <ProjectCard
-          title={project.data.title}
-          tagline={project.data.tagline}
-          techStack={project.data.techStack}
-          slug={project.id}
-        />
-      </div>
-    ))}
-  </div>
-  <div class="mt-8 text-center sm:hidden">
-    <a href="/projects" class="inline-flex btn-brutal btn-brutal-secondary text-sm">Explore more</a>
+
+  <div class="layout" data-preview-root>
+    <div class="preview media duo" aria-hidden="true">
+      {projects.map((project, i) => (
+        project.data.image && (
+          <img
+            src={project.data.image}
+            alt=""
+            class:list={{ "is-active": i === 0 }}
+            data-preview={i}
+            loading="lazy"
+            decoding="async"
+          />
+        )
+      ))}
+    </div>
+
+    <ol class="rows list" role="list">
+      {projects.map((project, i) => (
+        <li>
+          <a href={`/projects/${project.id}`} data-preview-trigger={i} class:list={{ "is-active": i === 0 }}>
+            <span class="num serif">{String(i + 1).padStart(2, "0")}</span>
+            <span class="body">
+              <span class="title serif">{project.data.title}</span>
+              <span class="tagline">{project.data.tagline}</span>
+              <span class="label">{project.data.techStack.slice(0, 3).join(" · ")}</span>
+            </span>
+            {project.data.image && (
+              <span class="thumb media duo" aria-hidden="true">
+                <img src={project.data.image} alt="" loading="lazy" decoding="async" />
+              </span>
+            )}
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
+
+<script>
+  import "../../scripts/hover-preview";
+</script>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  /* One frame, one treatment: every project image reads as part of the same set. */
+  .preview {
+    position: sticky;
+    top: 6rem;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--border);
+  }
+  .preview img {
+    position: absolute;
+    inset: 0;
+    padding: clamp(1rem, 4%, 2rem);
+    object-fit: contain;
+    opacity: 0;
+    filter: grayscale(1) contrast(1.05);
+    mix-blend-mode: multiply;
+    transition: opacity 0.5s ease, transform 0.7s var(--ease);
+  }
+  .preview img.is-active { opacity: 1; }
+  :global([data-theme="dark"]) .preview img { mix-blend-mode: normal; filter: grayscale(1) brightness(0.85); }
+
+  .list a {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.35rem 0;
+    transition: padding 0.5s var(--ease);
+  }
+  .num { color: var(--text-light); font-size: 1rem; font-style: italic; transition: color 0.4s ease; }
+  .body { display: grid; gap: 0.3rem; }
+  .title { font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 300; letter-spacing: -0.015em; line-height: 1.1; }
+  .tagline { color: var(--text-muted); font-size: 0.93rem; line-height: 1.5; }
+  .body .label { margin-top: 0.35rem; }
+  .thumb { display: none; }
+  .go { color: var(--text-light); transition: transform 0.4s var(--ease), color 0.3s ease; }
+
+  .list a.is-active .num { color: var(--accent); }
+  .list a.is-active .title { font-style: italic; }
+  .list a:hover { padding-left: 0.5rem; }
+  .list a:hover .go { color: var(--text); transform: translateX(4px); }
+
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    .preview { display: none; }
+    .list a { grid-template-columns: minmax(0, 1fr) 6.5rem; align-items: center; }
+    .num, .go { display: none; }
+    .thumb { display: block; aspect-ratio: 4 / 3; border: 1px solid var(--border); }
+    .thumb img { padding: 0.35rem; object-fit: contain; filter: grayscale(1); mix-blend-mode: multiply; }
+    :global([data-theme="dark"]) .thumb img { mix-blend-mode: normal; }
+    .list a.is-active .title { font-style: normal; }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import { getCollection } from "astro:content";
+import { isAgentNote, isPersonal } from "../../lib/posts";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !isPersonal(post) && isAgentNote(post))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 5);
+
+const [lead, ...rest] = posts;
+const fmt = (date: Date) => date.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const href = (post: (typeof posts)[number]) => post.data.externalUrl || `/blog/${post.id}`;
+const ext = (post: (typeof posts)[number]) =>
+  post.data.externalUrl ? { target: "_blank", rel: "noopener noreferrer" } : {};
+---
+
+<section id="agent-notes" class="section wrap">
+  <div class="section-head">
+    <div>
+      <span class="label">Field notes</span>
+      <h2>AI agents in production</h2>
+      <p>Benchmarks, traces and harness design from building and securing AI agents.</p>
+    </div>
+    <a href="/blog#ai-agents" class="text-link">All writing →</a>
+  </div>
+
+  {lead && (
+    <div class="layout">
+      <a href={href(lead)} {...ext(lead)} class="lead">
+        {lead.data.image && (
+          <div class="media lead-image duo">
+            <img src={lead.data.image} alt="" loading="lazy" decoding="async" />
+          </div>
+        )}
+        <span class="label">Latest · {fmt(lead.data.pubDate)}</span>
+        <h3 class="serif">{lead.data.title}</h3>
+        {lead.data.description && <p class="desc">{lead.data.description}</p>}
+        <span class="read">Read the post ↗</span>
+      </a>
+
+      <ol class="rows list">
+        {rest.map((post) => (
+          <li>
+            <a href={href(post)} {...ext(post)}>
+              <span class="label">{fmt(post.data.pubDate)} · {(post.data.tags[0] ?? "").replace(/-/g, " ")}</span>
+              <span class="title serif">{post.data.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .lead { display: block; }
+  .lead-image { margin-bottom: 1.5rem; aspect-ratio: 16 / 9; border: 1px solid var(--border); }
+  .lead .label { margin-bottom: 0.75rem; }
+  .lead h3 {
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .desc { margin-top: 0.9rem; color: var(--text-muted); font-size: 0.98rem; line-height: 1.7; }
+  .read {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--border-strong);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: border-color 0.3s ease;
+  }
+  .lead:hover .read { border-color: var(--text); }
+
+  .list a { display: block; padding: 1.6rem 0; transition: padding 0.5s var(--ease); }
+  .list a:hover { padding-left: 0.75rem; }
+  .list .label { margin-bottom: 0.5rem; }
+  .title { display: block; font-size: 1.5rem; line-height: 1.15; transition: opacity 0.3s ease; }
+  .list a:hover .title { opacity: 0.65; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+  @media (max-width: 480px) {
+    .title { font-size: 1.3rem; }
+  }
+</style>
