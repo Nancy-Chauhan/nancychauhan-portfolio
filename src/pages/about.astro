@@ -46,10 +46,6 @@ const profilePageSchema = {
               </p>
             </div>
       </details>
-      <figure class="fine" role="img" aria-label="Line drawing of a dog in a hat sitting calmly at a laptop while flames surround it, saying “Its fine”">
-        <span class="fine-layer fine-accent" aria-hidden="true"></span>
-        <span class="fine-layer fine-ink" aria-hidden="true"></span>
-      </figure>
     </div>
 
     <figure class="portrait">
@@ -93,17 +89,6 @@ const profilePageSchema = {
   .more summary::-webkit-details-marker { display: none; }
   .more[open] summary { display: none; }
   .more-body { display: grid; gap: 1.25rem; }
-
-  /* "Its fine": black and white, from two transparent layers painted with the theme text colour (outlines solid, fills as soft grey). */
-  .fine { position: relative; width: min(100%, 13rem); aspect-ratio: 740 / 500; margin: 1.25rem 0 0; }
-  .fine-layer {
-    position: absolute;
-    inset: 0;
-    -webkit-mask: center / contain no-repeat;
-    mask: center / contain no-repeat;
-  }
-  .fine-accent { background: var(--text); opacity: 0.22; -webkit-mask-image: url(/its-fine-accent.png); mask-image: url(/its-fine-accent.png); }
-  .fine-ink { background: var(--text); -webkit-mask-image: url(/its-fine-ink.png); mask-image: url(/its-fine-ink.png); }
 
   .portrait { position: sticky; top: 6rem; margin: 0; }
   .portrait .media { aspect-ratio: 3 / 4; border: 1px solid var(--border); }
