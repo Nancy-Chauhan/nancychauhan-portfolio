@@ -1,0 +1,179 @@
+---
+import { youTubeId, type Talk } from "../lib/talks";
+
+interface Props {
+  talks: Talk[];
+  columns?: 2 | 3;
+}
+
+const { talks, columns = 3 } = Astro.props;
+---
+
+<ul class:list={["talk-grid hairline-grid dim-siblings", `cols-${columns}`]} role="list">
+  {talks.map((talk) => {
+    const id = talk.video ? youTubeId(talk.video) : null;
+    const meta = `${talk.event} · ${talk.year}`;
+    const body = (
+      <>
+        <div class="media thumb duo">
+          <img src={`/talks/${id}.jpg`} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+          {talk.unavailable ? <span class="badge">No longer public</span> : <span class="play" aria-hidden="true"></span>}
+        </div>
+        <div class="caption">
+          <span class="title serif">{talk.title}</span>
+          <span class="meta">{meta}</span>
+        </div>
+      </>
+    );
+    return (
+      <li>
+        {talk.unavailable ? (
+          <div class="talk is-disabled">{body}</div>
+        ) : talk.noEmbed ? (
+          <a class="talk" href={talk.video} target="_blank" rel="noopener noreferrer" aria-label={`${talk.title} (opens YouTube)`}>{body}</a>
+        ) : (
+          <button class="talk" type="button" data-video={id} data-title={talk.title} aria-label={`Play ${talk.title}`}>{body}</button>
+        )}
+      </li>
+    );
+  })}
+</ul>
+
+<dialog class="video-dialog" aria-label="Talk video">
+  <div class="frame"></div>
+  <button class="close" type="button" aria-label="Close video">×</button>
+</dialog>
+
+<style>
+  .talk-grid { margin: 0; padding: 0; list-style: none; }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .talk {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .talk.is-disabled { cursor: default; }
+  .talk.is-disabled img { filter: grayscale(1) opacity(0.6); }
+
+  .thumb { aspect-ratio: 16 / 9; }
+
+  .play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(6px);
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.5s var(--ease);
+  }
+  .play::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 54%;
+    border-block: 7px solid transparent;
+    border-left: 11px solid #fff;
+    transform: translate(-50%, -50%);
+  }
+  .talk:hover .play,
+  .talk:focus-visible .play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+  .badge {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .caption { display: grid; gap: 0.45rem; padding: 1.25rem 1.25rem 1.5rem; }
+  .title {
+    font-size: 1.3rem;
+    line-height: 1.2;
+    text-wrap: balance;
+    transition: opacity 0.3s ease;
+  }
+  .talk:hover .title { opacity: 0.65; }
+
+  .video-dialog {
+    width: min(1100px, 92vw);
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: #000;
+    overflow: visible;
+  }
+  .video-dialog::backdrop { background: rgba(0, 0, 0, 0.92); }
+  .frame { aspect-ratio: 16 / 9; }
+  .frame :global(iframe) { width: 100%; height: 100%; border: 0; }
+  .close {
+    position: absolute;
+    top: -2.75rem;
+    right: 0;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    background: none;
+    color: #fff;
+    font-size: 1.75rem;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.75;
+  }
+  .close:hover { opacity: 1; }
+
+  @media (max-width: 900px) {
+    .cols-3 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .cols-3,
+    .cols-2 { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLDialogElement>(".video-dialog").forEach((dialog) => {
+    const grid = dialog.previousElementSibling;
+    const frame = dialog.querySelector<HTMLElement>(".frame")!;
+    let opener: HTMLElement | null = null;
+
+    grid?.querySelectorAll<HTMLButtonElement>("button[data-video]").forEach((button) => {
+      button.addEventListener("click", () => {
+        opener = button;
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video}?autoplay=1&rel=0`;
+        iframe.title = button.dataset.title ?? "Talk video";
+        iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        iframe.allowFullscreen = true;
+        frame.replaceChildren(iframe);
+        dialog.showModal();
+      });
+    });
+
+    const close = () => dialog.close();
+    dialog.querySelector(".close")?.addEventListener("click", close);
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) close(); });
+    dialog.addEventListener("close", () => {
+      frame.replaceChildren();
+      opener?.focus();
+    });
+  });
+</script>

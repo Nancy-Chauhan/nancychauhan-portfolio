@@ -1,74 +1,121 @@
 ---
-import PixelArt from "../PixelArt.astro";
-import { featureArt } from "../../lib/pixel-art";
-
+// Thin line drawings (120 × 72, 1px strokes). `dots` are [x, y, r] circles drawn over the lines;
+// the accent path and accent dots use the site's purple.
 const features = [
-  { icon: "product", title: "Product Thinking", description: "User research, roadmaps, and shipping ideas that stick.", bg: "#ede9fe", accent: "#7557d9" },
-  { icon: "ai", title: "All Things AI", description: "Building, evaluating, and securing AI agents in production.", bg: "#dbeafe", accent: "#438bd1" },
-  { icon: "security", title: "Security", description: "Breaking systems to build them better.", bg: "#fce7f3", accent: "#e94b91" },
-  { icon: "opensource", title: "Open Source", description: "Women in Cloud Native Founder · GSoC · K8s Release Team", bg: "#d1fae5", accent: "#2ea36e" },
+  {
+    title: "Product Thinking",
+    description: "User research, roadmaps, and shipping ideas that stick.",
+    // a roadmap: three steps along a path, ending in a flag
+    art: { ink: "M14 52 H100 M100 52 V20", dots: [[22, 52, 5], [48, 52, 5], [74, 52, 5]], accent: "M100 20 H114 L110 26 L114 32 H100", accentDots: [] },
+  },
+  {
+    title: "All Things AI",
+    description: "Building, evaluating, and securing AI agents in production.",
+    // an agent: one core node calling out to tools
+    art: { ink: "M60 36 L22 14 M60 36 L20 58 M60 36 L100 14 M60 36 L100 58", dots: [[22, 14, 5], [20, 58, 5], [100, 14, 5], [100, 58, 5]], accent: "M56 36 H64 M60 32 V40", accentDots: [[60, 36, 10]] },
+  },
+  {
+    title: "Security",
+    description: "Breaking systems to build them better.",
+    // a shield with a keyhole
+    art: { ink: "M60 8 L84 16 V36 C84 52 72 62 60 66 C48 62 36 52 36 36 V16 Z M18 36 H28 M92 36 H102", dots: [], accent: "M58 34 L56 46 H64 L62 34", accentDots: [[60, 31, 5]] },
+  },
+  {
+    title: "Open Source",
+    description: "Women in Cloud Native Founder · GSoC · K8s Release Team",
+    // a branch that forks off main and merges back in
+    art: { ink: "M10 50 H110 M36 50 C46 50 46 24 56 24 H70 C80 24 80 50 90 50", dots: [[36, 50, 4], [90, 50, 4], [108, 50, 4]], accent: "", accentDots: [[63, 24, 4]] },
+  },
 ];
 ---
 
-<section>
-  <div class="mb-10 animate-on-scroll">
-    <h2 class="text-3xl md:text-4xl font-extrabold font-sans tracking-tight mb-3">
-      <span class="section-heading">What I Build & Ship</span>
-    </h2>
-    <p class="text-lg text-[var(--color-stone-500)] font-sans">
-      Product, AI, security, and open source.
-    </p>
-  </div>
+<section class="section band">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>What I Build &amp; Ship</h2>
+        <p>Product, AI, security, and open source.</p>
+      </div>
+    </div>
 
-  <ul class="skill-strip card-brutal animate-on-scroll">
-    {features.map((feature, i) => (
-      <li class="skill" style="--feature-accent: var(--pixel-purple);">
-        <span class="skill-head">
-          <span class="skill-icon" aria-hidden="true"><PixelArt rows={featureArt[feature.icon]} /></span>
-          <span class="skill-num" aria-hidden="true">0{i + 1}</span>
-        </span>
-        <h3 class="skill-title">{feature.title}</h3>
-        <p class="skill-desc">{feature.description}</p>
-      </li>
-    ))}
-  </ul>
+    <ol class="pillars hairline-grid" role="list">
+      {features.map((feature, i) => (
+        <li>
+          <svg class="art" viewBox="0 0 120 72" fill="none" aria-hidden="true">
+            <path d={feature.art.ink} />
+            {feature.art.dots.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} />)}
+            {feature.art.accentDots.map(([cx, cy, r]) => <circle class="a" cx={cx} cy={cy} r={r} />)}
+            {feature.art.accent && <path class="a" d={feature.art.accent} />}
+          </svg>
+          <span class="num serif">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="serif">{feature.title}</h3>
+          <p>{feature.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
 </section>
 
 <style>
-  .skill-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; overflow: hidden; }
-  .skill {
-    position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: 1.6rem 1.5rem 1.6rem;
-    transition: background 0.15s;
+  .pillars {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  .skill:hover { background: var(--bg-subtle); }
-  .skill + .skill { border-left: 2px solid var(--pixel-ink); }
-  .skill-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.6rem; }
-  .skill-icon {
-    display: block; width: 5.25rem; aspect-ratio: 4 / 3; overflow: hidden;
-    border: 2px solid var(--pixel-ink); background: var(--pixel-paper); box-shadow: 3px 3px 0 var(--pixel-shadow);
-    transition: transform 0.15s, box-shadow 0.15s;
+  .pillars li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.4rem 1.5rem 1.6rem;
+    transition: background-color 0.4s ease;
   }
-  .skill:hover .skill-icon { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pixel-shadow); }
-  .skill-icon :global(.pixel-art) { display: block; width: 100%; height: 100%; }
-  .skill-num { color: var(--text-muted); font-family: var(--pixel-font); font-size: 0.8rem; font-weight: 700; }
-  .skill-title { color: var(--text-primary); font-size: 1.1rem; font-weight: 800; line-height: 1.3; }
-  .skill-desc { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; }
+  .pillars li:hover { background: var(--bg-alt); }
+
+  .art {
+    width: 100%;
+    max-width: 9rem;
+    height: auto;
+    margin-bottom: 1.25rem;
+    stroke: var(--text-muted);
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    transition: stroke 0.4s ease;
+  }
+  .art path, .art circle { vector-effect: non-scaling-stroke; }
+  .art circle { fill: var(--bg); }
+  :global(.band) .art circle { fill: var(--bg-sunk); }
+  .art .a { stroke: var(--accent); }
+  li:hover .art { stroke: var(--text); }
+
+  .num {
+    color: var(--text-light);
+    font-size: 1rem;
+    font-style: italic;
+    transition: color 0.4s ease;
+  }
+  h3 {
+    font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+  p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.55; }
+
+  li:hover .num { color: var(--accent); }
+  li:hover h3 { font-style: italic; }
+
   @media (max-width: 900px) {
-    .skill-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .skill:nth-child(3) { border-left: 0; }
-    .skill:nth-child(n + 3) { border-top: 2px solid var(--pixel-ink); }
+    .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 480px) {
-    .skill-strip { grid-template-columns: 1fr; }
-    .skill {
-      display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr;
-      column-gap: 1rem; row-gap: 0.2rem; padding: 1rem;
-    }
-    .skill + .skill { border-left: 0; border-top: 2px solid var(--pixel-ink); }
-    .skill-head { grid-row: 1 / 3; margin: 0; }
-    .skill-num { display: none; }
-    .skill-icon { width: 3.5rem; }
-    .skill-title { font-size: 0.98rem; align-self: end; }
-    .skill-desc { font-size: 0.85rem; }
+  /* Phones keep the 2×2 boxes (same on every device); everything inside just gets smaller. */
+  @media (max-width: 560px) {
+    .pillars li { gap: 0.4rem; padding: 1rem 0.9rem 1.15rem; }
+    .art { max-width: 5.5rem; margin-bottom: 0.5rem; }
+    .num { font-size: 0.85rem; }
+    h3 { font-size: clamp(1.1rem, 5vw, 1.35rem); }
+    p { font-size: 0.78rem; line-height: 1.5; }
   }
 </style>

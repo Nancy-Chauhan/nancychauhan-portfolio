@@ -1,0 +1,58 @@
+---
+// Project rows (homepage "Products & Tools" and /projects): number, name, tagline, tags, arrow.
+// compact (homepage): one AI concept tag. Full (/projects): all concepts plus one language.
+import type { CollectionEntry } from "astro:content";
+interface Props { projects: CollectionEntry<"projects">[]; compact?: boolean }
+const { projects, compact = false } = Astro.props;
+const brand = /claude|openai|anthropic|plugin|api\b/i;
+const tagsFor = (p: CollectionEntry<"projects">) =>
+  compact
+    ? [p.data.aiConcepts[0] ?? p.data.techStack[0]]
+    : [...p.data.aiConcepts, ...p.data.techStack.filter((t) => !brand.test(t)).slice(0, 1)];
+---
+
+<ol class="rows list" role="list">
+  {projects.map((project, i) => (
+    <li>
+      <a href={`/projects/${project.id}`}>
+        <span class="num serif">{String(i + 1).padStart(2, "0")}</span>
+        <span class="body">
+          <span class="title serif">{project.data.title}</span>
+          <span class="tagline">{project.data.tagline}</span>
+        </span>
+        <span class="label stack">{tagsFor(project).join(" · ")}</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .list a {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    transition: padding 0.5s var(--ease);
+  }
+  .num { color: var(--text-light); font-size: 1rem; font-style: italic; transition: color 0.4s ease; }
+  .body { display: grid; gap: 0.3rem; }
+  .title { font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 300; letter-spacing: -0.015em; line-height: 1.1; }
+  .tagline { color: var(--text-muted); font-size: 0.93rem; line-height: 1.5; }
+  .stack { text-align: right; max-width: 18rem; }
+  .go { color: var(--text-light); transition: transform 0.4s var(--ease), color 0.3s ease; }
+
+  .list a:hover { padding-left: 0.5rem; }
+  .list a:hover .num { color: var(--accent); }
+  .list a:hover .title { font-style: italic; }
+  .list a:hover .go { color: var(--text); transform: translateX(4px); }
+
+  @media (max-width: 820px) {
+    .list a { grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 1rem; padding: 1.15rem 0; }
+    .num { display: none; }
+    .stack { grid-column: 1; grid-row: 2; text-align: left; max-width: none; }
+    .go { grid-column: 2; grid-row: 1; }
+    .title { font-size: 1.45rem; }
+  }
+</style>

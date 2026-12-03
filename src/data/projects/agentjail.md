@@ -6,6 +6,7 @@ github: "https://github.com/LuD1161/agentjail"
 demo: "https://agentjail.io/"
 featured: false
 order: 0
+image: "/projects/agentjail-flow.svg"
 aiConcepts:
   - Coding-agent guardrails
   - Policy enforcement

@@ -1,61 +1,80 @@
 ---
-import PixelCompanion from "../PixelCompanion.astro";
 ---
 
-<section class="pixel-hero">
-  <div class="pixel-sky" aria-hidden="true">
-    <span class="pixel-cloud cloud-one"></span>
-    <span class="pixel-cloud cloud-two"></span>
-    <span class="pixel-star star-one">✦</span>
-    <span class="pixel-star star-two">+</span>
-    <span class="pixel-star star-three">✦</span>
-  </div>
-
-  <div class="relative z-10 mx-auto max-w-6xl px-6 pb-12 pt-14 md:px-24 md:pb-16 md:pt-20">
-    <div class="grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-14">
-      <div class="order-2 md:order-1">
-        <p class="pixel-overline">AI ENGINEER · PRODUCT BUILDER</p>
-        <h1 class="pixel-title">
-          Hi, I’m <span>Nancy</span>.<br />
-          I love to build<br />
-          and <mark>ship.</mark>
-        </h1>
-        <p class="pixel-lede">
-          I turn user problems into products across AI agents, security, and open source. Then I share what I learn along the way.
-        </p>
-
-        <div class="hero-actions flex flex-wrap gap-3 mt-8">
-          <a href="/projects" class="pixel-button pixel-button-primary">
-            <span aria-hidden="true">▶</span> Start exploring
-          </a>
-          <a href="/about" class="pixel-button pixel-button-ghost">About player</a>
-        </div>
-
-      </div>
-
-      <div class="hero-profile relative order-1 md:order-2">
-        <a href="/about" class="pixel-profile-shell" aria-label="Learn more about Nancy Chauhan">
-          <div class="pixel-window-bar">
-            <span>PLAYER_PROFILE.exe</span>
-            <div><i></i><i></i><i></i></div>
-          </div>
-          <div class="pixel-profile-image">
-            <img
-              src="/nancy-speaking-1400.webp"
-              alt="Nancy Chauhan speaking at a technology conference"
-              width="1400"
-              height="989"
-              decoding="async"
-              fetchpriority="high"
-            />
-            <span class="pixel-photo-label">NANCY // LVL. 10</span>
-          </div>
-        </a>
-        <PixelCompanion />
-      </div>
+<section class="hero wrap">
+  <div class="text">
+    <span class="label">AI Engineer · Product builder</span>
+    <h1>Hi, I’m Nancy.<br />I love to build and <em>ship.</em></h1>
+    <p>I turn user problems into products across AI agents, security, and open source. Then I share what I learn along the way.</p>
+    <div class="links">
+      <a href="/projects" class="text-link">Start exploring</a>
+      <a href="/about" class="text-link is-muted">About me</a>
     </div>
   </div>
+
+  <a href="/about" class="photo" aria-label="Learn more about Nancy Chauhan">
+    <div class="media">
+      <img
+        src="/nancy-speaking-1400.webp"
+        alt="Nancy Chauhan speaking at a technology conference"
+        width="1400"
+        height="989"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </a>
 </section>
 
 <style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2.5rem, 4.5vw, 3.5rem);
+  }
+
+  .text > * { opacity: 0; animation: fadeUp 0.7s var(--ease) forwards; }
+  .text > :nth-child(2) { animation-delay: 0.08s; }
+  .text > :nth-child(3) { animation-delay: 0.16s; }
+  .text > :nth-child(4) { animation-delay: 0.24s; }
+
+  .label { margin-bottom: 1.1rem; }
+  h1 {
+    margin-bottom: 1.1rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+  }
+  h1 em { color: var(--accent); font-style: italic; }
+  p {
+    max-width: 30rem;
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; margin-top: 1.6rem; }
+
+  .photo {
+    display: block;
+    justify-self: end;
+    width: 100%;
+    max-width: 19rem;
+    opacity: 0;
+    animation: fadeUp 0.9s var(--ease) 0.25s forwards;
+  }
+  .photo .media { aspect-ratio: 4 / 5; border: 1px solid var(--border); }
+  .photo img { object-position: 33% 50%; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; }
+    .photo { order: -1; justify-self: start; max-width: 100%; }
+    /* Square keeps her full height (the photo is wider than tall); only empty wall is trimmed. */
+    .photo .media { aspect-ratio: 1 / 1; }
+    .photo img { object-position: 32% 50%; }
+  }
 </style>

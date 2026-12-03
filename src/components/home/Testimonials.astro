@@ -1,216 +1,163 @@
 ---
-import { testimonials, featuredNames } from "../../data/testimonials";
-import FeaturedQuotes from "../FeaturedQuotes.astro";
+import { testimonials, featured, featuredNames } from "../../data/testimonials";
 
-const visibleTestimonials = testimonials.filter((t) => !featuredNames.has(t.name));
+const rest = testimonials.filter((t) => !featuredNames.has(t.name));
 ---
 
-<section>
-  <div class="mb-10">
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-      <div>
-        <h2 class="text-3xl md:text-4xl font-extrabold font-sans tracking-tight mb-3 animate-on-scroll">
-          <span class="section-heading">What People Say</span>
-        </h2>
-        <p class="text-lg text-[var(--color-stone-500)] font-sans animate-on-scroll">
-          From colleagues, mentors, and collaborators.
-        </p>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="/wall-of-love" class="wol-head btn-brutal btn-brutal-secondary text-sm">Wall of Love →</a>
-      </div>
+<section id="kind-words" class="section band">
+  <div class="wrap">
+  <div class="section-head">
+    <div>
+      <h2>What People Say</h2>
+      <p>From colleagues, mentors, and collaborators.</p>
+    </div>
+    <a href="/wall-of-love" class="text-link">Wall of Love</a>
+  </div>
+
+  <div class="featured">
+    {featured.map((t) => (
+      <figure class="feat">
+        <span class="label">{t.context}</span>
+        <blockquote class="serif">“{t.highlight}”</blockquote>
+        <figcaption>
+          <img src={t.img} alt="" width="40" height="40" loading="lazy" decoding="async" />
+          <span>
+            <span class="name">{t.name}</span>
+            <span class="role">{t.title}</span>
+          </span>
+        </figcaption>
+        <details>
+          <summary class="text-link is-muted">Read full</summary>
+          <p>{t.quote}</p>
+        </details>
+      </figure>
+    ))}
+  </div>
+
+  <div class="more-head">
+    <span class="label">More from colleagues · {rest.length}</span>
+    <div class="arrows">
+      <button type="button" class="round" data-dir="-1" aria-label="Previous testimonials">←</button>
+      <button type="button" class="round" data-dir="1" aria-label="Next testimonials">→</button>
     </div>
   </div>
 
-  <FeaturedQuotes class="mb-8" />
+  <ul class="quotes" role="region" aria-label="Testimonials" tabindex="0">
+    {rest.map((t) => (
+      <li>
+        <figure>
+          <figcaption>
+            <img src={t.img} alt="" width="40" height="40" loading="lazy" decoding="async" />
+            <span>
+              <span class="name">{t.name}</span>
+              <span class="role">{t.title}</span>
+            </span>
+          </figcaption>
+          <blockquote class:list={[t.quote.length > 480 && "is-long"]}>“{t.quote}”</blockquote>
+          {t.quote.length > 480 && <button type="button" class="text-link is-muted more" aria-expanded="false">Read more</button>}
+        </figure>
+      </li>
+    ))}
+  </ul>
 
-  <div class="hidden sm:flex items-center justify-between gap-4 mb-4">
-    <p class="font-sans text-sm font-semibold text-[var(--text-secondary)]">
-      More from colleagues <span class="text-[var(--text-muted)] font-normal">· {visibleTestimonials.length} more · <span class="hidden sm:inline">use the arrows or scroll</span><span class="sm:hidden">swipe</span> →</span>
-    </p>
-    <div class="flex items-center gap-2 shrink-0">
-      <button id="testimonial-prev" type="button" class="inline-flex items-center justify-center w-10 h-10 border-2 border-[var(--border)] bg-[var(--bg-card)] shadow-brutal-sm hover:bg-[var(--color-purple)] hover:text-white transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default disabled:hover:bg-[var(--bg-card)] disabled:hover:text-current" aria-label="Previous testimonials" disabled>
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" /></svg>
-      </button>
-      <button id="testimonial-next" type="button" class="inline-flex items-center justify-center w-10 h-10 border-2 border-[var(--border)] bg-[var(--bg-card)] shadow-brutal-sm hover:bg-[var(--color-purple)] hover:text-white transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-default disabled:hover:bg-[var(--bg-card)] disabled:hover:text-current" aria-label="Next testimonials">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
-      </button>
-    </div>
-  </div>
-
-  <div class="hidden sm:block relative carousel-wrap" data-at-end="false" data-at-start="true">
-    <div id="testimonial-carousel" class="flex gap-5 overflow-x-auto scroll-smooth no-scrollbar" role="region" aria-label="Testimonials" tabindex="0">
-      {visibleTestimonials.map((t, i) => (
-        <article
-          class="shrink-0 w-[250px] md:w-[320px] h-[260px] md:h-[280px] flip-card"
-          data-testimonial-card
-          data-testimonial-name={t.name}
-          role="button"
-          tabindex="0"
-          aria-expanded="false"
-          aria-label={`Read full testimonial from ${t.name}`}
-        >
-          <div class="flip-card-inner">
-            {/* Front */}
-            <div class="flip-card-front card-brutal p-4 md:p-5 flex flex-col" data-testimonial-front>
-              <div class="flex items-center gap-3 mb-4">
-                {t.img ? (
-                  <img src={t.img} alt={t.name} width="40" height="40" loading="lazy" decoding="async" class="w-10 h-10 rounded-full object-cover border-2 border-[var(--color-stone-300)]" />
-                ) : (
-                  <div class="w-10 h-10 rounded-full bg-[var(--color-purple)] flex items-center justify-center text-white font-bold font-sans text-sm border-2 border-[var(--color-stone-300)]">
-                    {t.name.split(' ').map((n: string) => n[0]).join('')}
-                  </div>
-                )}
-                <div>
-                  <p class="font-sans text-sm font-bold text-[var(--text-primary)]">{t.name}</p>
-                  <p class="font-sans text-xs text-[var(--text-muted)]">{t.title}</p>
-                </div>
-              </div>
-              <p class="text-sm font-sans text-[var(--text-secondary)] leading-relaxed flex-1 min-h-0 overflow-hidden quote-fade">
-                {t.quote}
-              </p>
-              <p class="mt-2 text-xs font-sans text-[var(--color-purple)] font-semibold">Read full →</p>
-            </div>
-            {/* Back */}
-            <div class="flip-card-back card-brutal p-4 md:p-5 flex flex-col" data-testimonial-back aria-hidden="true" inert>
-              <div class="flex items-center gap-3 mb-3">
-                {t.img ? (
-                  <img src={t.img} alt="" width="32" height="32" loading="lazy" decoding="async" class="w-8 h-8 rounded-full object-cover border-2 border-[var(--color-stone-300)]" />
-                ) : (
-                  <div class="w-8 h-8 rounded-full bg-[var(--color-purple)] flex items-center justify-center text-white font-bold font-sans text-xs border-2 border-[var(--color-stone-300)]">
-                    {t.name.split(' ').map((n: string) => n[0]).join('')}
-                  </div>
-                )}
-                <p class="font-sans text-xs font-bold text-[var(--text-primary)]">{t.name}</p>
-              </div>
-              <p class="text-xs font-sans text-[var(--text-secondary)] leading-relaxed overflow-y-auto flex-1 no-scrollbar">
-                {t.quote}
-              </p>
-              <p class="mt-2 text-xs font-sans text-[var(--color-purple)] font-semibold">← Back</p>
-            </div>
-          </div>
-        </article>
-      ))}
-    </div>
-  </div>
-  <!-- Phones: one link instead of a second swipe row. -->
   <a href="/wall-of-love" class="wol-cta">
     <span>Read all {testimonials.length} on the Wall of Love</span>
     <span aria-hidden="true">→</span>
   </a>
+  </div>
 </section>
 
 <style>
-  .wol-cta {
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.15rem;
-    border: 2px solid var(--pixel-ink); background: var(--pixel-card); box-shadow: 4px 4px 0 var(--pixel-shadow);
-    color: var(--pixel-ink); font-family: var(--pixel-font); font-size: 0.9rem; font-weight: 700;
+  .featured {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+    margin-bottom: clamp(3rem, 6vw, 4.5rem); border: 1px solid var(--border); background: var(--border);
   }
-  .wol-cta:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--pixel-shadow); }
-  @media (min-width: 640px) { .wol-cta { display: none; } }
-  @media (max-width: 639px) { .wol-head { display: none !important; } }
-  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-  #testimonial-carousel { padding-bottom: 6px; padding-right: 6px; }
-  .quote-fade { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
-  .carousel-wrap::before,
-  .carousel-wrap::after {
-    content: ""; position: absolute; top: 0; bottom: 0; width: 4rem; z-index: 2; pointer-events: none; transition: opacity 0.2s;
-  }
-  .carousel-wrap::before { left: 0; background: linear-gradient(to right, var(--pixel-paper), transparent); }
-  .carousel-wrap::after { right: 0; background: linear-gradient(to left, var(--pixel-paper), transparent); }
-  .carousel-wrap[data-at-start="true"]::before,
-  .carousel-wrap[data-at-end="true"]::after { opacity: 0; }
-  .flip-card {
-    perspective: 1000px;
+  .feat { display: flex; flex-direction: column; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--bg); }
+  .feat blockquote { flex: 1; color: var(--text); font-size: clamp(1.35rem, 2vw, 1.6rem); font-weight: 300; line-height: 1.35; letter-spacing: -0.01em; }
+  .feat figcaption { margin-bottom: 0; }
+  .feat details p { margin-top: 0.85rem; color: var(--text-muted); font-size: 0.88rem; font-weight: 300; line-height: 1.7; }
+  .feat summary { cursor: pointer; list-style: none; width: fit-content; }
+  .feat summary::-webkit-details-marker { display: none; }
+
+  .more-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+
+  .arrows { display: flex; gap: 0.5rem; }
+  .round {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
     cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease;
   }
+  .round:hover { color: var(--text); border-color: var(--border-strong); }
 
-  .flip-card-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    transform-style: preserve-3d;
+  .quotes {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(24rem, 84%);
+    gap: 3rem;
+    align-items: start;
+    margin: 0;
+    padding: 0 0 1rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
+  .quotes::-webkit-scrollbar { display: none; }
+  li { scroll-snap-align: start; padding-top: 1.75rem; border-top: 1px solid var(--border); }
 
-  .flip-card.flipped .flip-card-inner {
-    transform: rotateY(180deg);
+  figcaption { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem; }
+  img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+  .name { display: block; font-size: 0.85rem; font-weight: 500; }
+  .role { display: block; color: var(--text-light); font-size: 0.78rem; line-height: 1.4; }
+  blockquote {
+    color: var(--text);
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.5;
   }
-
-  .flip-card-front,
-  .flip-card-back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
+  .is-long {
+    display: -webkit-box;
     overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 8;
   }
-
-  .flip-card-back {
-    transform: rotateY(180deg);
+  .is-long.open { display: block; }
+  .more { margin-top: 1rem; padding: 0 0 4px; border: 0; background: none; cursor: pointer; }
+  .wol-cta { display: none; }
+  @media (max-width: 720px) {
+    .featured { grid-template-columns: 1fr; }
+    .more-head, .quotes { display: none; }
+    .section-head .text-link { display: none; }
+    .wol-cta {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      color: var(--text); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+    }
   }
 </style>
 
 <script>
-  function initTestimonialCarousel() {
-    const carousel = document.getElementById('testimonial-carousel');
-    const prev = document.getElementById('testimonial-prev') as HTMLButtonElement | null;
-    const next = document.getElementById('testimonial-next') as HTMLButtonElement | null;
-    const firstCard = carousel?.querySelector<HTMLElement>('[data-testimonial-card]');
-    const gap = carousel ? Number.parseFloat(getComputedStyle(carousel).columnGap) || 0 : 0;
-    const scrollAmount = (firstCard?.offsetWidth || 320) + gap;
+  document.querySelectorAll<HTMLButtonElement>("#kind-words .more").forEach((button) => {
+    button.addEventListener("click", () => {
+      const open = button.previousElementSibling?.classList.toggle("open") ?? false;
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = open ? "Show less" : "Read more";
+    });
+  });
 
-    if (prev && !prev.dataset.carouselBound) {
-      prev.dataset.carouselBound = 'true';
-      prev.addEventListener('click', () => carousel?.scrollBy({ left: -scrollAmount, behavior: 'smooth' }));
-    }
-    if (next && !next.dataset.carouselBound) {
-      next.dataset.carouselBound = 'true';
-      next.addEventListener('click', () => carousel?.scrollBy({ left: scrollAmount, behavior: 'smooth' }));
-    }
-
-    const wrap = carousel?.parentElement;
-    const updateEdges = () => {
-      if (!carousel) return;
-      const atStart = carousel.scrollLeft <= 4;
-      const atEnd = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 4;
-      if (prev) prev.disabled = atStart;
-      if (next) next.disabled = atEnd;
-      wrap?.setAttribute('data-at-start', String(atStart));
-      wrap?.setAttribute('data-at-end', String(atEnd));
-    };
-    if (carousel && !carousel.dataset.edgesBound) {
-      carousel.dataset.edgesBound = 'true';
-      carousel.addEventListener('scroll', updateEdges, { passive: true });
-      window.addEventListener('resize', updateEdges);
-    }
-    updateEdges();
-
-    document.querySelectorAll<HTMLElement>('[data-testimonial-card]').forEach((card) => {
-      if (card.dataset.flipBound) return;
-      card.dataset.flipBound = 'true';
-      const front = card.querySelector<HTMLElement>('[data-testimonial-front]');
-      const back = card.querySelector<HTMLElement>('[data-testimonial-back]');
-      const name = card.dataset.testimonialName || 'this person';
-      const toggle = () => {
-        const flipped = card.classList.toggle('flipped');
-        card.setAttribute('aria-expanded', String(flipped));
-        card.setAttribute('aria-label', flipped ? `Show summary of testimonial from ${name}` : `Read full testimonial from ${name}`);
-        front?.setAttribute('aria-hidden', String(flipped));
-        back?.setAttribute('aria-hidden', String(!flipped));
-        if (back) back.inert = !flipped;
-      };
-      card.addEventListener('click', toggle);
-      card.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          toggle();
-        }
+  document.querySelectorAll<HTMLElement>("#kind-words").forEach((section) => {
+    const list = section.querySelector<HTMLElement>(".quotes");
+    section.querySelectorAll<HTMLButtonElement>("[data-dir]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const step = (list?.firstElementChild as HTMLElement | null)?.offsetWidth ?? 360;
+        list?.scrollBy({ left: Number(button.dataset.dir) * (step + 48), behavior: "smooth" });
       });
     });
-  }
-  initTestimonialCarousel();
-  document.addEventListener('astro:page-load', initTestimonialCarousel);
+  });
 </script>

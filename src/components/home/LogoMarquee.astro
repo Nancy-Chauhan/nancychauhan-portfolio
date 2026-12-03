@@ -1,92 +1,81 @@
 ---
-// Each logo gets a tailored width to ensure equal visual weight
-// Square icons get narrow widths, horizontal wordmarks get wider
-// Order matters: the first few are what visitors see before the marquee starts moving.
-const logos: { name: string; href: string; src: string; style: string; note?: string }[] = [
-  { name: "Arize AI", note: "now part of Dynatrace", href: "https://arize.com/", src: "/logos/arize.svg", style: "height:24px;width:auto;" },
-  { name: "Exostellar", note: "now part of Qualcomm", href: "https://www.qualcomm.com/data-center", src: "/logos/exostellar.svg", style: "height:20px;width:auto;" },
-  { name: "LocalStack", href: "https://www.localstack.cloud/", src: "/logos/localstack.svg", style: "height:26px;width:auto;" },
-  { name: "Blinkit", href: "https://blinkit.com/", src: "/logos/blinkit.svg", style: "height:24px;width:auto;" },
-  { name: "ONA", note: "formerly Gitpod, now part of OpenAI", href: "https://ona.com/", src: "/logos/ona.svg", style: "height:24px;width:auto;" },
-  { name: "Rootly", href: "https://rootly.com/", src: "/logos/rootly.png", style: "height:22px;width:auto;" },
-  { name: "Processing Foundation", href: "https://processingfoundation.org/", src: "/logos/processing-foundation.png", style: "height:36px;width:36px;" },
-  { name: "FOSSi Foundation", href: "https://fossi-foundation.org/", src: "/logos/fossi.svg", style: "height:26px;width:auto;" },
-  { name: "Zeotap", href: "https://zeotap.com/", src: "/logos/zeotap.svg", style: "height:22px;width:auto;" },
+// Each logo gets a tailored height so wordmarks and square icons carry equal visual weight.
+// Arize must be the first logo people read. The strip's left edge fades out, so one minor logo
+// sits in front of it (in the fade) and Arize lands in clear view; the strip waits before moving.
+const logos: { name: string; href: string; src: string; h: number; note?: string; lift?: boolean; boost?: boolean }[] = [
+  { name: "Zeotap", href: "https://zeotap.com/", src: "/logos/zeotap.svg", h: 20, boost: true },
+  { name: "Arize AI", note: "now part of Dynatrace", href: "https://arize.com/", src: "/logos/arize.svg", h: 22, lift: true },
+  { name: "Exostellar", note: "now part of Qualcomm", href: "https://www.qualcomm.com/data-center", src: "/logos/exostellar.svg", h: 18, lift: true },
+  { name: "LocalStack", href: "https://www.localstack.cloud/", src: "/logos/localstack.svg", h: 24, lift: true },
+  { name: "Blinkit", href: "https://blinkit.com/", src: "/logos/blinkit.svg", h: 22 },
+  { name: "ONA", note: "formerly Gitpod, now part of OpenAI", href: "https://ona.com/", src: "/logos/ona.svg", h: 22, lift: true },
+  { name: "Rootly", href: "https://rootly.com/", src: "/logos/rootly.png", h: 20, lift: true },
+  { name: "Processing Foundation", href: "https://processingfoundation.org/", src: "/logos/processing-foundation.png", h: 32, boost: true },
+  { name: "FOSSi Foundation", href: "https://fossi-foundation.org/", src: "/logos/fossi.svg", h: 24, boost: true },
 ];
 ---
 
-<section class="py-12 mx-auto max-w-6xl px-6 md:px-24">
-  <div class="logo-heading mb-8">
-    <p class="text-center text-sm text-[var(--text-secondary)] font-sans">
-      Organisations I've worked and collaborated with
-    </p>
-  </div>
-  <div class="relative overflow-hidden">
-    <div class="marquee-track flex items-center gap-14 w-max" data-marquee-track>
-      {[...logos, ...logos].map((logo, index) => (
-        <a
-          href={logo.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="logo-item shrink-0 flex items-center justify-center"
-          title={logo.note ? `${logo.name} (${logo.note})` : logo.name}
-          aria-label={index < logos.length ? `Visit ${logo.name}${logo.note ? ` (${logo.note})` : ""}` : undefined}
-          aria-hidden={index >= logos.length ? "true" : undefined}
-          tabindex={index >= logos.length ? -1 : undefined}
-        >
-          <img src={logo.src} alt={index < logos.length ? logo.name : ""} aria-hidden={index >= logos.length ? "true" : undefined} style={logo.style} class="logo-light object-contain" />
-          <img src={logo.src} alt="" aria-hidden="true" style={logo.style} class="logo-dark object-contain" />
-        </a>
-      ))}
-    </div>
+<section class="orgs" aria-labelledby="orgs-label">
+  <p id="orgs-label" class="label">Organisations I've worked and collaborated with</p>
+  <div class="viewport">
+    <ul class="track" role="list">
+      {[...logos, ...logos].map((logo, i) => {
+        const copy = i >= logos.length;
+        return (
+          <li aria-hidden={copy ? "true" : undefined}>
+            <a href={logo.href} target="_blank" rel="noopener noreferrer" tabindex={copy ? -1 : undefined} title={logo.note ? `${logo.name} (${logo.note})` : logo.name} aria-label={copy ? undefined : `${logo.name}${logo.note ? ` (${logo.note})` : ""}`}>
+              <img src={logo.src} alt="" class:list={{ lift: logo.lift, boost: logo.boost }} style={`height:${logo.h}px`} loading="lazy" decoding="async" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   </div>
 </section>
 
 <style>
-  .logo-heading { position: relative; display: flex; align-items: center; justify-content: center; min-height: 2.5rem; }
-  .marquee-track { animation: marquee var(--marquee-duration, 22s) linear 2.5s infinite; }
-  .marquee-track:hover,
-  .marquee-track:focus-within { animation-play-state: paused; }
-  .logo-item {
-    min-width: 4rem;
-    min-height: 3rem;
-    padding: 0.45rem 0.65rem;
-    border: 2px solid transparent;
-    transition: background 0.12s ease, border-color 0.12s ease;
+  .orgs {
+    padding: 2.25rem 0 2.5rem;
+    border-block: 1px solid var(--border);
+    text-align: center;
   }
-  .logo-item:hover,
-  .logo-item:focus-visible {
-    border-color: var(--pixel-ink);
-    background: var(--pixel-card);
-  }
-  .logo-dark { display: none; }
+  .label { margin-bottom: 1.75rem; padding-inline: var(--gutter); }
 
-  :global(html[data-theme="dark"]) .logo-light { display: none; }
-  :global(html[data-theme="dark"]) .logo-dark {
-    display: block;
-    filter: grayscale(1) brightness(0) invert(1);
-    opacity: 1;
+  .viewport {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
+  .track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    animation: marquee 45s linear 2.5s infinite;
+  }
+  .viewport:hover .track { animation-play-state: paused; }
+  li { padding-inline: clamp(1.75rem, 4vw, 3.25rem); }
+  a { display: grid; place-items: center; height: 40px; }
+  img {
+    width: auto;
+    max-width: none;
+    transition: transform 0.4s var(--ease);
+  }
+  a:hover img { transform: scale(1.06); }
+  /* Dark mode keeps brand colours. Logos with black or near-black wordmarks are flipped light
+     (invert + hue-rotate turns black to white but keeps the accent colours' hue). */
+  :global([data-theme="dark"]) .orgs img.lift { filter: invert(1) hue-rotate(180deg); }
+  /* Deep blues and purples go muddy on black: lift them a little, same hue. */
+  :global([data-theme="dark"]) .orgs img.boost { filter: brightness(1.9) saturate(0.85); }
 
   @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(calc(-50% - 1.75rem)); }
+    to { transform: translateX(-50%); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .marquee-track { width: 100%; flex-wrap: wrap; justify-content: center; transform: none; animation: none; }
-    .logo-item:nth-child(n + 10) { display: none; }
+    .track { flex-wrap: wrap; justify-content: center; width: auto; animation: none; }
+    .track li[aria-hidden="true"] { display: none; }
   }
 </style>
-
-<script>
-  function initLogoMarquee() {
-    document.querySelectorAll<HTMLElement>("[data-marquee-track]").forEach((track) => {
-      const halfWidth = track.scrollWidth / 2;
-      track.style.setProperty("--marquee-duration", `${Math.max(18, halfWidth / 45)}s`);
-    });
-  }
-
-  initLogoMarquee();
-  document.addEventListener("astro:page-load", initLogoMarquee);
-</script>

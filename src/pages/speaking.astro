@@ -1,16 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Talks from "../components/home/Talks.astro";
-import Courses from "../components/home/Courses.astro";
-import talks from "../data/talks/talks.json";
+import TalkGrid from "../components/TalkGrid.astro";
+import courses from "../data/courses.json";
+import { talks, stageTalks, webinars, keynote, youTubeId } from "../lib/talks";
 
-const getYouTubeId = (url: string) => new URL(url).searchParams.get("v");
 const talkListSchema = {
   "@type": "ItemList",
   "@id": "https://nancychauhan.com/speaking#talks",
   name: "Conference talks by Nancy Chauhan",
   itemListElement: talks.filter((talk) => talk.video).map((talk, index) => {
-    const videoId = getYouTubeId(talk.video as string);
+    const videoId = youTubeId(talk.video as string);
     return {
       "@type": "ListItem",
       position: index + 1,
@@ -25,6 +24,19 @@ const talkListSchema = {
     };
   }),
 };
+
+// Recent talks up front, 2019–2023 tucked behind a toggle (nothing removed).
+const RECENT_FROM = 2024;
+const gridTalks = stageTalks.filter((talk) => talk !== keynote);
+const recentTalks = gridTalks.filter((talk) => talk.year >= RECENT_FROM);
+const earlierTalks = gridTalks.filter((talk) => talk.year < RECENT_FROM);
+const earlierYears = earlierTalks.map((talk) => talk.year);
+
+type Lesson = { id: string; title: string; duration: string; unavailable?: boolean };
+const seconds = (d: string) => d.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+const totalMinutes = (lessons: Lesson[]) => Math.round(lessons.reduce((sum, l) => sum + seconds(l.duration), 0) / 60);
+const lessonUrl = (playlist: string, lesson: Lesson) =>
+  `https://www.youtube.com/watch?v=${lesson.id}&list=${new URL(playlist).searchParams.get("list")}`;
 ---
 
 <BaseLayout
@@ -32,40 +44,172 @@ const talkListSchema = {
   description="Keynotes, conference talks, webinars and video courses by Nancy Chauhan on AI agents, cloud native, security and sustainability."
   structuredData={talkListSchema}
 >
-  <section class="pixel-page-hero py-16 md:py-20">
-    <div class="relative z-10 mx-auto max-w-6xl px-6 md:px-24">
-      <p class="pixel-date mb-4">SPEAKING_LOG.txt</p>
-      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">Speaking</h1>
-      <p class="max-w-2xl text-lg leading-relaxed">
-        Keynotes, conference talks, webinars and courses: ideas I’ve shared on stage and on screen.
-      </p>
+  <header class="page-header">
+    <h1>Speaking</h1>
+    <p>Keynotes, conference talks, webinars and courses: ideas I’ve shared on stage and on screen.</p>
+  </header>
+
+  <section id="talks" class="section wrap first">
+    <div class="section-head">
+      <div>
+        <h2>I Talk Tech at Conferences</h2>
+        <p>Sharing ideas on stage, from meetups to global events.</p>
+      </div>
+      <a href="https://www.youtube.com/playlist?list=PL-0wUDKSiP4rYhEiKlOQQ433nh1KxCOx1" target="_blank" rel="noopener noreferrer" class="text-link">All talks</a>
     </div>
+
+    {keynote && keynote.highlight && (
+      <article class="keynote">
+        <a class="media keynote-image" href={keynote.video} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${keynote.title}`}>
+          <img src={keynote.highlight.photo} alt={`${keynote.title} on stage at ${keynote.event}`} width="1400" height="1050" loading="lazy" decoding="async" />
+        </a>
+        <div class="keynote-text">
+          <span class="label">★ {keynote.highlight.label}</span>
+          <h3 class="serif">{keynote.title}</h3>
+          <p class="muted">{keynote.event} · {keynote.year}{keynote.coSpeaker ? ` · with ${keynote.coSpeaker}` : ""}</p>
+          <div class="keynote-links">
+            {keynote.video && <a href={keynote.video} target="_blank" rel="noopener noreferrer" class="text-link">▶ Watch the keynote</a>}
+            {keynote.highlight.post && <a href={keynote.highlight.post} target="_blank" rel="noopener noreferrer" class="text-link is-muted">From the stage ↗</a>}
+          </div>
+        </div>
+      </article>
+    )}
+
+    <TalkGrid talks={recentTalks} />
+
+    {earlierTalks.length > 0 && (
+      <details class="more">
+        <summary class="text-link is-muted">Show earlier talks ({Math.min(...earlierYears)}–{Math.max(...earlierYears)}) <span class="count">{earlierTalks.length}</span></summary>
+        <TalkGrid talks={earlierTalks} />
+      </details>
+    )}
   </section>
 
-  <div class="pixel-page homepage-pixel-zone mx-auto max-w-6xl px-6 py-16 md:px-24 md:py-20">
-    <Talks />
-    <hr class="section-divider my-16" />
-    <Talks variant="webinars" />
-    <hr class="section-divider my-16" />
-    <Courses />
-    <hr class="section-divider my-16" />
-    <a href="/community" class="next-page card-brutal">
-      <span class="pixel-date">NEXT_PAGE</span>
-      <span class="next-page-title">Community →</span>
-      <span class="next-page-sub">Women in Cloud Native, CNCF TAG leadership, events I organise and recognition.</span>
-    </a>
-  </div>
+  <section id="webinars" class="section wrap">
+    <div class="section-head">
+      <div>
+        <h2>Webinars &amp; Explainers</h2>
+        <p>Hands-on sessions breaking down how to build, test and run AI agents in production.</p>
+      </div>
+    </div>
+    <TalkGrid talks={webinars} />
+  </section>
+
+  <section id="courses" class="section wrap">
+    <div class="section-head">
+      <div>
+        <h2>Courses</h2>
+        <p>Video courses I’ve taught.</p>
+      </div>
+    </div>
+    {courses.map((course) => (
+      <article class="course">
+        <a class="media course-image duo" href={course.playlist} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${course.title} on YouTube`}>
+          <img src={`/talks/${course.lessons[0].id}.jpg`} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+          <span class="badge">{course.lessons.length} lessons · {totalMinutes(course.lessons)} min</span>
+        </a>
+        <div>
+          <span class="label">{course.provider} · {course.year}</span>
+          <h3 class="serif">{course.title}</h3>
+          <p class="muted">{course.description}</p>
+          <details class="lessons-toggle">
+            <summary class="text-link is-muted">Lessons</summary>
+            <ol class="rows lessons">
+              {(course.lessons as Lesson[]).map((lesson, i) => (
+                <li>
+                  {lesson.unavailable ? (
+                    <span class="lesson"><span class="n">{String(i + 1).padStart(2, "0")}</span><span>{lesson.title} <em>(no longer public)</em></span><span></span></span>
+                  ) : (
+                    <a class="lesson" href={lessonUrl(course.playlist, lesson)} target="_blank" rel="noopener noreferrer">
+                      <span class="n">{String(i + 1).padStart(2, "0")}</span>
+                      <span>{lesson.title}</span>
+                      <span class="n">{lesson.duration}</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </details>
+          <a href={course.playlist} target="_blank" rel="noopener noreferrer" class="text-link watch">Watch the course ↗</a>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <a href="/community" class="next-page">
+    <span class="serif next-title">Community →</span>
+    <span class="muted">Women in Cloud Native, CNCF TAG leadership, events I organise and recognition.</span>
+  </a>
 </BaseLayout>
 
 <style>
+  .first { border-top: 1px solid var(--border); }
+
+  .keynote {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    margin-bottom: clamp(3rem, 6vw, 4.5rem);
+  }
+  .keynote-image { display: block; aspect-ratio: 4 / 3; border: 1px solid var(--border); }
+  .keynote-text .label { margin-bottom: 0.85rem; }
+  .keynote-text h3 { margin-bottom: 0.75rem; font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1.08; text-wrap: balance; }
+  .keynote-links { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.75rem; }
+
+  .more summary,
+  .lessons-toggle summary { list-style: none; cursor: pointer; }
+  .more summary::-webkit-details-marker,
+  .lessons-toggle summary::-webkit-details-marker { display: none; }
+  .more summary { margin: 2.5rem 0 2rem; }
+  .count { color: var(--text-light); }
+
+  .course {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .course-image { display: block; aspect-ratio: 16 / 9; border: 1px solid var(--border); }
+  .badge {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.2rem 0.55rem;
+    background: var(--bg);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .course .label { margin-bottom: 0.85rem; }
+  .course h3 { margin-bottom: 0.75rem; font-size: 2rem; line-height: 1.1; }
+  .lessons-toggle { margin-top: 1.75rem; }
+  .lessons { margin-top: 1.25rem; }
+  .lesson {
+    display: grid;
+    grid-template-columns: 2rem 1fr auto;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    font-size: 0.92rem;
+    transition: color 0.3s ease;
+  }
+  a.lesson:hover { color: var(--text-muted); }
+  .n { color: var(--text-light); font-variant-numeric: tabular-nums; }
+  .watch { display: table; margin-top: 1.75rem; }
+
   .next-page {
     display: grid;
-    gap: 0.35rem;
-    padding: 1.2rem 1.4rem;
-    color: var(--text-primary);
-    transition: transform 0.12s, box-shadow 0.12s;
+    gap: 0.6rem;
+    justify-items: center;
+    padding: clamp(3rem, 7vw, 5rem) var(--gutter);
+    border-top: 1px solid var(--border);
+    text-align: center;
   }
-  .next-page:hover { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--pixel-shadow); }
-  .next-page-title { font-family: var(--pixel-font); font-size: 1.5rem; font-weight: 700; }
-  .next-page-sub { color: var(--color-stone-600); font-size: 0.95rem; }
+  .next-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 300; transition: opacity 0.3s ease; }
+  .next-page:hover .next-title { opacity: 0.6; }
+
+  @media (max-width: 820px) {
+    .keynote,
+    .course { grid-template-columns: 1fr; }
+  }
 </style>

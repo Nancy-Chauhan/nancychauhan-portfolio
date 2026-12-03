@@ -1,34 +1,29 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import BlogCard from "../../components/cards/BlogCard.astro";
+import PostCards from "../../components/PostCards.astro";
 import { getCollection } from "astro:content";
 import { isAgentNote, isPersonal } from "../../lib/posts";
 
 // Show this many per section; the rest sit behind a "Show all" toggle (nothing removed).
 const VISIBLE = 6;
 
-const posts = (await getCollection("blog")).sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
-);
+const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
 const sections = [
   {
     id: "ai-agents",
-    label: "AGENT_FIELD_NOTES.md",
     title: "AI agents in production",
     sub: "Benchmarks, traces and harness design from building and securing AI agents.",
     posts: posts.filter((post) => isAgentNote(post)),
   },
   {
     id: "engineering",
-    label: "ENGINEERING_NOTES.md",
     title: "Engineering notes",
     sub: "Infrastructure, observability, cloud native, distributed systems and developer tooling.",
     posts: posts.filter((post) => !isAgentNote(post) && !isPersonal(post)),
   },
   {
     id: "year-in-review",
-    label: "YEAR_LOGS.md",
     title: "Year in review",
     sub: "Looking back on what I built, learned and shipped each year.",
     posts: posts.filter((post) => isPersonal(post)),
@@ -40,102 +35,41 @@ const sections = [
   title="Blog: AI Agents, Security & Engineering Notes | Nancy Chauhan"
   description="Writing by Nancy Chauhan on AI agents in production, agent security and observability, infrastructure, distributed systems, and yearly reflections."
 >
-  <section class="pixel-page-hero py-20">
-    <div class="mx-auto max-w-6xl px-6">
-      <h1 class="text-4xl sm:text-5xl font-extrabold font-sans tracking-tight mb-6">
-        <span class="section-heading">Blog</span>
-      </h1>
-      <p class="text-lg text-[var(--color-stone-500)] font-sans max-w-2xl mb-8">
-        Notes from building AI agents, security tools and cloud native systems, and what I learn along the way.
-      </p>
-      <nav class="flex flex-wrap gap-3" aria-label="Blog sections">
-        {sections.map((section) => (
-          <a href={`#${section.id}`} class="pixel-button pixel-button-ghost text-sm">
-            {section.title} <span class="blog-count">{section.posts.length}</span>
-          </a>
-        ))}
-      </nav>
-    </div>
-  </section>
+  <header class="page-header">
+    <h1>Blog</h1>
+    <p>Notes from building AI agents, security tools and cloud native systems, and what I learn along the way.</p>
+    <nav class="jump" aria-label="Sections">
+      {sections.map((section) => (
+        <a href={`#${section.id}`} class="text-link is-muted">{section.title} <span class="count">{section.posts.length}</span></a>
+      ))}
+    </nav>
+  </header>
 
-  <div class="pixel-page mx-auto max-w-6xl px-6 pb-20 pt-12 md:pt-16">
-    {sections.map((section, sectionIndex) => (
-      <section id={section.id} class="blog-section">
-        {sectionIndex > 0 && <hr class="section-divider mb-16" />}
-        <div class="mb-8 animate-on-scroll">
-          <p class="pixel-date mb-3">{section.label}</p>
-          <h2 class="text-3xl md:text-4xl mb-2">{section.title}</h2>
-          <p class="text-base text-[var(--text-muted)]">{section.sub}</p>
+  {sections.map((section) => (
+    <section id={section.id} class="section wrap">
+      <div class="section-head">
+        <div>
+          <h2>{section.title}</h2>
+          <p>{section.sub}</p>
         </div>
-        <div class={`grid grid-cols-1 gap-6 mb-6 md:grid-cols-2 lg:grid-cols-3`}>
-          {section.posts.slice(0, VISIBLE).map((post, i) => (
-            <div class={`animate-on-scroll stagger-${(i % 3) + 1} h-full`}>
-              <BlogCard
-                title={post.data.title}
-                description={post.data.description}
-                pubDate={post.data.pubDate}
-                tags={post.data.tags}
-                slug={post.id}
-                image={post.data.image}
-                externalUrl={post.data.externalUrl}
-              />
-            </div>
-          ))}
-        </div>
-        {section.posts.length > VISIBLE && (
-          <details class="more-posts">
-            <summary>Show all {section.posts.length} {section.title.toLowerCase()}</summary>
-        <div class={`grid grid-cols-1 gap-6 mb-6 md:grid-cols-2 lg:grid-cols-3`}>
-          {section.posts.slice(VISIBLE).map((post, i) => (
-            <div class={`animate-on-scroll stagger-${(i % 3) + 1} h-full`}>
-              <BlogCard
-                title={post.data.title}
-                description={post.data.description}
-                pubDate={post.data.pubDate}
-                tags={post.data.tags}
-                slug={post.id}
-                image={post.data.image}
-                externalUrl={post.data.externalUrl}
-              />
-            </div>
-          ))}
-        </div>
-          </details>
-        )}
-        <div class="mb-10"></div>
-      </section>
-    ))}
-  </div>
+      </div>
+      <PostCards posts={section.posts.slice(0, VISIBLE)} />
+      {section.posts.length > VISIBLE && (
+        <details class="more">
+          <summary class="text-link is-muted">Show all {section.posts.length} {section.title.toLowerCase()}</summary>
+          <PostCards posts={section.posts.slice(VISIBLE)} />
+        </details>
+      )}
+    </section>
+  ))}
 </BaseLayout>
 
 <style>
-  .blog-section { scroll-margin-top: 6rem; }
-
-  .more-posts summary {
-    display: inline-flex;
-    margin-bottom: 1.25rem;
-    padding: 0.55rem 0.9rem;
-    border: 2px solid var(--pixel-ink);
-    background: var(--pixel-card);
-    box-shadow: 3px 3px 0 var(--pixel-shadow);
-    cursor: pointer;
-    color: var(--pixel-ink);
-    font-family: var(--pixel-font);
-    font-size: 0.85rem;
-    font-weight: 700;
-    list-style: none;
-  }
-  .more-posts summary::-webkit-details-marker { display: none; }
-  .more-posts[open] summary { background: var(--pixel-yellow); }
-
-  .blog-count {
-    display: inline-grid;
-    min-width: 1.4rem;
-    height: 1.4rem;
-    place-items: center;
-    padding: 0 0.3rem;
-    border: 1.5px solid var(--pixel-ink);
-    background: var(--pixel-yellow);
-    font-size: 0.72rem;
-  }
+  .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 2rem; margin-top: 2rem; }
+  .count { color: var(--text-light); }
+  .section:first-of-type { border-top: 1px solid var(--border); }
+  .more summary { margin-top: 2.5rem; list-style: none; cursor: pointer; }
+  .more[open] :global(.post-cards) { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  .more summary::-webkit-details-marker { display: none; }
+  .more[open] summary { display: none; }
 </style>

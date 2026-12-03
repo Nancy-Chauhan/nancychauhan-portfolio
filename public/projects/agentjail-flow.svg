@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="Inter, Helvetica, Arial, sans-serif">
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 10 5 0 10z" fill="#333"/></marker>
+    <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 10 5 0 10z" fill="#d9363e"/></marker>
+  </defs>
+  <!-- title bar -->
+  <rect x="80" y="60" width="1440" height="96" rx="10" fill="#1f5fbf"/>
+  <text x="800" y="118" text-anchor="middle" font-size="44" font-weight="700" fill="#fff">AgentJail</text>
+  <text x="800" y="200" text-anchor="middle" font-size="26" fill="#555">Policy guardrails for coding agents · checked locally, before the action runs</text>
+
+  <!-- agent -->
+  <rect x="80" y="290" width="300" height="200" rx="10" fill="#eef4ff" stroke="#6b8fd6" stroke-width="3"/>
+  <text x="230" y="350" text-anchor="middle" font-size="30" font-weight="700" fill="#1f3f7a">Coding agent</text>
+  <text x="230" y="395" text-anchor="middle" font-size="22" fill="#4a5a7a">Claude Code</text>
+  <text x="230" y="428" text-anchor="middle" font-size="22" fill="#4a5a7a">Codex CLI · Cursor</text>
+  <text x="230" y="461" text-anchor="middle" font-size="20" fill="#7a8aa8">tool call</text>
+
+  <!-- jail box with 4 steps -->
+  <rect x="470" y="250" width="760" height="280" rx="12" fill="#fafafa" stroke="#333" stroke-width="3" stroke-dasharray="12 8"/>
+  <text x="850" y="290" text-anchor="middle" font-size="22" font-weight="700" fill="#333" letter-spacing="3">AGENTJAIL</text>
+  <g font-size="24" font-weight="700" text-anchor="middle">
+    <rect x="500" y="320" width="160" height="170" rx="8" fill="#e9f7ec" stroke="#3f9b55" stroke-width="3"/>
+    <text x="580" y="380" fill="#2c7a40">INTERCEPT</text>
+    <rect x="685" y="320" width="160" height="170" rx="8" fill="#fff5e6" stroke="#e08a1e" stroke-width="3"/>
+    <text x="765" y="380" fill="#b86a0c">EVALUATE</text>
+    <rect x="870" y="320" width="160" height="170" rx="8" fill="#fdecec" stroke="#d9363e" stroke-width="3"/>
+    <text x="950" y="380" fill="#b3262d">ENFORCE</text>
+    <rect x="1055" y="320" width="150" height="170" rx="8" fill="#f2ecfb" stroke="#8a63d2" stroke-width="3"/>
+    <text x="1130" y="380" fill="#6a45b0">AUDIT</text>
+  </g>
+  <g font-size="18" fill="#555" text-anchor="middle">
+    <text x="580" y="420">shell · files</text><text x="580" y="446">MCP · network</text>
+    <text x="765" y="420">OPA / Rego</text><text x="765" y="446">policy-as-code</text>
+    <text x="950" y="420">allow · deny</text><text x="950" y="446">ask approval</text>
+    <text x="1130" y="420">decision log</text><text x="1130" y="446">agent activity</text>
+  </g>
+  <line x1="380" y1="390" x2="492" y2="390" stroke="#333" stroke-width="3" marker-end="url(#ar)"/>
+
+  <!-- outcomes -->
+  <rect x="1300" y="270" width="220" height="100" rx="10" fill="#e9f7ec" stroke="#3f9b55" stroke-width="3"/>
+  <text x="1410" y="315" text-anchor="middle" font-size="26" font-weight="700" fill="#2c7a40">✓ allowed</text>
+  <text x="1410" y="348" text-anchor="middle" font-size="19" fill="#4a7a55">runs in sandbox</text>
+  <rect x="1300" y="410" width="220" height="100" rx="10" fill="#fdecec" stroke="#d9363e" stroke-width="3"/>
+  <text x="1410" y="455" text-anchor="middle" font-size="26" font-weight="700" fill="#b3262d">✕ blocked</text>
+  <text x="1410" y="488" text-anchor="middle" font-size="19" fill="#9a4a4e">never executes</text>
+  <line x1="1230" y1="360" x2="1292" y2="325" stroke="#333" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="1230" y1="420" x2="1292" y2="455" stroke="#d9363e" stroke-width="3" marker-end="url(#arR)"/>
+
+  <!-- terminal -->
+  <rect x="80" y="590" width="1440" height="240" rx="12" fill="#14161c"/>
+  <circle cx="115" cy="622" r="8" fill="#ff5f57"/><circle cx="142" cy="622" r="8" fill="#febc2e"/><circle cx="169" cy="622" r="8" fill="#28c840"/>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="26">
+    <text x="115" y="685" fill="#9aa4b8">agent ›</text><text x="230" y="685" fill="#e6e9ef">cat ~/.aws/credentials</text>
+    <text x="115" y="735" fill="#ff6b6b">agentjail ✕ denied</text><text x="420" y="735" fill="#9aa4b8">rule: secrets.no_cloud_credentials</text>
+    <text x="115" y="785" fill="#9aa4b8">agent ›</text><text x="230" y="785" fill="#e6e9ef">rm -rf ./build</text><text x="560" y="785" fill="#5fd38a">✓ allowed · sandboxed (Seatbelt)</text>
+  </g>
+  <text x="1500" y="880" text-anchor="end" font-size="16" fill="#aaa">Landlock · Seatbelt · Go</text>
+</svg>

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import ProjectList from "../../components/ProjectList.astro";
+import ProjectCards from "../../components/ProjectCards.astro";
 import { getCollection } from "astro:content";
 
 const projects = (await getCollection("projects")).sort(
@@ -12,17 +12,15 @@ const projects = (await getCollection("projects")).sort(
   title="AI, Security & Developer Tooling Projects | Nancy Chauhan"
   description="Explore open-source AI agents, security tools, threat modelling systems, developer infrastructure, and product experiments built by Nancy Chauhan."
 >
-  <section class="pixel-page-hero py-20">
-    <div class="mx-auto max-w-6xl px-6">
-      <h1 class="text-4xl sm:text-5xl font-extrabold font-sans tracking-tight mb-6">
-        <span class="section-heading">Projects</span>
-      </h1>
-      <p class="text-lg text-[var(--color-stone-500)] font-sans max-w-2xl">
-        A collection of tools and systems at the intersection of AI, security, and developer experience.
-      </p>
-    </div>
-  </section>
-  <div class="pixel-page mx-auto max-w-6xl px-6 pb-20 pt-12 md:pt-16">
-    <div class="animate-on-scroll"><ProjectList projects={projects} /></div>
+  <header class="page-header">
+    <h1>Projects</h1>
+    <p>A collection of tools and systems at the intersection of AI, security, and developer experience.</p>
+  </header>
+  <div class="wrap grid-wrap">
+    <ProjectCards projects={projects} />
   </div>
 </BaseLayout>
+
+<style>
+  .grid-wrap { padding-bottom: clamp(4rem, 9vw, 6rem); }
+</style>

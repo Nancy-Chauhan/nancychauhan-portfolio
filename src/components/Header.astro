@@ -1,198 +1,175 @@
 ---
 const navLinks = [
-  { href: "/projects", label: "PROJECTS", icon: "◆" },
-  { href: "/blog", label: "BLOG", icon: "▤" },
-  { href: "/speaking", label: "SPEAKING", icon: "))" },
-  { href: "/community", label: "COMMUNITY", icon: "✦" },
-  { href: "/about", label: "ABOUT", icon: "☺" },
+  { href: "/projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
+  { href: "/speaking", label: "Speaking" },
+  { href: "/community", label: "Community" },
+  { href: "/about", label: "About" },
 ];
 
-const currentPath = Astro.url.pathname;
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
-<header class="pixel-header sticky top-0 z-30">
-  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 md:px-8 xl:px-16 xl:py-3" aria-label="Primary navigation">
-    <a href="/" class="pixel-brand" aria-label="Nancy Chauhan, back to homepage">
-      <span class="pixel-brand-icon">NC</span>
-      <span>NANCY.CHAUHAN</span>
-    </a>
+<header class="site-header">
+  <div class="bar">
+    <a href="/" class="logo" aria-label="Nancy Chauhan, back to homepage">Nancy.Chauhan</a>
 
-    <div class="hidden items-center gap-2 xl:flex">
+    <nav class="nav" aria-label="Primary">
       {navLinks.map((link) => (
-        <a
-          href={link.href}
-          {...link.external ? { target: "_blank", rel: "noopener noreferrer" } : {}}
-          aria-current={currentPath === link.href || (!link.external && currentPath.startsWith(link.href)) ? "page" : undefined}
-          class:list={[
-            "pixel-nav-link",
-            currentPath === link.href || (!link.external && currentPath.startsWith(link.href)) ? "is-active" : "",
-          ]}
-        >
-          <span aria-hidden="true">{link.icon}</span>{link.label}
+        <a href={link.href} class:list={[isActive(link.href) && "active"]} aria-current={isActive(link.href) ? "page" : undefined}>
+          {link.label}
         </a>
       ))}
-      <div class="theme-picker" role="group" aria-label="Color theme">
-        <button type="button" data-theme-choice="light" aria-label="Use light theme" aria-pressed="true">☀</button>
-        <button type="button" data-theme-choice="dark" aria-label="Use dark theme" aria-pressed="false">☾</button>
-      </div>
-      <a href="https://cal.com/nancychauhan" target="_blank" rel="noopener noreferrer" class="pixel-chat-link">LET’S CHAT ↗</a>
-    </div>
+      <a href="https://cal.com/nancychauhan" target="_blank" rel="noopener noreferrer">Let’s chat ↗</a>
+    </nav>
 
-    <div class="flex items-center gap-3 xl:hidden">
-      <div class="theme-picker theme-picker-mobile" role="group" aria-label="Color theme">
-        <button type="button" data-theme-choice="light" aria-label="Use light theme" aria-pressed="true">☀</button>
-        <button type="button" data-theme-choice="dark" aria-label="Use dark theme" aria-pressed="false">☾</button>
-      </div>
-      <div class="mobile-navigation">
-        <button class="pixel-menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-          <span></span><span></span><span></span>
-        </button>
-        <div id="mobile-menu" class="pixel-mobile-menu-panel border-t-2 border-[var(--pixel-ink)] bg-[var(--pixel-paper)] px-6 pb-5 pt-3" hidden>
-          <div class="flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <a
-                href={link.href}
-                {...link.external ? { target: "_blank", rel: "noopener noreferrer" } : {}}
-                aria-current={currentPath === link.href || (!link.external && currentPath.startsWith(link.href)) ? "page" : undefined}
-                class:list={[
-                  "pixel-mobile-link",
-                  currentPath === link.href || (!link.external && currentPath.startsWith(link.href)) ? "is-active" : "",
-                ]}
-              ><span aria-hidden="true">{link.icon}</span> <span>{link.label}</span><span class="mobile-link-arrow" aria-hidden="true">→</span></a>
-            ))}
-            <a href="https://cal.com/nancychauhan" target="_blank" rel="noopener noreferrer" class="pixel-mobile-link"><span aria-hidden="true">✦</span><span>LET’S CHAT</span><span class="mobile-link-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
+    <div class="actions">
+      <button class="round-btn theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+        </svg>
+        <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button class="round-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span>
+      </button>
     </div>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Primary" hidden>
+    {navLinks.map((link) => (
+      <a href={link.href} class:list={[isActive(link.href) && "active"]} aria-current={isActive(link.href) ? "page" : undefined}>
+        {link.label}
+      </a>
+    ))}
+    <a href="https://cal.com/nancychauhan" target="_blank" rel="noopener noreferrer">Let’s chat ↗</a>
   </nav>
 </header>
 
 <style>
-  .mobile-navigation { position: relative; }
-
-  .pixel-mobile-menu-panel {
-    position: fixed;
-    top: 4.75rem;
-    right: 0;
-    left: 0;
-    width: 100%;
-    max-height: calc(100dvh - 4.75rem);
-    overflow-y: auto;
-    box-shadow: 0 4px 0 var(--pixel-shadow);
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--header-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
   }
 
-  .mobile-navigation.is-open .pixel-menu-button span:first-child { transform: translateY(6px) rotate(45deg); }
-  .mobile-navigation.is-open .pixel-menu-button span:nth-child(2) { opacity: 0; }
-  .mobile-navigation.is-open .pixel-menu-button span:last-child { transform: translateY(-6px) rotate(-45deg); }
-
-  .pixel-mobile-link {
-    display: grid;
-    min-height: 3.25rem;
-    grid-template-columns: 1.35rem 1fr auto;
+  .bar {
+    display: flex;
     align-items: center;
-    gap: 0.7rem;
-    padding: 0.8rem 0.4rem;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.15rem var(--gutter);
   }
 
-  .pixel-mobile-link:hover,
-  .pixel-mobile-link:active,
-  .pixel-mobile-link.is-active { background: var(--pixel-lilac); }
-  .pixel-mobile-link > span:first-child { color: var(--pixel-purple-dark); }
-  .mobile-link-arrow { font-size: 1.1rem; }
-
-  .theme-picker {
-    display: inline-flex;
-    border: 2px solid var(--pixel-ink);
-    background: var(--pixel-card);
-    box-shadow: 2px 2px 0 var(--pixel-shadow);
+  .logo,
+  .nav a,
+  .mobile-nav a {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
-  .theme-picker button {
-    width: 1.75rem;
-    min-height: 1.75rem;
-    padding: 0;
+  .logo { color: var(--text); transition: opacity 0.3s ease; }
+  .logo:hover { opacity: 0.65; }
+
+  .nav { display: flex; align-items: center; gap: 2.25rem; margin-left: auto; }
+  .nav a { position: relative; color: var(--text-muted); transition: color 0.3s ease; }
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 1px;
+    background: var(--text);
+    transition: width 0.3s ease;
+  }
+  .nav a:hover,
+  .nav a.active { color: var(--text); }
+  .nav a:hover::after,
+  .nav a.active::after { width: 100%; }
+
+  .actions { display: flex; align-items: center; gap: 0.5rem; }
+
+  .round-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
     color: var(--text-muted);
-    font-family: var(--pixel-font);
-    font-size: 0.7rem;
-    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.3s ease, border-color 0.3s ease, transform 0.5s var(--ease);
   }
+  .round-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .theme-toggle:hover { transform: rotate(180deg); }
 
-  .theme-picker button + button { border-left: 2px solid var(--pixel-ink); }
-  .theme-picker button[aria-pressed="true"] { background: var(--pixel-purple); color: white; }
-  :global(html[data-theme="dark"]) .theme-picker button[aria-pressed="true"] { color: #151126; }
-  .theme-picker-mobile button { width: 2.15rem; height: 2.15rem; min-height: 2.15rem; padding: 0; font-size: 0.82rem; }
+  :global([data-theme="light"]) .sun,
+  :global([data-theme="dark"]) .moon { display: none; }
 
-  @media (max-width: 480px) {
-    :global(.pixel-brand > span:last-child) { display: none; }
-    .pixel-mobile-menu-panel { padding-inline: 1rem; }
+  .menu-toggle { display: none; gap: 5px; align-content: center; }
+  .menu-toggle span {
+    display: block;
+    width: 14px;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.3s var(--ease);
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+  .mobile-nav {
+    display: grid;
+    padding: 0.5rem var(--gutter) 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-nav[hidden] { display: none; }
+  .mobile-nav a {
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .mobile-nav a.active,
+  .mobile-nav a:hover { color: var(--text); }
+
+  @media (max-width: 1000px) {
+    .nav { display: none; }
+    .menu-toggle { display: grid; }
   }
 </style>
 
 <script>
-  function syncThemeControls() {
-    const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-    document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
-    });
-  }
+  const root = document.documentElement;
+  document.querySelector(".theme-toggle")?.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    root.style.colorScheme = next;
+    try { localStorage.setItem("nancy-theme", next); } catch {}
+  });
 
-  function bindThemeControls() {
-    syncThemeControls();
-    document.querySelectorAll<HTMLButtonElement>("[data-theme-choice]").forEach((button) => {
-      if (button.dataset.themeBound) return;
-      button.dataset.themeBound = "true";
-      button.addEventListener("click", () => {
-        const theme = button.dataset.themeChoice === "dark" ? "dark" : "light";
-        document.documentElement.dataset.theme = theme;
-        document.documentElement.style.colorScheme = theme === "dark" ? "dark" : "only light";
-        localStorage.setItem("nancy-theme", theme);
-        syncThemeControls();
-      });
-    });
-  }
-
-  function bindMobileNavigation() {
-    const navigation = document.querySelector<HTMLElement>(".mobile-navigation");
-    const button = navigation?.querySelector<HTMLButtonElement>(".pixel-menu-button");
-    const menu = navigation?.querySelector<HTMLElement>(".pixel-mobile-menu-panel");
-    if (!navigation || !button || !menu || button.dataset.menuBound) return;
-
-    button.dataset.menuBound = "true";
-
-    const setMenuOpen = (open: boolean) => {
-      navigation.classList.toggle("is-open", open);
-      menu.hidden = !open;
-      button.setAttribute("aria-expanded", String(open));
-      button.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-    };
-
-    button.addEventListener("click", () => {
-      setMenuOpen(button.getAttribute("aria-expanded") !== "true");
-    });
-
-    menu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setMenuOpen(false));
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
-        setMenuOpen(false);
-        button.focus();
-      }
-    });
-
-    document.addEventListener("click", (event) => {
-      if (button.getAttribute("aria-expanded") === "true" && !navigation.contains(event.target as Node)) {
-        setMenuOpen(false);
-      }
-    });
-  }
-
-  bindThemeControls();
-  bindMobileNavigation();
-  document.addEventListener("astro:page-load", () => {
-    bindThemeControls();
-    bindMobileNavigation();
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const menu = document.getElementById("mobile-nav");
+  const setOpen = (open: boolean) => {
+    if (!toggle || !menu) return;
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  toggle?.addEventListener("click", () => setOpen(menu?.hidden ?? false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu && !menu.hidden) {
+      setOpen(false);
+      toggle?.focus();
+    }
   });
 </script>

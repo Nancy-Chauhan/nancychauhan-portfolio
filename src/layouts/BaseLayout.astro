@@ -1,6 +1,5 @@
 ---
 import community from "../data/community.json";
-import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { profile } from "../data/profile";
@@ -94,26 +93,26 @@ const serializedSchema = JSON.stringify(schemaGraph).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light" style="color-scheme: only light;">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <script is:inline>
       (() => {
-        document.documentElement.classList.add("js");
-        let theme = "light";
-        try {
-          theme = localStorage.getItem("nancy-theme") === "dark" ? "dark" : "light";
-        } catch {}
+        let theme;
+        try { theme = localStorage.getItem("nancy-theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
         document.documentElement.dataset.theme = theme;
-        document.documentElement.style.colorScheme = theme === "dark" ? "dark" : "only light";
+        document.documentElement.style.colorScheme = theme;
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <meta name="author" content={profile.name} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#f4efe5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -137,7 +136,7 @@ const serializedSchema = JSON.stringify(schemaGraph).replace(/</g, "\\u003c");
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="AI-readable site overview" />
     <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Complete AI-readable portfolio" />
@@ -145,39 +144,13 @@ const serializedSchema = JSON.stringify(schemaGraph).replace(/</g, "\\u003c");
     <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Nancy Chauhan writing feed" />
     <script type="application/ld+json" set:html={serializedSchema}></script>
     <title>{title}</title>
-    <ClientRouter />
   </head>
-  <body class="min-h-screen flex flex-col">
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <Header />
-    <main id="main-content" class="flex-1" tabindex="-1">
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer />
-    <script>
-      function initAnimations() {
-        const elements = document.querySelectorAll(".animate-on-scroll");
-        if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          elements.forEach((element) => element.classList.add("visible"));
-          return;
-        }
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-        );
-        elements.forEach((el) => {
-          observer.observe(el);
-        });
-      }
-      initAnimations();
-      document.addEventListener("astro:page-load", initAnimations);
-    </script>
   </body>
 </html>

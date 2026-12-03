@@ -1,110 +1,109 @@
 ---
 const roles = [
-  { title: "TAGGIE Award", image: "/featured/taggie.jpeg", link: "https://www.cncf.io/announcements/2024/11/14/cloud-native-computing-foundation-announces-the-2024-community-awards-winners/" },
-  { title: "Women In Cloud Native Founder", image: "/featured/wicn.webp", link: "https://www.cncf.io/humans-of-cloud-native/nancy-chauhan-championing-women-in-cloud-native/" },
-  { title: "CNCF TAG Co-Chair", image: "/featured/cncf-tag.jpeg", link: "https://x.com/_nancychauhan/status/1797839132711940496?s=20" },
-  { title: "Google Summer of Code Student Developer", image: "/featured/gsoc-2019.svg", link: "https://fossi-foundation.org/blog/2019-08-23-gsoc_librecoresci_report" },
-  { title: "Top 3% Most Active Speakers 2025 · Sessionize", image: "/community/sessionize-top-3.jpg", fit: "contain", link: "https://www.linkedin.com/posts/nancy-chauhan_keep-building-keep-showing-up-grateful-share-7416875492882038784-oZ9N/" },
+  { title: "TAGGIE Award", link: "https://www.cncf.io/announcements/2024/11/14/cloud-native-computing-foundation-announces-the-2024-community-awards-winners/", image: "/featured/taggie.jpeg", position: "50% 50%" },
+  { title: "Women In Cloud Native Founder", link: "https://www.cncf.io/humans-of-cloud-native/nancy-chauhan-championing-women-in-cloud-native/", image: "/community/wicn-kubecon-london.jpg", position: "50% 50%" },
+  { title: "CNCF TAG Co-Chair", link: "https://x.com/_nancychauhan/status/1797839132711940496?s=20", image: "/community/tag-env-kubecon-london.jpg", position: "50% 60%" },
+  { title: "Google Summer of Code Student Developer", link: "https://fossi-foundation.org/blog/2019-08-23-gsoc_librecoresci_report" },
+  { title: "Top 3% Most Active Speakers 2025 · Sessionize", link: "https://www.linkedin.com/posts/nancy-chauhan_keep-building-keep-showing-up-grateful-share-7416875492882038784-oZ9N/", image: "/community/sessionize-top-3.jpg", position: "50% 50%" },
 ];
 ---
 
-<section id="community">
-  <div class="mb-10">
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-      <div>
-        <h2 class="text-3xl md:text-4xl font-extrabold font-sans tracking-tight mb-3 animate-on-scroll">
-          <span class="section-heading">Featured & Recognized</span>
-        </h2>
-        <p class="text-lg text-[var(--color-stone-500)] font-sans animate-on-scroll">
-          Grateful for the opportunity to be featured in these spaces!
-        </p>
-      </div>
-      <div class="hidden sm:flex items-center gap-2 shrink-0">
-        <button
-          id="featured-prev"
-          type="button"
-          class="inline-flex items-center justify-center w-10 h-10 border-2 border-[var(--border)] bg-[var(--bg-card)] shadow-brutal-sm hover:bg-[var(--color-purple)] hover:text-white transition-colors cursor-pointer"
-          aria-label="Previous recognitions"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-        <button
-          id="featured-next"
-          type="button"
-          class="inline-flex items-center justify-center w-10 h-10 border-2 border-[var(--border)] bg-[var(--bg-card)] shadow-brutal-sm hover:bg-[var(--color-purple)] hover:text-white transition-colors cursor-pointer"
-          aria-label="Next recognitions"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-      </div>
+<section id="community" class="section wrap">
+  <div class="section-head">
+    <div>
+      <h2>Featured &amp; Recognized</h2>
+      <p>Grateful for the opportunity to be featured in these spaces!</p>
     </div>
   </div>
 
-  <div class="relative">
-    <div id="featured-carousel" class="flex gap-5 overflow-x-auto scroll-smooth no-scrollbar" role="region" aria-label="Recognition and community highlights" tabindex="0">
-      {roles.map((role) => (
-        role.link ? (
-          <a href={role.link} target="_blank" rel="noopener noreferrer" class="shrink-0 w-[180px] md:w-[260px] card-brutal overflow-hidden flex flex-col hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all cursor-pointer">
-            <div class="h-[160px] md:h-[240px] overflow-hidden bg-[var(--bg-subtle)] border-b-2 border-[var(--border)]">
-              <img src={role.image} alt={role.title} class:list={["w-full h-full", role.fit === "contain" ? "object-contain bg-white" : "object-cover"]} loading="lazy" />
-            </div>
-            <div class="p-4 flex items-center justify-between gap-2">
-              <p class="font-sans text-sm font-bold text-[var(--text-primary)]">{role.title}</p>
-              <svg class="w-4 h-4 shrink-0 text-[var(--text-muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </div>
-          </a>
-        ) : (
-          <div class="shrink-0 w-[180px] md:w-[260px] card-brutal overflow-hidden flex flex-col">
-            <div class="h-[160px] md:h-[240px] overflow-hidden bg-[var(--color-stone-100)] border-b-2 border-[var(--color-stone-800)]">
-              <img src={role.image} alt={role.title} class:list={["w-full h-full", role.fit === "contain" ? "object-contain bg-white" : "object-cover"]} loading="lazy" />
-            </div>
-            <div class="p-4">
-              <p class="font-sans text-sm font-bold text-[var(--color-stone-900)]">{role.title}</p>
-            </div>
-          </div>
+  <div class="layout" data-preview-root data-autoplay="3500">
+    <div class="preview media" aria-hidden="true">
+      {roles.map((role, i) => (
+        role.image && (
+          <img
+            src={role.image}
+            alt=""
+            style={`object-position:${role.position}`}
+            class:list={{ "is-active": i === 0 }}
+            data-preview={i}
+            loading="lazy"
+            decoding="async"
+          />
         )
       ))}
+      <span class="progress" aria-hidden="true"></span>
     </div>
-    <p class="sm:hidden flex items-center justify-end gap-1 mt-3 font-mono text-xs text-[var(--color-stone-400)]">
-      swipe
-      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
-    </p>
+
+    <ul class="credits rows" role="list">
+      {roles.map((role, i) => (
+        <li>
+          <a href={role.link} target="_blank" rel="noopener noreferrer" data-preview-trigger={i} class:list={{ "is-active": i === 0 }}>
+            {role.title}<span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
+<script>
+  import "../../scripts/hover-preview";
+</script>
+
 <style>
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
   }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
+
+  .preview { aspect-ratio: 4 / 3; border: 1px solid var(--border); }
+  .preview img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.7s var(--ease);
+  }
+  .preview img.is-active { opacity: 1; }
+  /* Slideshow: a slow drift on the visible photo and a thin timer line along the bottom. */
+  .layout.is-ticking .preview img.is-active { transform: scale(1.04); transition: opacity 0.8s ease, transform var(--slide-ms, 3.5s) linear; }
+  .progress {
+    position: absolute; left: 0; bottom: 0; z-index: 1;
+    width: 100%; height: 2px;
+    background: rgba(255, 255, 255, 0.85);
+    transform: scaleX(0); transform-origin: left;
+  }
+  .layout.is-ticking .progress { animation: slide-progress var(--slide-ms, 3.5s) linear forwards; }
+  @keyframes slide-progress { to { transform: scaleX(1); } }
+
+  .credits a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 0 1.15rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    transition: color 0.3s ease, padding 0.5s var(--ease);
+  }
+  .credits a:hover,
+  .credits a.is-active { color: var(--accent); font-style: italic; }
+  .credits a:hover { padding-left: 0.6rem; }
+  .arrow {
+    color: var(--text-light);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-style: normal;
+  }
+
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; gap: 1.5rem; }
+    .preview { aspect-ratio: 16 / 9; }
+    .credits a { padding: 0.85rem 0 0.95rem; font-size: 1.3rem; }
+    .credits a:hover { padding-left: 0; }
   }
 </style>
-
-<script>
-  function initFeaturedCarousel() {
-    const carousel = document.getElementById('featured-carousel');
-    const prev = document.getElementById('featured-prev') as HTMLButtonElement | null;
-    const next = document.getElementById('featured-next') as HTMLButtonElement | null;
-    const scrollAmount = 200;
-
-    if (prev && !prev.dataset.carouselBound) {
-      prev.dataset.carouselBound = 'true';
-      prev.addEventListener('click', () => carousel?.scrollBy({ left: -scrollAmount, behavior: 'smooth' }));
-    }
-    if (next && !next.dataset.carouselBound) {
-      next.dataset.carouselBound = 'true';
-      next.addEventListener('click', () => carousel?.scrollBy({ left: scrollAmount, behavior: 'smooth' }));
-    }
-  }
-  initFeaturedCarousel();
-  document.addEventListener('astro:page-load', initFeaturedCarousel);
-</script>

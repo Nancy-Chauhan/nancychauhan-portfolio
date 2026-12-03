@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import FeaturedQuotes from "../components/FeaturedQuotes.astro";
-import { testimonials, themes } from "../data/testimonials";
+import { testimonials, featured, themes } from "../data/testimonials";
 
 const initials = (name: string) => name.split(" ").map((n) => n[0]).join("");
 ---
@@ -10,63 +9,66 @@ const initials = (name: string) => name.split(" ").map((n) => n[0]).join("");
   title="Wall of Love | Nancy Chauhan"
   description={`${testimonials.length} testimonials from colleagues, mentors and collaborators Nancy Chauhan has worked with across AI, security, developer relations and open source.`}
 >
-  <section class="pixel-page-hero py-16 md:py-20">
-    <div class="relative z-10 mx-auto max-w-6xl px-6 md:px-24">
-      <p class="pixel-date mb-4">WALL_OF_LOVE.txt</p>
-      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-5">Wall of Love</h1>
-      <p class="max-w-2xl text-lg leading-relaxed">From colleagues, mentors, and collaborators.</p>
+  <header class="page-header">
+    <h1>Wall of Love</h1>
+    <p>From colleagues, mentors, and collaborators.</p>
+  </header>
+
+  <section class="section wrap">
+    <div class="section-head"><div><h2>Featured</h2></div></div>
+    <div class="featured">
+      {featured.map((t) => (
+        <figure class="feat">
+          <span class="label">{t.context}</span>
+          <blockquote class="serif">“{t.highlight}”</blockquote>
+          <figcaption>
+            <img src={t.img} alt="" width="40" height="40" loading="lazy" decoding="async" />
+            <span><span class="name">{t.name}</span><span class="role">{t.title}</span></span>
+          </figcaption>
+          <p class="full">{t.quote}</p>
+        </figure>
+      ))}
     </div>
   </section>
 
-  <div class="pixel-page homepage-pixel-zone mx-auto max-w-6xl px-6 py-16 md:px-24 md:py-20">
-    <section class="mb-16">
-      <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-8"><span class="section-heading">Featured</span></h2>
-      <FeaturedQuotes />
+  {themes.map((theme) => (
+    <section class="section wrap">
+      <div class="section-head">
+        <div>
+          <h2>{theme.title}</h2>
+          <p>{theme.blurb}</p>
+        </div>
+      </div>
+      <div class="wall">
+        {theme.people.map((t) => (
+          <figure class="note">
+            <blockquote>“{t.quote}”</blockquote>
+            <figcaption>
+              {t.img ? <img src={t.img} alt="" width="40" height="40" loading="lazy" decoding="async" /> : <span class="avatar" aria-hidden="true">{initials(t.name)}</span>}
+              <span><span class="name">{t.name}</span><span class="role">{t.title}</span></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
-
-    {themes.map((theme) => (
-      <section class="mb-16">
-        <div class="mb-8">
-          <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-3"><span class="section-heading">{theme.title}</span></h2>
-          <p class="text-lg text-[var(--color-stone-500)]">{theme.blurb}</p>
-        </div>
-        <div class="wall">
-          {theme.people.map((t) => (
-            <figure class="note card-brutal">
-              <blockquote>{t.quote}</blockquote>
-              <figcaption>
-                {t.img ? (
-                  <img src={t.img} alt="" width="40" height="40" loading="lazy" decoding="async" />
-                ) : (
-                  <span class="avatar" aria-hidden="true">{initials(t.name)}</span>
-                )}
-                <span>
-                  <span class="name">{t.name}</span>
-                  <span class="title">{t.title}</span>
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-    ))}
-  </div>
+  ))}
 </BaseLayout>
 
 <style>
-  /* Masonry: cards keep their natural height, so long and short quotes pack together. */
-  .wall { columns: 3 18rem; column-gap: 1.25rem; }
-  .note {
-    display: flex; flex-direction: column; gap: 1rem; margin: 0 0 1.25rem; padding: 1.2rem 1.25rem;
-    break-inside: avoid; transition: transform 0.12s ease;
-  }
-  .note:hover { transform: translate(-2px, -2px); }
-  blockquote { margin: 0; color: var(--text-secondary); font-size: 0.93rem; line-height: 1.65; }
-  blockquote::before { content: "“"; margin-right: 0.15em; color: var(--color-purple); font-family: var(--pixel-font); font-weight: 700; }
-  figcaption { display: flex; align-items: center; gap: 0.7rem; padding-top: 0.9rem; border-top: 2px dashed color-mix(in srgb, var(--pixel-ink) 20%, transparent); }
-  figcaption img, .avatar { width: 2.5rem; height: 2.5rem; flex-shrink: 0; border: 2px solid var(--pixel-ink); border-radius: 999px; object-fit: cover; }
-  .avatar { display: grid; place-items: center; background: var(--color-purple); color: #fff; font-size: 0.8rem; font-weight: 700; }
-  figcaption > span { display: grid; }
-  .name { color: var(--text-primary); font-size: 0.92rem; font-weight: 800; }
-  .title { color: var(--text-muted); font-size: 0.78rem; }
+  .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--border); background: var(--border); }
+  .feat { display: flex; flex-direction: column; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--bg); }
+  .feat blockquote { color: var(--text); font-size: clamp(1.35rem, 2vw, 1.6rem); font-weight: 300; line-height: 1.35; }
+  .full { color: var(--text-muted); font-size: 0.88rem; font-weight: 300; line-height: 1.7; }
+
+  .wall { columns: 3 18rem; column-gap: 2.5rem; }
+  .note { break-inside: avoid; margin: 0 0 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .note blockquote { margin-bottom: 1.1rem; color: var(--text); font-family: var(--font-serif); font-size: 1.12rem; font-style: italic; line-height: 1.5; }
+
+  figcaption { display: flex; align-items: center; gap: 0.85rem; }
+  figcaption img, .avatar { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; object-fit: cover; }
+  .avatar { display: grid; place-items: center; background: var(--bg-sunk); color: var(--text-muted); font-size: 0.75rem; }
+  .name { display: block; font-size: 0.85rem; font-weight: 500; }
+  .role { display: block; color: var(--text-light); font-size: 0.78rem; line-height: 1.4; }
+
+  @media (max-width: 720px) { .featured { grid-template-columns: 1fr; } }
 </style>

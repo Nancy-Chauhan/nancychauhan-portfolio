@@ -1,37 +1,20 @@
 ---
 import { getCollection } from "astro:content";
-import ProjectList from "../ProjectList.astro";
+import ProjectRows from "../ProjectRows.astro";
 
 const projects = (await getCollection("projects"))
-  .filter((p) => p.data.featured)
+  .filter((project) => project.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
-
 ---
 
-<section id="projects">
-  <div class="mb-10 animate-on-scroll">
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-      <div>
-        <h2 class="text-3xl md:text-4xl font-extrabold font-sans tracking-tight mb-3">
-          <span class="section-heading">Products & Tools I've Shipped</span>
-        </h2>
-        <p class="text-lg text-[var(--color-stone-500)] font-sans">
-          AI agents, LLM tools and coding-agent plugins. From side projects to production systems.
-        </p>
-      </div>
-      <div class="hidden sm:block shrink-0">
-        <a href="/projects" class="btn-brutal btn-brutal-secondary text-sm">
-          Explore more
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
+<section id="projects" class="section wrap">
+  <div class="section-head">
+    <div>
+      <h2>Products &amp; Tools I've Shipped</h2>
+      <p>AI agents, LLM tools and coding-agent plugins. From side projects to production systems.</p>
     </div>
+    <a href="/projects" class="text-link">Explore more</a>
   </div>
-  <div class="animate-on-scroll"><ProjectList projects={projects} compact /></div>
-  <div class="mt-8 text-center sm:hidden">
-    <a href="/projects" class="inline-flex btn-brutal btn-brutal-secondary text-sm">Explore more</a>
-  </div>
-</section>
 
+  <ProjectRows projects={projects} compact />
+</section>
