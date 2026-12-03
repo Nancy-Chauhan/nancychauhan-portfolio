@@ -144,6 +144,8 @@ const serializedSchema = JSON.stringify(schemaGraph).replace(/</g, "\\u003c");
     <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Nancy Chauhan writing feed" />
     <script type="application/ld+json" set:html={serializedSchema}></script>
     <title>{title}</title>
+    <!-- Vercel Web Analytics (free, cookie-free): visitors by country, pages, referrers, devices. -->
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
