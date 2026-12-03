@@ -46,6 +46,7 @@ export const profile = {
   ],
   recognition: [
     "Google Summer of Code Student Developer (2019)",
+    "Processing Foundation Fellow (2019)",
     "CNCF TAGGIE Award",
     "CNCF Ambassador (current)",
     "Women in Cloud Native founder",
@@ -53,6 +54,7 @@ export const profile = {
     "AWS Community Builder, Security & Identity (2024 - 2025)",
     "Sessionize Top 3% most active speakers (2025)",
     "Keynote speaker, KubeDay India (2023)",
+    "Co-Chair, KubeDay India (2023)",
   ],
   affiliations: [
     {
