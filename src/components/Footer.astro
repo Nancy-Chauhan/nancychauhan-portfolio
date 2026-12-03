@@ -8,40 +8,96 @@ const socials = [
 
 <footer id="connect" class="site-footer">
   <div class="wrap">
-    <h2 class="serif">Let’s connect.</h2>
-    <p class="terminal">$ nancy --connect --location="SF"</p>
-    <nav class="links" aria-label="Social">
-      {socials.map((social) => (
-        <a class="text-link is-muted" href={social.url} target="_blank" rel="noopener noreferrer">{social.name}</a>
-      ))}
-    </nav>
-    <p class="note">Building bridges and getting things done together 💜</p>
+    <div class="top">
+      <div class="intro">
+        <div>
+          <h2 class="serif">Let’s connect.</h2>
+          <p class="note">Building bridges and getting things done <span class="nowrap">together 💜</span></p>
+        </div>
+        <p class="terminal">$ nancy --connect --location="SF"</p>
+      </div>
+      <nav aria-label="Social">
+        <ul class="socials" role="list">
+          {socials.map((social) => (
+            <li>
+              <a href={social.url} target="_blank" rel="noopener noreferrer">
+                <span class="serif">{social.name}</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    padding: clamp(4rem, 9vw, 6.5rem) 0 2.5rem;
+    padding: clamp(3.5rem, 8vw, 5.5rem) 0 clamp(3rem, 7vw, 5rem);
     border-top: 1px solid var(--border);
-    text-align: center;
   }
-  h2 {
-    font-size: clamp(2.2rem, 5.5vw, 3.25rem);
+
+  /* Heading on the left, links on the right, as one block: the heading starts level with the
+     first link row and the terminal line ends level with the last one. */
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: stretch;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: 0.7rem 0.9rem;
+  }
+  .intro h2 {
+    font-size: clamp(2.6rem, 7.5vw, 5.5rem);
     font-weight: 300;
-    line-height: 1.1;
+    letter-spacing: -0.02em;
+    line-height: 1;
   }
   .terminal {
-    margin-top: 0.75rem;
+    margin-top: 1.25rem;
     color: var(--text-light);
     font-family: var(--font-mono);
     font-size: 0.8rem;
   }
-  .links {
+
+  /* Links as full-width rows with hairlines, like the Featured & Recognized list. */
+  .socials { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+  .socials li { border-bottom: 1px solid var(--border); }
+  .socials a {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem 2.25rem;
-    margin: 2.25rem 0 3.5rem;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 0 0.9rem;
+    transition: padding 0.5s var(--ease), color 0.3s ease;
   }
-  .note { color: var(--text-light); font-size: 0.75rem; letter-spacing: 0.05em; }
+  .socials .serif { font-size: 1.45rem; font-weight: 300; line-height: 1.2; }
+  .arrow { color: var(--text-light); font-size: 0.85rem; transition: transform 0.3s var(--ease), color 0.3s ease; }
+  .socials a:hover { padding-left: 0.5rem; color: var(--accent); }
+  .socials a:hover .serif { font-style: italic; }
+  .socials a:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
+
+  /* The subtitle under the heading, same voice as the section subtitles. */
+  .nowrap { white-space: nowrap; }
+  .note {
+    text-wrap: balance;
+    margin-top: 0.9rem;
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  /* Phones and small tablets: heading + subtitle, then the links, then the terminal line as a sign-off. */
+  @media (max-width: 860px) {
+    .top { grid-template-columns: 1fr; gap: 1.75rem; }
+    .intro { display: contents; }
+    nav { order: 1; }
+    .terminal { order: 2; margin-top: 0; }
+    .intro h2 { font-size: clamp(2.6rem, 11vw, 3.6rem); }
+    .note { margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.55; }
+  }
 </style>
