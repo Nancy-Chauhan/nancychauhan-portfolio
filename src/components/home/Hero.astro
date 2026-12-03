@@ -63,7 +63,7 @@
     display: block;
     justify-self: end;
     width: 100%;
-    max-width: 19rem;
+    max-width: 17rem;
     opacity: 0;
     animation: fadeUp 0.9s var(--ease) 0.25s forwards;
   }
@@ -72,9 +72,7 @@
 
   @media (max-width: 820px) {
     .hero { grid-template-columns: 1fr; }
-    .photo { order: -1; justify-self: start; max-width: 100%; }
-    /* Square keeps her full height (the photo is wider than tall); only empty wall is trimmed. */
-    .photo .media { aspect-ratio: 1 / 1; }
-    .photo img { object-position: 32% 50%; }
+    /* Phones: a smaller portrait card like the About page, not a full-width block. */
+    .photo { order: -1; justify-self: start; max-width: 15rem; }
   }
 </style>

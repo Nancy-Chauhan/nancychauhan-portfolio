@@ -24,7 +24,7 @@ const logos: { name: string; href: string; src: string; h: number; note?: string
         return (
           <li aria-hidden={copy ? "true" : undefined}>
             <a href={logo.href} target="_blank" rel="noopener noreferrer" tabindex={copy ? -1 : undefined} title={logo.note ? `${logo.name} (${logo.note})` : logo.name} aria-label={copy ? undefined : `${logo.name}${logo.note ? ` (${logo.note})` : ""}`}>
-              <img src={logo.src} alt="" class:list={{ lift: logo.lift, boost: logo.boost }} style={`height:${logo.h}px`} loading="lazy" decoding="async" />
+              <img src={logo.src} alt="" class:list={{ lift: logo.lift, boost: logo.boost }} style={`height:${logo.h}px`} loading="eager" decoding="async" />
             </a>
           </li>
         );
@@ -53,9 +53,12 @@ const logos: { name: string; href: string; src: string; h: number; note?: string
     margin: 0;
     padding: 0;
     list-style: none;
-    animation: marquee 45s linear 2.5s infinite;
+    animation: marquee 45s linear 0.4s infinite;
   }
-  .viewport:hover .track { animation-play-state: paused; }
+  /* Pause on hover only with a real mouse: on phones a touch counts as hover and froze the strip. */
+  @media (hover: hover) and (pointer: fine) {
+    .viewport:hover .track { animation-play-state: paused; }
+  }
   li { padding-inline: clamp(1.75rem, 4vw, 3.25rem); }
   a { display: grid; place-items: center; height: 40px; }
   img {
