@@ -72,7 +72,11 @@
 
   @media (max-width: 820px) {
     .hero { grid-template-columns: 1fr; }
-    /* Phones: a smaller portrait card like the About page, not a full-width block. */
-    .photo { order: -1; justify-self: start; max-width: 15rem; }
+    /* Phones: a centred portrait card (like the About page) and a centred intro under it. */
+    /* Capped by screen height too, so the headline is visible without scrolling on short phones. */
+    .photo { order: -1; justify-self: center; max-width: min(16rem, 64vw, 34svh); }
+    .text { text-align: center; }
+    .text p { margin-inline: auto; }
+    .links { justify-content: center; }
   }
 </style>
