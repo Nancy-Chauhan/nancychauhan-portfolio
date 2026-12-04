@@ -1,0 +1,190 @@
+---
+// Line-drawn covers for the homepage project cards. Drawn with the theme's colours,
+// so they match the site in light and dark mode.
+interface Props { id: string }
+const { id } = Astro.props;
+const m = `arrow-${id}`;
+---
+
+<svg class="cover-art" viewBox="0 0 480 270" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <marker id={m} viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L6 4 L1 7" class="ink" stroke-width="1.2" />
+    </marker>
+  </defs>
+
+  {id === "hearth" && (
+    <g>
+      <!-- A street of homes; the agent hops between them and picks one. -->
+      <line x1="40" y1="205" x2="440" y2="205" class="faint" />
+      <path d="M70 205 V160 L95 138 L120 160 V205" class="ink" />
+      <path d="M140 205 V150 L170 124 L200 150 V205" class="ink" />
+      <path d="M220 205 V140 L255 110 L290 140 V205" class="accent fill" />
+      <path d="M310 205 V155 L338 131 L366 155 V205" class="ink" />
+      <path d="M386 205 V165 L408 146 L430 165 V205" class="ink" />
+      <path d="M90 205 V186 H100 V205 M160 205 V182 H180 V205 M246 205 V178 H264 V205 M330 205 V184 H346 V205 M402 205 V188 H414 V205" class="faint" />
+      <path d="M95 128 Q130 82 170 114 Q205 70 252 98" class="dash" marker-end={`url(#${m})`} />
+      <circle cx="255" cy="72" r="13" class="accent" />
+      <path d="M249 72 L253.5 76.5 L261.5 67.5" class="accent" />
+      <text x="40" y="240" class="mono">listing 03 · fits the brief</text>
+    </g>
+  )}
+
+  {id === "preflight" && (
+    <g>
+      <!-- Traffic climbs until it crosses a limit: the breaking point Preflight finds first. -->
+      <path d="M60 50 V210 H440" class="faint" />
+      <line x1="60" y1="92" x2="440" y2="92" class="dash accent-line" />
+      <text x="68" y="82" class="mono accent-text">limit</text>
+      <path d="M62 204 C170 202 240 190 290 150 S338 98 348 92" class="ink" style="stroke-width:1.6" />
+      <path d="M348 92 C362 80 380 62 404 48" class="accent dash" style="stroke-width:1.6" />
+      <line x1="348" y1="92" x2="348" y2="210" class="dash faint" />
+      <circle cx="348" cy="92" r="6" class="accent fill" />
+      <text x="60" y="232" class="mono">10</text>
+      <text x="150" y="232" class="mono">100</text>
+      <text x="250" y="232" class="mono">1k</text>
+      <text x="348" y="232" text-anchor="middle" class="mono accent-text">5k users</text>
+    </g>
+  )}
+
+  {id === "secloop" && (
+    <g>
+      <!-- Scan, fix, verify, and round again until clean. -->
+      <path d="M258.9 59.3 A78 78 0 0 1 315 156.5" class="ink" marker-end={`url(#${m})`} />
+      <path d="M296.1 189.2 A78 78 0 0 1 183.9 189.2" class="ink" marker-end={`url(#${m})`} />
+      <path d="M165 156.5 A78 78 0 0 1 221.1 59.3" class="ink" marker-end={`url(#${m})`} />
+      <circle cx="240" cy="57" r="9" class="paper ink" />
+      <circle cx="307.5" cy="174" r="9" class="accent fill" />
+      <circle cx="172.5" cy="174" r="9" class="paper ink" />
+      <text x="240" y="34" text-anchor="middle" class="mono">scan</text>
+      <text x="330" y="200" class="mono accent-text">fix</text>
+      <text x="150" y="200" text-anchor="end" class="mono">verify</text>
+      <text x="240" y="140" text-anchor="middle" class="serif">until clean</text>
+    </g>
+  )}
+
+  {id === "llm-powered-threat-modelling" && (
+    <g>
+      <!-- One system, branching into the six STRIDE threats. -->
+      <rect x="196" y="56" width="88" height="34" rx="2" class="ink" />
+      <text x="240" y="78" text-anchor="middle" class="mono">system</text>
+      <line x1="240" y1="90" x2="240" y2="126" class="faint" />
+      <line x1="80" y1="126" x2="400" y2="126" class="faint" />
+      {["S", "T", "R", "I", "D", "E"].map((letter, i) => {
+        const x = 80 + i * 64;
+        const hit = letter === "I";
+        return (
+          <g>
+            <line x1={x} y1="126" x2={x} y2="168" class={hit ? "accent" : "faint"} />
+            <circle cx={x} cy="186" r="18" class={hit ? "accent fill" : "ink"} />
+            <text x={x} y="193" text-anchor="middle" class={hit ? "serif-letter accent-text" : "serif-letter"}>{letter}</text>
+          </g>
+        );
+      })}
+    </g>
+  )}
+  {id === "agentjail" && (
+    <g>
+      <!-- Agent actions meet a policy gate: safe ones pass, a dangerous one is stopped. -->
+      <text x="270" y="38" text-anchor="middle" class="mono">policy</text>
+      <line x1="265" y1="50" x2="265" y2="220" class="ink" />
+      <line x1="275" y1="50" x2="275" y2="220" class="ink" />
+      <text x="60" y="89" class="mono">read src/</text>
+      <line x1="160" y1="85" x2="420" y2="85" class="faint" marker-end={`url(#${m})`} />
+      <text x="60" y="139" class="mono accent-text">rm -rf ~</text>
+      <line x1="160" y1="135" x2="252" y2="135" class="accent" />
+      <path d="M287 126 L303 144 M303 126 L287 144" class="accent" style="stroke-width:1.8" />
+      <text x="60" y="189" class="mono">npm test</text>
+      <line x1="160" y1="185" x2="420" y2="185" class="faint" marker-end={`url(#${m})`} />
+    </g>
+  )}
+
+  {id === "attacktree-app" && (
+    <g>
+      <!-- An attacker goal at the root; one path to it is lit up. -->
+      <line x1="240" y1="52" x2="150" y2="130" class="faint" />
+      <line x1="240" y1="52" x2="330" y2="130" class="accent" />
+      <line x1="150" y1="130" x2="100" y2="200" class="faint" />
+      <line x1="150" y1="130" x2="200" y2="200" class="faint" />
+      <line x1="330" y1="130" x2="290" y2="200" class="accent" />
+      <line x1="330" y1="130" x2="380" y2="200" class="faint" />
+      <circle cx="240" cy="52" r="14" class="accent fill" />
+      <text x="264" y="56" class="mono accent-text">goal</text>
+      <circle cx="150" cy="130" r="9" class="paper ink" />
+      <circle cx="330" cy="130" r="9" class="paper accent" />
+      {[[100, "phish"], [200, "brute"], [290, "leak"], [380, "bribe"]].map(([x, label]) => (
+        <g>
+          <rect x={Number(x) - 7} y="193" width="14" height="14" class={label === "leak" ? "paper accent" : "paper ink"} />
+          <text x={x} y="232" text-anchor="middle" class={label === "leak" ? "mono accent-text" : "mono"}>{label}</text>
+        </g>
+      ))}
+    </g>
+  )}
+
+  {id === "info-disclosure-scanner" && (
+    <g>
+      <!-- A page under the lens, with one leaked secret found. -->
+      <rect x="140" y="38" width="200" height="194" rx="2" class="ink" />
+      <line x1="140" y1="62" x2="340" y2="62" class="faint" />
+      <circle cx="154" cy="50" r="3" class="faint" />
+      <circle cx="166" cy="50" r="3" class="faint" />
+      <path d="M160 90 H300 M160 112 H320 M160 132 H240 M160 176 H310 M160 198 H270" class="faint" />
+      <text x="160" y="158" class="mono accent-text">api_key=sk-•••</text>
+      <circle cx="214" cy="153" r="46" class="accent" />
+      <line x1="247" y1="186" x2="284" y2="223" class="ink" style="stroke-width:3" />
+      <text x="356" y="226" class="mono">50+ paths</text>
+    </g>
+  )}
+
+  {id === "mcp-agent-os" && (
+    <g>
+      <!-- MCP servers feed one Agent OS, which is itself an MCP server for clients. -->
+      {[["github", 60], ["slack", 120], ["postgres", 180]].map(([label, y]) => (
+        <g>
+          <rect x="44" y={Number(y) - 15} width="96" height="30" rx="2" class="ink" />
+          <text x="92" y={Number(y) + 4} text-anchor="middle" class="mono">{label}</text>
+          <path d={`M140 ${y} C170 ${y} 170 135 196 135`} class="faint" marker-end={`url(#${m})`} />
+        </g>
+      ))}
+      <rect x="200" y="105" width="100" height="60" rx="2" class="accent fill" />
+      <text x="250" y="140" text-anchor="middle" class="serif accent-text" style="font-size:19px">agent os</text>
+      <line x1="300" y1="135" x2="352" y2="135" class="faint" marker-end={`url(#${m})`} />
+      <text x="326" y="124" text-anchor="middle" class="mono">mcp</text>
+      <rect x="356" y="120" width="80" height="30" rx="2" class="ink" />
+      <text x="396" y="139" text-anchor="middle" class="mono">client</text>
+    </g>
+  )}
+
+  {id === "skillfeed" && (
+    <g>
+      <!-- Many sources fold into one morning brief. -->
+      {[52, 72, 92, 112, 132, 152, 172, 192, 212].map((y, i) => (
+        <g>
+          <line x1="50" y1={y} x2={90 + (i % 3) * 12} y2={y} class="faint" />
+          <path d={`M${96 + (i % 3) * 12} ${y} C220 ${y} 230 135 304 135`} class="dash" />
+        </g>
+      ))}
+      <rect x="310" y="82" width="120" height="106" rx="2" class="ink paper" />
+      <text x="326" y="106" class="mono accent-text">8:00 am</text>
+      <path d="M326 126 H414 M326 144 H400 M326 162 H408" class="faint" />
+      <text x="50" y="244" class="mono">100+ sources</text>
+      <text x="310" y="212" class="mono">one brief</text>
+    </g>
+  )}
+</svg>
+
+<style>
+  .cover-art { display: block; width: 100%; height: 100%; }
+  .ink { stroke: var(--text); stroke-width: 1.2; }
+  .faint { stroke: var(--text-light); stroke-width: 1; }
+  .dash { stroke: var(--text-light); stroke-width: 1.2; stroke-dasharray: 4 5; }
+  .accent { stroke: var(--accent); stroke-width: 1.4; }
+  .accent-line { stroke: var(--accent); }
+  .fill { fill: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .paper { fill: var(--bg-sunk); }
+  text { fill: var(--text-muted); stroke: none; }
+  .mono { font-family: var(--font-mono); font-size: var(--cover-label, 11px); letter-spacing: 0.04em; }
+  .serif { font-family: var(--font-serif); font-size: 22px; font-style: italic; fill: var(--text); }
+  .serif-letter { font-family: var(--font-serif); font-size: 19px; fill: var(--text); }
+  .accent-text { fill: var(--accent); }
+</style>

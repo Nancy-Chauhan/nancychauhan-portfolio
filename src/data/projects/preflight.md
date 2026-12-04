@@ -3,7 +3,7 @@ title: "Preflight"
 tagline: "Claude Code plugin that finds scaling limits."
 description: "A Claude Code plugin that reads your codebase, traces every service call, and simulates what happens when real users hit your system. Finds bottlenecks, cost cliffs, and rate limits."
 featured: true
-order: 1
+order: 3
 github: "https://github.com/Nancy-Chauhan/preflight"
 image: "/projects/preflight-overview.png"
 aiConcepts:

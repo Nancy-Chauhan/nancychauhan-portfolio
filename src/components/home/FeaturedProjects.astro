@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import ProjectRows from "../ProjectRows.astro";
+import ProjectCover from "../ProjectCover.astro";
 
 const projects = (await getCollection("projects"))
   .filter((project) => project.data.featured)
@@ -16,5 +16,67 @@ const projects = (await getCollection("projects"))
     <a href="/projects" class="text-link">Explore more</a>
   </div>
 
-  <ProjectRows projects={projects} compact />
+  <ul class="cards" role="list">
+    {projects.map((project, i) => (
+      <li>
+        <a href={`/projects/${project.id}`} class="card">
+          <div class="cover">
+            <ProjectCover id={project.id} />
+          </div>
+          <span class="label">{String(i + 1).padStart(2, "0")} · {project.data.aiConcepts[0] ?? project.data.techStack[0]}</span>
+          <h3 class="serif">{project.data.title}</h3>
+          <p>{project.data.tagline}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
 </section>
+
+<style>
+  /* 2×2 with short, wide frames on desktop and tablets; a swipe row on phones. */
+  .cards {
+    --cover-label: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 2.75rem) clamp(1.25rem, 2.5vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card { display: block; }
+  .cover {
+    aspect-ratio: 2.4 / 1;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    background: var(--bg-sunk);
+    transition: border-color 0.3s ease;
+  }
+  .card:hover .cover { border-color: var(--border-strong); }
+  .label { margin-bottom: 0.5rem; }
+  h3 { font-size: clamp(1.45rem, 2.2vw, 1.75rem); font-weight: 300; letter-spacing: -0.015em; line-height: 1.12; text-wrap: balance; }
+  .card:hover h3 { font-style: italic; }
+  p { margin-top: 0.35rem; color: var(--text-muted); font-size: 0.88rem; line-height: 1.55; }
+
+  @media (max-width: 1000px) {
+    .cards { --cover-label: 14px; }
+    .cover { aspect-ratio: 2 / 1; }
+  }
+  @media (max-width: 600px) {
+    .cards {
+      --cover-label: 16px;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 80%;
+      gap: 1rem;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .cards::-webkit-scrollbar { display: none; }
+    .cards li { scroll-snap-align: start; }
+    .cover { aspect-ratio: 16 / 10; }
+  }
+</style>

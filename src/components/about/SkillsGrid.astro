@@ -1,11 +1,11 @@
 ---
 const skillGroups = [
-  { category: "Languages", skills: ["Python", "TypeScript", "Go", "Java", "SQL"] },
-  { category: "AI & ML", skills: ["LLM Observability", "AI Agents", "RAG", "Prompt Engineering"] },
-  { category: "Infrastructure", skills: ["Kubernetes", "Docker", "Terraform", "AWS", "GCP"] },
-  { category: "Security", skills: ["CI/CD Security", "SAST", "Vulnerability Mgmt", "DevSecOps"] },
-  { category: "Developer Relations", skills: ["Technical Writing", "Conference Speaking", "Community Building", "Developer Education"] },
-  { category: "Frameworks & Tools", skills: ["React", "Next.js", "FastAPI", "Node.js", "Git"] },
+  { icon: "code", category: "Languages", skills: ["Python", "TypeScript", "Go", "Java", "SQL"] },
+  { icon: "ai", category: "AI & ML", skills: ["LLM Observability", "AI Agents", "RAG", "Prompt Engineering"] },
+  { icon: "infra", category: "Infrastructure", skills: ["Kubernetes", "Docker", "Terraform", "AWS", "GCP"] },
+  { icon: "security", category: "Security", skills: ["CI/CD Security", "SAST", "Vulnerability Mgmt", "DevSecOps"] },
+  { icon: "devrel", category: "Developer Relations", skills: ["Technical Writing", "Conference Speaking", "Community Building", "Developer Education"] },
+  { icon: "tools", category: "Frameworks & Tools", skills: ["React", "Next.js", "FastAPI", "Node.js", "Git"] },
 ];
 ---
 
@@ -20,9 +20,46 @@ const skillGroups = [
   <ul class="groups hairline-grid" role="list">
     {skillGroups.map((group, i) => (
       <li>
-        <span class="num serif">{String(i + 1).padStart(2, "0")}</span>
+        <div class="top">
+          <!-- Line icons in the same hand as the project covers; the purple bit is the accent. -->
+          <svg class="icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+            {group.icon === "code" && (
+              <g><path d="M16 14 L6 24 L16 34 M32 14 L42 24 L32 34" class="ink" /><path d="M27 10 L21 38" class="accent" /></g>
+            )}
+            {group.icon === "ai" && (
+              <g>
+                <path d="M10 14 L24 10 M10 14 L24 24 M10 34 L24 24 M10 34 L24 38 M24 10 L38 24 M24 24 L38 24 M24 38 L38 24" class="faint" />
+                <circle cx="10" cy="14" r="3.5" class="ink paper" /><circle cx="10" cy="34" r="3.5" class="ink paper" />
+                <circle cx="24" cy="10" r="3.5" class="ink paper" /><circle cx="24" cy="24" r="3.5" class="accent fill" />
+                <circle cx="24" cy="38" r="3.5" class="ink paper" /><circle cx="38" cy="24" r="3.5" class="ink paper" />
+              </g>
+            )}
+            {group.icon === "infra" && (
+              <g><path d="M24 8 L42 17 L24 26 L6 17 Z" class="accent fill" /><path d="M6 24 L24 33 L42 24 M6 31 L24 40 L42 31" class="ink" /></g>
+            )}
+            {group.icon === "security" && (
+              <g><path d="M24 6 L39 12 V23 C39 32 32 38.5 24 42 C16 38.5 9 32 9 23 V12 Z" class="ink" /><path d="M17.5 24 L22 28.5 L30.5 19.5" class="accent" /></g>
+            )}
+            {group.icon === "devrel" && (
+              <g>
+                <rect x="18.5" y="6" width="11" height="20" rx="5.5" class="accent fill" />
+                <path d="M12 21 C12 36 36 36 36 21 M24 33 V42 M18 42 H30" class="ink" />
+              </g>
+            )}
+            {group.icon === "tools" && (
+              <g>
+                <rect x="7" y="7" width="14" height="14" rx="1.5" class="ink" /><rect x="27" y="7" width="14" height="14" rx="1.5" class="ink" />
+                <rect x="7" y="27" width="14" height="14" rx="1.5" class="ink" />
+                <rect x="27" y="27" width="14" height="14" rx="1.5" class="accent fill" transform="rotate(12 34 34)" />
+              </g>
+            )}
+          </svg>
+          <span class="num serif">{String(i + 1).padStart(2, "0")}</span>
+        </div>
         <h3 class="serif">{group.category}</h3>
-        <p>{group.skills.join(" · ")}</p>
+        <ul class="chips" role="list">
+          {group.skills.map((skill) => <li>{skill}</li>)}
+        </ul>
       </li>
     ))}
   </ul>
@@ -30,17 +67,33 @@ const skillGroups = [
 
 <style>
   .groups { margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(3, 1fr); }
-  li { padding: 1.75rem 1.5rem 2rem; }
-  .num { display: block; margin-bottom: 1.5rem; color: var(--text-light); font-size: 1.05rem; font-style: italic; }
-  h3 { margin-bottom: 0.5rem; font-size: 1.5rem; line-height: 1.15; }
-  p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
+  .groups > li { padding: 1.75rem 1.5rem 2rem; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.25rem; }
+  .icon { width: 2.6rem; height: 2.6rem; }
+  .ink { stroke: var(--text); stroke-width: 1.4; }
+  .faint { stroke: var(--text-light); stroke-width: 1.1; }
+  .accent { stroke: var(--accent); stroke-width: 1.6; }
+  .fill { fill: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .paper { fill: var(--bg); }
+  .num { color: var(--text-light); font-size: 1.05rem; font-style: italic; }
+  h3 { margin-bottom: 0.85rem; font-size: 1.5rem; line-height: 1.15; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+  .chips li {
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
 
   @media (max-width: 860px) {
     .groups { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
     .groups { grid-template-columns: 1fr; }
-    li { padding: 1.25rem 1.25rem 1.4rem; }
-    .num { margin-bottom: 0.6rem; }
+    .groups > li { padding: 1.25rem 1.25rem 1.5rem; }
+    .top { margin-bottom: 0.85rem; }
+    .icon { width: 2.25rem; height: 2.25rem; }
   }
 </style>

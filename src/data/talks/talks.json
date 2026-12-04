@@ -43,8 +43,7 @@
     "year": 2025,
     "type": "Conference Talk",
     "coSpeaker": "Adriana Villela",
-    "video": "https://www.youtube.com/watch?v=ea2CKLX5vEs",
-    "homeOrder": 2
+    "video": "https://www.youtube.com/watch?v=ea2CKLX5vEs"
   },
   {
     "title": "Platform Engineering Is the Key Lever for Sustainable Cloud Infrastructure",
@@ -160,7 +159,8 @@
     "event": "Arize AI Builders Meetup · GitHub HQ, San Francisco",
     "year": 2026,
     "type": "Meetup",
-    "video": "https://www.youtube.com/watch?v=ku9uMkU1Xzk"
+    "video": "https://www.youtube.com/watch?v=ku9uMkU1Xzk",
+    "homeOrder": 2
   },
   {
     "title": "CNCF Hyderabad Virtual Meetup",

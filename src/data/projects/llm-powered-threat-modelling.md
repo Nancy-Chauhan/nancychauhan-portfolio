@@ -3,7 +3,7 @@ title: "LLM-Powered Threat Modelling"
 tagline: "LLM-generated STRIDE threat models."
 description: "A threat modeling platform that uses LLMs to analyze system designs and generate comprehensive STRIDE-based security assessments, with JIRA integration and shareable reports."
 featured: true
-order: 3
+order: 1
 github: "https://github.com/Nancy-Chauhan/llm-powered-threat-modelling"
 image: "/projects/threat-modelling-architecture.png"
 aiConcepts:

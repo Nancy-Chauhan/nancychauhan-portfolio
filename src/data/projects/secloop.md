@@ -2,8 +2,8 @@
 title: "SecLoop"
 tagline: "LLM scan-fix-verify loop for security bugs."
 description: "Scan, fix, verify - in a loop until clean. SecLoop automates dependency scanning, secret detection, and SAST analysis with LLM-powered auto-patching."
-featured: true
-order: 2
+featured: false
+order: 4
 github: "https://github.com/Nancy-Chauhan/secloop"
 image: "/projects/secloop-architecture.svg"
 aiConcepts:

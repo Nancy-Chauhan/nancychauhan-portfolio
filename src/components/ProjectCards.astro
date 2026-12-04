@@ -1,9 +1,11 @@
 ---
 // /projects: blog-style cards (cover, label, serif title, tagline, AI concept pills).
 import type { CollectionEntry } from "astro:content";
+import ProjectCover from "./ProjectCover.astro";
 interface Props { projects: CollectionEntry<"projects">[] }
 const { projects } = Astro.props;
 const brand = /claude|openai|anthropic|plugin|api\b/i;
+const covers = new Set(["hearth", "preflight", "secloop", "llm-powered-threat-modelling", "agentjail", "attacktree-app", "info-disclosure-scanner", "mcp-agent-os", "skillfeed"]);
 const lang = (p: CollectionEntry<"projects">) => p.data.techStack.find((t) => !brand.test(t));
 ---
 
@@ -12,7 +14,9 @@ const lang = (p: CollectionEntry<"projects">) => p.data.techStack.find((t) => !b
     <li>
       <a href={`/projects/${project.id}`} class="card">
         <div class="cover duo">
-          {project.data.image ? (
+          {covers.has(project.id) ? (
+            <ProjectCover id={project.id} />
+          ) : project.data.image ? (
             <img src={project.data.image} alt="" loading="lazy" decoding="async" />
           ) : (
             <span class="type-cover serif" aria-hidden="true">{project.data.title}</span>
@@ -35,6 +39,7 @@ const lang = (p: CollectionEntry<"projects">) => p.data.techStack.find((t) => !b
 
 <style>
   .project-cards {
+    --cover-label: 15px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 2.5vw, 1.75rem);
