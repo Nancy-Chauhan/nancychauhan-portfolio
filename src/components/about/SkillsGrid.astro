@@ -90,10 +90,14 @@ const skillGroups = [
   @media (max-width: 860px) {
     .groups { grid-template-columns: repeat(2, 1fr); }
   }
+  /* Phones keep the boxes, two across like "What I Build & Ship"; everything inside gets smaller. */
   @media (max-width: 560px) {
-    .groups { grid-template-columns: 1fr; }
-    .groups > li { padding: 1.25rem 1.25rem 1.5rem; }
-    .top { margin-bottom: 0.85rem; }
-    .icon { width: 2.25rem; height: 2.25rem; }
+    .groups > li { padding: 1rem 0.9rem 1.15rem; }
+    .top { margin-bottom: 0.65rem; }
+    .icon { width: 1.9rem; height: 1.9rem; }
+    .num { font-size: 0.85rem; }
+    h3 { margin-bottom: 0.6rem; font-size: clamp(1.05rem, 4.8vw, 1.3rem); }
+    .chips { gap: 0.3rem; }
+    .chips li { padding: 0.2rem 0.5rem; border-radius: 0.6rem; font-size: 0.68rem; }
   }
 </style>
