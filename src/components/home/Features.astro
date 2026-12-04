@@ -22,7 +22,7 @@ const features = [
   },
   {
     title: "Open Source",
-    description: "Women in Cloud Native Founder · GSoC · K8s Release Team",
+    description: "Women in Cloud Native Founder\u00a0· GSoC\u00a0· K8s Release Team",
     // a branch that forks off main and merges back in
     art: { ink: "M10 50 H110 M36 50 C46 50 46 24 56 24 H70 C80 24 80 50 90 50", dots: [[36, 50, 4], [90, 50, 4], [108, 50, 4]], accent: "", accentDots: [[63, 24, 4]] },
   },
@@ -63,9 +63,12 @@ const features = [
     padding: 0;
     list-style: none;
   }
+  /* Everything in a box is centred: drawing, number, title and line. */
   .pillars li {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: 0.55rem;
     padding: 1.4rem 1.5rem 1.6rem;
     transition: background-color 0.4s ease;
@@ -103,7 +106,7 @@ const features = [
     letter-spacing: -0.015em;
     line-height: 1.1;
   }
-  p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.55; }
+  p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.55; text-wrap: balance; }
 
   li:hover .num { color: var(--accent); }
   li:hover h3 { font-style: italic; }
