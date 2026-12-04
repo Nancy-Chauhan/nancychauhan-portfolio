@@ -17,6 +17,8 @@ const logos: { name: string; href: string; src: string; h: number; note?: string
 
 <section class="orgs" aria-labelledby="orgs-label">
   <p id="orgs-label" class="label">Organisations I've worked and collaborated with</p>
+  <!-- The strip lives in the page column so it lines up with the content above and below. -->
+  <div class="wrap">
   <div class="viewport">
     <ul class="track" role="list">
       {[...logos, ...logos].map((logo, i) => {
@@ -31,6 +33,7 @@ const logos: { name: string; href: string; src: string; h: number; note?: string
       })}
     </ul>
   </div>
+  </div>
 </section>
 
 <style>
@@ -43,8 +46,8 @@ const logos: { name: string; href: string; src: string; h: number; note?: string
 
   .viewport {
     overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
   .track {
     display: flex;
