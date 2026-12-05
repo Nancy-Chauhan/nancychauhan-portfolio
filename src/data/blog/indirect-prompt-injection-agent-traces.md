@@ -1,6 +1,6 @@
 ---
 title: "Catching Indirect Prompt Injection in Agent Traces"
-description: "A web page told our support agent to look up a different customer, and the agent complied on 28 of 100 runs. How I found the leak in an Arize Phoenix trace, blocked it with a scope guardrail, and set up an Arize AX monitor on the injection rate."
+description: "A web page told our support agent to look up a different customer, and it complied on 28 of 100 runs. How I traced the leak and blocked it."
 pubDate: 2026-11-03
 tags: ["ai-security", "agent-observability"]
 image: "/blog/indirect-prompt-injection-agent-traces.png"
