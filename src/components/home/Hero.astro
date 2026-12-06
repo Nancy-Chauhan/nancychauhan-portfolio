@@ -4,7 +4,7 @@
 <section class="hero wrap">
   <div class="text">
     <span class="label">AI Engineer · Product builder</span>
-    <h1>Hi, I’m Nancy.<br />I love to build and <em>ship.</em></h1>
+    <h1>Hi, I’m Nancy.<br />I love to <span class="accent">build and <em>ship.</em></span></h1>
     <div class="links">
       <a href="/projects" class="text-link">Start exploring</a>
       <a href="/about" class="text-link is-muted">About me</a>
@@ -48,7 +48,8 @@
     letter-spacing: -0.025em;
     line-height: 1.02;
   }
-  h1 em { color: var(--accent); font-style: italic; }
+  h1 .accent { color: var(--accent); }
+  h1 em { font-style: italic; }
   p {
     max-width: 30rem;
     color: var(--text-muted);
