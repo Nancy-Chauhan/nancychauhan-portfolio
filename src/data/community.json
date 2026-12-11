@@ -21,6 +21,17 @@
   "events": [
     {
       "role": "Speaker",
+      "title": "AICamp, San Francisco",
+      "detail": "Turning production agent failures into code fixes: traces, Signal, datasets, evals and experiments, wired into one loop.",
+      "date": "Dec 2026",
+      "image": "/community/aicamp-sf.jpg",
+      "imageAlt": "Nancy presenting Turning Production Agent Failures into Code Fixes at AICamp at the AWS Builder Loft in San Francisco",
+      "url": "https://www.linkedin.com/posts/nancy-chauhan_had-a-great-time-speaking-at-aicamp-sf-this-activity-7537295927343038464-2V8a",
+      "year": "2026",
+      "sortDate": "2026-12-11"
+    },
+    {
+      "role": "Speaker",
       "title": "Sustainability meetup, San Francisco",
       "detail": "Talking about Kepler in the sustainability observability stack at 9 Zero.",
       "date": "Oct 2026",
