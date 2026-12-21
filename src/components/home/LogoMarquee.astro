@@ -8,10 +8,10 @@ const logos: { name: string; href: string; src: string; h: number; note?: string
   { name: "LocalStack", href: "https://www.localstack.cloud/", src: "/logos/localstack.svg", h: 24, lift: true },
   { name: "ONA", note: "formerly Gitpod, now part of OpenAI", href: "https://ona.com/", src: "/logos/ona.svg", h: 22, lift: true },
   { name: "Blinkit", href: "https://blinkit.com/", src: "/logos/blinkit.svg", h: 22 },
-  { name: "Google Summer of Code", href: "https://summerofcode.withgoogle.com/", src: "/logos/gsoc.svg", h: 20, lift: true },
+  { name: "Google Summer of Code", href: "https://summerofcode.withgoogle.com/", src: "/logos/gsoc.svg", h: 24, lift: true },
   { name: "FOSSi Foundation", href: "https://fossi-foundation.org/", src: "/logos/fossi.svg", h: 24, boost: true },
   { name: "Processing Foundation", href: "https://processingfoundation.org/", src: "/logos/processing-foundation.png", h: 32, boost: true },
-  { name: "IIT Delhi", href: "https://home.iitd.ac.in/", src: "/logos/iit-delhi.svg", h: 36 },
+  { name: "IIT Delhi", href: "https://home.iitd.ac.in/", src: "/logos/iit-delhi.svg", h: 36, boost: true },
 ];
 ---
 
@@ -56,13 +56,13 @@ const logos: { name: string; href: string; src: string; h: number; note?: string
     margin: 0;
     padding: 0;
     list-style: none;
-    animation: marquee 35s linear 0.4s infinite;
+    animation: marquee 27s linear 0.4s infinite;
   }
   /* Pause on hover only with a real mouse: on phones a touch counts as hover and froze the strip. */
   @media (hover: hover) and (pointer: fine) {
     .viewport:hover .track { animation-play-state: paused; }
   }
-  li { padding-inline: clamp(1.75rem, 4vw, 3.25rem); }
+  li { padding-inline: clamp(0.9rem, 1.8vw, 1.6rem); }
   a { display: grid; place-items: center; height: 40px; }
   img {
     width: auto;
