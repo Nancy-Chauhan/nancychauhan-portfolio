@@ -7,7 +7,7 @@ export const profile = {
     "Engineer and product builder working across AI, security, open source, developer relations, and cloud native technologies.",
   location: "San Francisco",
   currentRole: {
-    company: "Arize AI",
+    company: "Arize AI · Dynatrace",
     companyUrl: "https://arize.com/",
     role: "Developer Relations Engineer",
     period: "2026 - Present",

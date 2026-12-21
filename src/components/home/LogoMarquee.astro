@@ -1,9 +1,11 @@
 ---
 // Each logo gets a tailored height so wordmarks and square icons carry equal visual weight.
-// Arize must be the first logo people read. The strip's left edge fades out, so one minor logo
-// sits in front of it (in the fade) and Arize lands in clear view; the strip waits before moving.
+// Dynatrace (which acquired Arize) and Arize must be the first logos people read. The strip's left
+// edge fades out, so one minor logo sits in front of them (in the fade) and they land in clear view;
+// the strip waits before moving.
 const logos: { name: string; href: string; src: string; h: number; note?: string; lift?: boolean; boost?: boolean }[] = [
   { name: "Zeotap", href: "https://zeotap.com/", src: "/logos/zeotap.svg", h: 20, boost: true },
+  { name: "Dynatrace", href: "https://www.dynatrace.com/", src: "/logos/dynatrace.svg", h: 22, lift: true },
   { name: "Arize AI", note: "now part of Dynatrace", href: "https://arize.com/", src: "/logos/arize.svg", h: 22, lift: true },
   { name: "Exostellar", note: "now part of Qualcomm", href: "https://www.qualcomm.com/data-center", src: "/logos/exostellar.svg", h: 18, lift: true },
   { name: "LocalStack", href: "https://www.localstack.cloud/", src: "/logos/localstack.svg", h: 24, lift: true },
