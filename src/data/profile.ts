@@ -16,8 +16,7 @@ export const profile = {
   },
   previousRoles: [
     { company: "Exostellar", role: "Product Manager", period: "2024", description: "Cloud infrastructure optimization and cost management tooling. Part-time alongside my Master's at Cornell." },
-    { company: "LocalStack", role: "Developer Advocate", period: "2022 - 2023", description: "Developer experience for local cloud development. Core platform, docs, and community." },
-    { company: "Gitpod · Ona", role: "Developer Success Engineer", period: "2021 - 2022", description: "Cloud development environments. Workspace orchestration and developer experience. Data collection and analysis platform for global health and humanitarian response." },
+    { company: "LocalStack & Gitpod · Ona", role: "Open Source Engineer & DevRel (Contractor, full-time)", period: "2021 - 2023", description: "Developer experience for local cloud development. Core platform, docs, and community. Cloud development environments. Workspace orchestration and developer experience. Data collection and analysis platform for global health and humanitarian response." },
     { company: "Blinkit (Grofers)", role: "DevOps Engineer", period: "2020 - 2021", description: "Backend infrastructure and observability for India's quick commerce platform." },
     { company: "Google Summer of Code", role: "Open Source Contributor, FOSSi Foundation", period: "2019", description: "Contributed to open source EDA tooling and hardware design flows." },
     { company: "IIT Delhi", role: "Research Intern", period: "2019", description: "Research on VLSI design and hardware description languages." },
