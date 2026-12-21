@@ -1,17 +1,17 @@
 ---
 // Each logo gets a tailored height so wordmarks and square icons carry equal visual weight.
 // Order is Nancy's: Dynatrace (which acquired Arize) leads, then Arize, then the rest.
-const logos: { name: string; href: string; src: string; h: number; note?: string; lift?: boolean; boost?: boolean }[] = [
-  { name: "Dynatrace", href: "https://www.dynatrace.com/", src: "/logos/dynatrace.svg", h: 22, lift: true },
-  { name: "Arize AI", note: "now part of Dynatrace", href: "https://arize.com/", src: "/logos/arize.svg", h: 22, lift: true },
-  { name: "Exostellar", note: "now part of Qualcomm", href: "https://www.qualcomm.com/data-center", src: "/logos/exostellar.svg", h: 18, lift: true },
-  { name: "LocalStack", href: "https://www.localstack.cloud/", src: "/logos/localstack.svg", h: 24, lift: true },
-  { name: "ONA", note: "formerly Gitpod, now part of OpenAI", href: "https://ona.com/", src: "/logos/ona.svg", h: 22, lift: true },
+const logos: { name: string; href: string; src: string; h: number; note?: string; dark?: string }[] = [
+  { name: "Dynatrace", href: "https://www.dynatrace.com/", src: "/logos/dynatrace.svg", h: 22, dark: "/logos/dynatrace-dark.svg" },
+  { name: "Arize AI", note: "now part of Dynatrace", href: "https://arize.com/", src: "/logos/arize.svg", h: 22, dark: "/logos/arize-dark.svg" },
+  { name: "Exostellar", note: "now part of Qualcomm", href: "https://www.qualcomm.com/data-center", src: "/logos/exostellar.svg", h: 18, dark: "/logos/exostellar-dark.svg" },
+  { name: "LocalStack", href: "https://www.localstack.cloud/", src: "/logos/localstack.svg", h: 24, dark: "/logos/localstack-dark.svg" },
+  { name: "ONA", note: "formerly Gitpod, now part of OpenAI", href: "https://ona.com/", src: "/logos/ona.svg", h: 22, dark: "/logos/ona-dark.svg" },
   { name: "Blinkit", href: "https://blinkit.com/", src: "/logos/blinkit.svg", h: 22 },
-  { name: "Google Summer of Code", href: "https://summerofcode.withgoogle.com/", src: "/logos/gsoc.svg", h: 24, lift: true },
-  { name: "FOSSi Foundation", href: "https://fossi-foundation.org/", src: "/logos/fossi.svg", h: 24, boost: true },
-  { name: "Processing Foundation", href: "https://processingfoundation.org/", src: "/logos/processing-foundation.png", h: 32, boost: true },
-  { name: "IIT Delhi", href: "https://home.iitd.ac.in/", src: "/logos/iit-delhi.svg", h: 36, boost: true },
+  { name: "Google Summer of Code", href: "https://summerofcode.withgoogle.com/", src: "/logos/gsoc.svg", h: 24, dark: "/logos/gsoc-dark.svg" },
+  { name: "FOSSi Foundation", href: "https://fossi-foundation.org/", src: "/logos/fossi.svg", h: 24 },
+  { name: "Processing Foundation", href: "https://processingfoundation.org/", src: "/logos/processing-foundation.png", h: 32 },
+  { name: "IIT Delhi", href: "https://home.iitd.ac.in/", src: "/logos/iit-delhi.svg", h: 36 },
 ];
 ---
 
@@ -26,7 +26,8 @@ const logos: { name: string; href: string; src: string; h: number; note?: string
         return (
           <li aria-hidden={copy ? "true" : undefined}>
             <a href={logo.href} target="_blank" rel="noopener noreferrer" tabindex={copy ? -1 : undefined} title={logo.note ? `${logo.name} (${logo.note})` : logo.name} aria-label={copy ? undefined : `${logo.name}${logo.note ? ` (${logo.note})` : ""}`}>
-              <img src={logo.src} alt="" class:list={{ lift: logo.lift, boost: logo.boost }} style={`height:${logo.h}px`} loading="eager" decoding="async" />
+              <img src={logo.src} alt="" class:list={{ "on-light": logo.dark }} style={`height:${logo.h}px`} loading="eager" decoding="async" />
+              {logo.dark && <img src={logo.dark} alt="" class="on-dark" style={`height:${logo.h}px`} loading="eager" decoding="async" />}
             </a>
           </li>
         );
@@ -70,11 +71,11 @@ const logos: { name: string; href: string; src: string; h: number; note?: string
     transition: transform 0.4s var(--ease);
   }
   a:hover img { transform: scale(1.06); }
-  /* Dark mode keeps brand colours. Logos with black or near-black wordmarks are flipped light
-     (invert + hue-rotate turns black to white but keeps the accent colours' hue). */
-  :global([data-theme="dark"]) .orgs img.lift { filter: invert(1) hue-rotate(180deg); }
-  /* Deep blues and purples go muddy on black: lift them a little, same hue. */
-  :global([data-theme="dark"]) .orgs img.boost { filter: brightness(1.9) saturate(0.85); }
+  /* Brand colours never change. Logos with black or near-black lettering have a "-dark" file
+     where only that lettering is white; the theme picks which file shows. */
+  img.on-dark { display: none; }
+  :global([data-theme="dark"]) .orgs img.on-light { display: none; }
+  :global([data-theme="dark"]) .orgs img.on-dark { display: block; }
 
   @keyframes marquee {
     to { transform: translateX(-50%); }
