@@ -1,38 +1,45 @@
 ---
 // Each logo gets a tailored height so wordmarks and square icons carry equal visual weight.
 // Order is Nancy's: Dynatrace (which acquired Arize) leads, then Arize, then the rest.
-const logos: { name: string; href: string; src: string; h: number; note?: string; lift?: boolean; boost?: boolean }[] = [
+type Logo = { name: string; href: string; src: string; h: number; note?: string; lift?: boolean; boost?: boolean };
+const logos: Logo[] = [
   { name: "Dynatrace", href: "https://www.dynatrace.com/", src: "/logos/dynatrace.svg", h: 22, lift: true },
   { name: "Arize AI", note: "now part of Dynatrace", href: "https://arize.com/", src: "/logos/arize.svg", h: 22, lift: true },
   { name: "Exostellar", note: "now part of Qualcomm", href: "https://www.qualcomm.com/data-center", src: "/logos/exostellar.svg", h: 18, lift: true },
   { name: "LocalStack", href: "https://www.localstack.cloud/", src: "/logos/localstack.svg", h: 24, lift: true },
   { name: "ONA", note: "formerly Gitpod, now part of OpenAI", href: "https://ona.com/", src: "/logos/ona.svg", h: 22, lift: true },
   { name: "Blinkit", href: "https://blinkit.com/", src: "/logos/blinkit.svg", h: 22 },
-  { name: "Google Summer of Code", href: "https://summerofcode.withgoogle.com/", src: "/logos/gsoc.svg", h: 20, lift: true },
+  { name: "Google Summer of Code", href: "https://summerofcode.withgoogle.com/", src: "/logos/gsoc.svg", h: 24, lift: true },
   { name: "FOSSi Foundation", href: "https://fossi-foundation.org/", src: "/logos/fossi.svg", h: 24, boost: true },
   { name: "Processing Foundation", href: "https://processingfoundation.org/", src: "/logos/processing-foundation.png", h: 32, boost: true },
-  { name: "IIT Delhi", href: "https://home.iitd.ac.in/", src: "/logos/iit-delhi.svg", h: 36 },
+  { name: "IIT Delhi", href: "https://home.iitd.ac.in/", src: "/logos/iit-delhi.svg", h: 36, boost: true },
 ];
+
+// Two rows across the full width, drifting in opposite directions, so many logos show at once.
+// Each row's set is repeated COPIES times and the track slides by exactly one set per loop,
+// so the strip never shows a gap, even on very wide screens.
+const half = Math.ceil(logos.length / 2);
+const rows = [logos.slice(0, half), logos.slice(half)];
+const COPIES = 4;
 ---
 
 <section class="orgs" aria-labelledby="orgs-label">
   <p id="orgs-label" class="label">Organisations I've worked and collaborated with</p>
-  <!-- The strip lives in the page column so it lines up with the content above and below. -->
-  <div class="wrap">
   <div class="viewport">
-    <ul class="track" role="list">
-      {[...logos, ...logos].map((logo, i) => {
-        const copy = i >= logos.length;
-        return (
-          <li aria-hidden={copy ? "true" : undefined}>
-            <a href={logo.href} target="_blank" rel="noopener noreferrer" tabindex={copy ? -1 : undefined} title={logo.note ? `${logo.name} (${logo.note})` : logo.name} aria-label={copy ? undefined : `${logo.name}${logo.note ? ` (${logo.note})` : ""}`}>
-              <img src={logo.src} alt="" class:list={{ lift: logo.lift, boost: logo.boost }} style={`height:${logo.h}px`} loading="eager" decoding="async" />
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  </div>
+    {rows.map((row, r) => (
+      <ul class:list={["track", { reverse: r === 1 }]} role="list" style={`--copies:${COPIES}`}>
+        {Array.from({ length: COPIES }, () => row).flat().map((logo, i) => {
+          const copy = i >= row.length;
+          return (
+            <li aria-hidden={copy ? "true" : undefined}>
+              <a href={logo.href} target="_blank" rel="noopener noreferrer" tabindex={copy ? -1 : undefined} title={logo.note ? `${logo.name} (${logo.note})` : logo.name} aria-label={copy ? undefined : `${logo.name}${logo.note ? ` (${logo.note})` : ""}`}>
+                <img src={logo.src} alt="" class:list={{ lift: logo.lift, boost: logo.boost }} style={`height:${logo.h}px`} loading="eager" decoding="async" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    ))}
   </div>
 </section>
 
@@ -42,12 +49,14 @@ const logos: { name: string; href: string; src: string; h: number; note?: string
     border-block: 1px solid var(--border);
     text-align: center;
   }
-  .label { margin-bottom: 1.75rem; padding-inline: var(--gutter); }
+  .label { margin-bottom: 1.5rem; padding-inline: var(--gutter); }
 
   .viewport {
+    display: grid;
+    gap: 0.75rem;
     overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
   .track {
     display: flex;
@@ -56,13 +65,14 @@ const logos: { name: string; href: string; src: string; h: number; note?: string
     margin: 0;
     padding: 0;
     list-style: none;
-    animation: marquee 35s linear 0.4s infinite;
+    animation: marquee 15s linear 0.4s infinite;
   }
+  .track.reverse { animation-name: marquee-reverse; }
   /* Pause on hover only with a real mouse: on phones a touch counts as hover and froze the strip. */
   @media (hover: hover) and (pointer: fine) {
     .viewport:hover .track { animation-play-state: paused; }
   }
-  li { padding-inline: clamp(1.75rem, 4vw, 3.25rem); }
+  li { padding-inline: clamp(0.9rem, 1.8vw, 1.6rem); }
   a { display: grid; place-items: center; height: 40px; }
   img {
     width: auto;
@@ -76,8 +86,13 @@ const logos: { name: string; href: string; src: string; h: number; note?: string
   /* Deep blues and purples go muddy on black: lift them a little, same hue. */
   :global([data-theme="dark"]) .orgs img.boost { filter: brightness(1.9) saturate(0.85); }
 
+  /* Slide by one set: the track holds --copies identical sets. */
   @keyframes marquee {
-    to { transform: translateX(-50%); }
+    to { transform: translateX(calc(-100% / var(--copies))); }
+  }
+  @keyframes marquee-reverse {
+    from { transform: translateX(calc(-100% / var(--copies))); }
+    to { transform: translateX(0); }
   }
 
   @media (prefers-reduced-motion: reduce) {
