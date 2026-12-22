@@ -314,6 +314,17 @@ button:hover .media img,
 .prose img { margin-inline: auto; border: 1px solid var(--border); }
 /* Tall portrait photos stay within the screen instead of running a full screen-height or more. */
 .prose img { max-height: 80vh; width: auto; }
+/* Two or more photos written on one line: a small gap between them instead of one glued block. */
+.prose p:has(> img + img) img { display: block; }
+.prose p:has(> img + img) img + img { margin-top: 0.75rem; }
+/* An italic line right under an image or video is its caption: small, muted and tucked under it. */
+.prose :is(p:has(> img), p:has(> video), p:has(> a > img), .video-embed, video) + p:has(> em:only-child) {
+  margin-top: 0.6rem;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  text-align: center;
+}
 .prose video { width: 100%; margin-inline: auto; border: 1px solid var(--border); }
 .prose .video-embed { aspect-ratio: 16 / 9; border: 1px solid var(--border); }
 .prose .video-embed iframe { display: block; width: 100%; height: 100%; border: 0; }

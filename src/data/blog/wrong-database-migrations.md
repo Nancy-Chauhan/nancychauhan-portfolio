@@ -9,15 +9,15 @@ canonicalUrl: "https://levelup.gitconnected.com/what-did-i-learn-after-running-t
 
 *Originally published on [Level Up Coding](https://levelup.gitconnected.com/what-did-i-learn-after-running-the-wrong-set-of-migrations-on-the-database-5126e5d4236e).*
 
-### You break things, and you learn them more!
+### You break things, and you learn them more!
 
 ![](/blog/wrong-database-migrations/0-pZllLXZRXObg2e4E.jpg)
 
-*Photo by [Moritz Mentges](https://unsplash.com/@mphotographym?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)*
+*Photo by [Moritz Mentges](https://unsplash.com/@mphotographym?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)*
 
-Recently at my work, I applied the wrong set of migrations in the database. It eventually broke the stuff and no one could access the system. I panicked, but I focused more on learning new things!
+Recently at my work, I applied the wrong set of migrations in the database. It eventually broke the stuff and no one could access the system. I panicked, but I focused more on learning new things!
 
-This blog will take a deep dive into database migrations, what database schema migrations are, why we need them and different implementation strategies. Later, we will look at the scenario where things went wrong by applying the wrong set of migrations on the DB and how to avoid it.
+This blog will take a deep dive into database migrations, what database schema migrations are, why we need them and different implementation strategies. Later, we will look at the scenario where things went wrong by applying the wrong set of migrations on the DB and how to avoid it.
 
 ## Database Migrations
 
@@ -29,7 +29,7 @@ In short, we can say what [Git](https://git-scm.com/) is to manage changes in so
 
 ![](/blog/wrong-database-migrations/1-BZLhlhNiYtzHLUyiTIfJsA.png)
 
-*Migrations: Version control for database schema*
+*Migrations: Version control for database schema*
 
 ### What is a migration script?
 
@@ -41,13 +41,13 @@ In the below diagram, each migration script has a unique sequence number so that
 
 *Image source: <https://cloud.google.com/architecture/devops/devops-tech-database-change-management>*
 
-## Why do we need it?
+## Why do we need it?
 
-Database migrations are helpful as they help to ease the process of changes in the databases as the requirements change. It eventually allows developers to execute database schema changes safely. The key idea is: since developers can make code changes that are easy to roll back using Git, why can’t developers do the same thing when it comes to schema changes?
+Database migrations are helpful as they help to ease the process of changes in the databases as the requirements change. It eventually allows developers to execute database schema changes safely. The key idea is: since developers can make code changes that are easy to roll back using Git, why can’t developers do the same thing when it comes to schema changes?
 
 ## How do you perform database migration?
 
-How you perform database migration heavily depends on the tool you are using for the task.
+How you perform database migration heavily depends on the tool you are using for the task.
 
 ### Framework/Language dependent library
 
@@ -61,12 +61,12 @@ In some cases, you can use software like Flyway that acts as source control for 
 
 ## How do migrations run?
 
-1.  Whenever we run migrations, it first checks the last migration applied from the schema history table. This table is tool-specific.
-2.  The migration tool scans the filesystem for new migration.
-3.  For every new migration it discovers, it creates a transaction, applies the DDL and adds a new entry to the schema history table.
-4.  In case of a rollback, it identifies the migrations that need to be unapplied, executes the corresponding DDL and removes the entry from the schema history table.
+1. Whenever we run migrations, it first checks the last migration applied from the schema history table. This table is tool-specific.
+2. The migration tool scans the filesystem for new migration.
+3. For every new migration it discovers, it creates a transaction, applies the DDL and adds a new entry to the schema history table.
+4. In case of a rollback, it identifies the migrations that need to be unapplied, executes the corresponding DDL and removes the entry from the schema history table.
 
-This is a straightforward example of a migration tool :
+This is a straightforward example of a migration tool :
 
 [migrations/migration.py at master · Nancy-Chauhan/migrations](https://github.com/Nancy-Chauhan/migrations/blob/master/migration.py)
 
@@ -74,21 +74,21 @@ This is a straightforward example of a migration tool :
 
 I connected a different play project to a different database than intended. Play framework discovered a different set of migration than the one recorded in the schema history table. It wrongly determined that the migrations have been changed and unapplied the existing set of migration. The database ended up in an inconsistent state.
 
-Play framework goes a step beyond traditional migration tools and stores the hash of the migration script along with “apply/unapply” DDL in the schema history table. This allows it to roll back migration even when the original migration script is unavailable or changed.
+Play framework goes a step beyond traditional migration tools and stores the hash of the migration script along with “apply/unapply” DDL in the schema history table. This allows it to roll back migration even when the original migration script is unavailable or changed.
 
-## How did I fix it, and what did I learn?
+## How did I fix it, and what did I learn?
 
 The usual way of fixing this is to restore the snapshot of the entire database, which can be a very lengthy process. But if you inspect the missing migrations, you may find that not all migrations alter the database drastically. By comparing the schema history table, you will find the missing migration and run them manually. This also helps in cases when you have run a buggy migration.
 
 In my case, I was lucky that not all migrations were unapplied due to a bug in a “down” script of a migration. Play unapplied till the buggy migration. The changes after the migration were not a lot, and I was able to run the migration manually and change a few bits of data to bring the database back to consistency.
 
-**What did I learn?**
+**What did I learn?**
 
 - In a production environment, never allow migration tools to automatically unapply a migration.
 - Always have a backup of databases before any migration.
-- If migration gets messed up, inspect the schema history table to find if you can perform some manual correction to get the service up and running quickly.
+- If migration gets messed up, inspect the schema history table to find if you can perform some manual correction to get the service up and running quickly.
 
-This helped me learn the internals of database migration and realised that breaking stuff makes you learn more!
+This helped me learn the internals of database migration and realised that breaking stuff makes you learn more!
 
 Keep on learning! 💜
 

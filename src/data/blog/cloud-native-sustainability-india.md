@@ -41,10 +41,10 @@ One of the initial steps an engineer can take is ensuring they have the necessar
 
 I also delved into the CNCF TAG Environmental Sustainability (TAG ENV), which was established as a technical advisory group to address sustainability challenges, with a specific focus on the cloud-native domain. To become part of this initiative, you can:
 
-1.  Join the [CNCF Slack channel](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fcommunityinviter.com%2Fapps%2Fcloud-native%2Fcncf&urlhash=ExhQ) \#tag-env-sustainability and attend TAG ENV meetings.
-2.  Browse open issues and look for relevant labels.
-3.  Ask where you can offer support (similar to how I started)
-4.  Read open-source guides and articles.- Visit [contribute.cncf.io/contributors](https://www.linkedin.com/redir/redirect?url=http%3A%2F%2Fcontribute.cncf.io%2Fcontributors&urlhash=D2Xm) and cncf [- CONTRIBUTING.md](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fgithub.com%2Fcncf%2Ftag-env-sustainability%2Fblob%2Fmain%2FCONTRIBUTING.md&urlhash=Kqxs) for more information on contributing.
+1. Join the [CNCF Slack channel](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fcommunityinviter.com%2Fapps%2Fcloud-native%2Fcncf&urlhash=ExhQ) \#tag-env-sustainability and attend TAG ENV meetings.
+2. Browse open issues and look for relevant labels.
+3. Ask where you can offer support (similar to how I started)
+4. Read open-source guides and articles.- Visit [contribute.cncf.io/contributors](https://www.linkedin.com/redir/redirect?url=http%3A%2F%2Fcontribute.cncf.io%2Fcontributors&urlhash=D2Xm) and cncf [- CONTRIBUTING.md](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fgithub.com%2Fcncf%2Ftag-env-sustainability%2Fblob%2Fmain%2FCONTRIBUTING.md&urlhash=Kqxs) for more information on contributing.
 
 ### Green Tech: Beyond the renewable energy integration - Sancheeta Kaushal
 
@@ -60,7 +60,7 @@ In her talk, she began by posing the question, 'Why should I care about sustaina
 - Green data centers
 - Energy-efficient algorithms
 
-### Sustainable Computing from Code to Containers - the new KRA for developers and SREs  - Vinay Rajagopal
+### Sustainable Computing from Code to Containers - the new KRA for developers and SREs - Vinay Rajagopal
 
 ![](/blog/cloud-native-sustainability-india/1697532524390.jpg)
 
@@ -70,13 +70,13 @@ He shared his leadership vision and informed us that sustainability is among the
 
 Vinay discussed three stages in the sustainability journey:
 
-1.  Hybrid-cloud infrastructure measurements
-2.  Sustainable software engineering practices
-3.  Application optimization by design
+1. Hybrid-cloud infrastructure measurements
+2. Sustainable software engineering practices
+3. Application optimization by design
 
 In the context of sustainable computing, he mentioned [Kepler,](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fgithub.com%2Fsustainable-computing-io%2Fkepler&urlhash=u7V-) [Quarkus](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fgithub.com%2Fquarkusio%2Fquarkus&urlhash=ciG6), and [Kruize](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fgithub.com%2Fkruize%2Fkruize&urlhash=EmP4), which can assist in monitoring, taking actions, optimizing costs, improving application performance, and reducing carbon footprint.
 
-### Strategies for Thriving in the Cloud: Sustainability and Scalability in a Changing Macroeconomic Environment - Sandeep Raghuwanshi 
+### Strategies for Thriving in the Cloud: Sustainability and Scalability in a Changing Macroeconomic Environment - Sandeep Raghuwanshi 
 
 ![](/blog/cloud-native-sustainability-india/1697530727127.jpg)
 
@@ -92,7 +92,7 @@ Sandeep discussed various strategies, and you can find a more detailed explanati
 
 - Container Internals \| Building Your Own Docker by [Pratham K](https://www.linkedin.com/in/git-bruh/)
 - Our Journey from 500 Backend Servers to 3500 Backend Servers by [Ajay](https://www.linkedin.com/in/xyphanajay/)
-- Secure Your Kubernetes Cluster with eBPF  by [Bala Vignesh](https://www.linkedin.com/in/bala-vighnesh-04a860157/)
+- Secure Your Kubernetes Cluster with eBPF by [Bala Vignesh](https://www.linkedin.com/in/bala-vighnesh-04a860157/)
 
 ## Wrapping up
 
@@ -103,5 +103,3 @@ In conclusion, I'm very pleased with the success of the event. Our goal was to k
 I appreciate everyone who attended the conference, even though there was a cricket match on the same day.
 
 A big thanks goes out to [Kiran Mova](https://www.linkedin.com/in/kiranmova/), Humble, and the entire VMware team for their support and assistance with logistics during the event despite many challenges. This has been really crucial in making the event a success. We are extremely grateful to VMWare for hosting our event in a very beautiful venue which got two prestigious awards on sustainability, and a shout-out to [Abhishek Mohanty](https://www.linkedin.com/in/abhishek-mohanty-8938a5144/) for creating our event poster, [Nikhita](https://www.linkedin.com/in/nikinath/), [Nabarun](https://www.linkedin.com/in/palnabarun/), [Rajas,](https://www.linkedin.com/in/rajaskakodkar/) and [Madhav](https://www.linkedin.com/in/madhav-jivrajani/) for their help from the very beginning in brainstorming ideas. Your contributions have been incredibly valuable!
-
-\

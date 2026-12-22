@@ -9,25 +9,25 @@ canonicalUrl: "https://nancy-chauhan.medium.com/agent-ai-agent-agentic-system-mc
 
 *Originally published on [Medium](https://nancy-chauhan.medium.com/agent-ai-agent-agentic-system-mcp-whats-the-difference-44d5bf1745d8).*
 
-At KubeCon 2025 NA, [Eddie Wassef](https://www.linkedin.com/in/eddiewassef/) asked a simple question during a Solo.io panel: Does anyone actually know the difference between Agent, AI Agent, Agentic System, and MCP? The room went silent. Nobody had a clear answer.
+At KubeCon 2025 NA, [Eddie Wassef](https://www.linkedin.com/in/eddiewassef/) asked a simple question during a Solo.io panel: Does anyone actually know the difference between Agent, AI Agent, Agentic System, and MCP? The room went silent. Nobody had a clear answer.
 
-That silence told me everything I needed to know. The industry is throwing these terms around interchangeably, and it’s creating architectural confusion. Teams are building systems without understanding what category they’re actually working in. That leads to wrong tool choices, mismatched expectations, and systems that don’t scale the way you thought they would.
+That silence told me everything I needed to know. The industry is throwing these terms around interchangeably, and it’s creating architectural confusion. Teams are building systems without understanding what category they’re actually working in. That leads to wrong tool choices, mismatched expectations, and systems that don’t scale the way you thought they would.
 
-Here’s the uncomfortable truth: we’ve been conflating fundamentally different concepts. An Agent is not the same as an AI Agent. An Agentic System is not just “multiple AI Agents.” And MCP isn’t any of these things , it’s infrastructure.
+Here’s the uncomfortable truth: we’ve been conflating fundamentally different concepts. An Agent is not the same as an AI Agent. An Agentic System is not just “multiple AI Agents.” And MCP isn’t any of these things , it’s infrastructure.
 
-Let’s fix that. We’re going to build the same system four different ways to show you exactly where these terms diverge.
+Let’s fix that. We’re going to build the same system four different ways to show you exactly where these terms diverge.
 
 ![](/blog/agent-vs-agentic-system-mcp/0-nHHGiah0UnpidyKZ.jpg)![](/blog/agent-vs-agentic-system-mcp/0-PnMeQbg1JwY6GkXU.jpg)
 
-## The Problem: Support Ticket Triage
+## The Problem: Support Ticket Triage
 
-We need a system that processes customer support tickets and:
+We need a system that processes customer support tickets and:
 
-- Routes them to the right team (billing, security, or support)
+- Routes them to the right team (billing, security, or support)
 - Assigns priority (low, medium, high, critical)
-- Generates a response template
+- Generates a response template
 
-Same input. Same output. Four completely different architectures. That’s the only way to see what these words actually mean.
+Same input. Same output. Four completely different architectures. That’s the only way to see what these words actually mean.
 
 First, the data structure we’ll use across all examples. A ticket contains the basic information our triage system needs to make decisions:
 
@@ -43,7 +43,7 @@ First, the data structure we’ll use across all examples. A ticket contains the
         body: str
         customer_tier: Tier
 
-## 1. Agent: Pure Rules, No AI
+## 1. Agent: Pure Rules, No AI
 
 An Agent executes goal-directed behavior through programmed logic. No LLM required. No “intelligence” in the AI sense. Just deterministic code making decisions.
 
@@ -73,17 +73,17 @@ Here’s what that looks like. This function takes a ticket, runs it through key
         
         return {"team": team, "priority": priority, "response": response}
 
-## What makes this an Agent?
+## What makes this an Agent?
 
 It’s autonomous. Call it once, it handles everything. It’s goal-driven — it exists to route tickets. It makes decisions based on programmed rules.
 
-## What this is NOT:
+## What this is NOT:
 
 It’s not AI. There’s no language model here. Just keyword matching against a static list. It doesn’t understand what “I was charged twice” means semantically. It sees the word “charged” and routes to billing. The response is a fixed template with a variable substitution.
 
 ## Key trait:
 
-Transparent. Predictable. Fast. Debuggable. You can trace every decision path through the code. If it routes something wrong, you know exactly which rule failed. This matters more than people think.
+Transparent. Predictable. Fast. Debuggable. You can trace every decision path through the code. If it routes something wrong, you know exactly which rule failed. This matters more than people think.
 
 ## 2. AI Agent: Same Job, Different Brain
 
@@ -130,23 +130,23 @@ Instead of keyword matching, we’re sending the entire ticket to an LLM with in
 
 ## What changed?
 
-Before: Explicit keyword matching determined team and priority. If “charged” appeared in the text, route to billing. Hard rule.
+Before: Explicit keyword matching determined team and priority. If “charged” appeared in the text, route to billing. Hard rule.
 
 **Now**: The LLM infers intent. It understands that “You billed me twice last month” means the same thing as “I see a duplicate charge” even though the words are completely different. It reasons about context. It generates custom responses instead of filling templates.
 
-## Why this is an AI Agent:
+## Why this is an AI Agent:
 
-It understands natural language semantics. It can handle phrasings you never anticipated. It adapts to new patterns without code changes. You don’t need to update a keyword list every time users find a new way to describe a billing issue.
+It understands natural language semantics. It can handle phrasings you never anticipated. It adapts to new patterns without code changes. You don’t need to update a keyword list every time users find a new way to describe a billing issue.
 
-## The trade-off nobody talks about:
+## The trade-off nobody talks about:
 
-You’ve added latency. You’ve added cost per request. And you’ve introduced non-deterministic behavior. Run the same ticket through twice, you might get slightly different results. That’s not necessarily bad, but it’s a real trade-off that many teams don’t think through.
+You’ve added latency. You’ve added cost per request. And you’ve introduced non-deterministic behavior. Run the same ticket through twice, you might get slightly different results. That’s not necessarily bad, but it’s a real trade-off that many teams don’t think through.
 
 ## 3. Agentic System: Multiple Specialists
 
 An Agentic System decomposes the problem across specialized agents. This isn’t just “multiple AI Agents working together.” It’s a deliberate architectural pattern where each agent has a focused responsibility and you orchestrate their execution.
 
-We’re building three separate agents: one for fast classification using rules, one for high-quality response generation using an LLM, and one for escalation logic. Each does one job well:
+We’re building three separate agents: one for fast classification using rules, one for high-quality response generation using an LLM, and one for escalation logic. Each does one job well:
 
     from openai import OpenAI
     from dataclasses import dataclass
@@ -245,17 +245,17 @@ We’re building three separate agents: one for fast classification using rules,
 
 ## What changed?
 
-AI Agent: Single blob doing everything. Classification, response generation, escalation logic — all in one function making one LLM call.
+AI Agent: Single blob doing everything. Classification, response generation, escalation logic — all in one function making one LLM call.
 
 Agentic System: Three specialized agents. The classifier uses fast rules because speed matters for routing. The responder uses an LLM because quality matters for customer-facing text. The escalation agent uses business logic because you need deterministic escalation decisions.
 
-## Why this is an Agentic System:
+## Why this is an Agentic System:
 
-Multiple agents with specialized roles. The classifier doesn’t know how to generate responses. The responder doesn’t make escalation decisions. Each agent does one thing well. The orchestrator coordinates execution and handles data flow between agents.
+Multiple agents with specialized roles. The classifier doesn’t know how to generate responses. The responder doesn’t make escalation decisions. Each agent does one thing well. The orchestrator coordinates execution and handles data flow between agents.
 
 ## The architecture benefit nobody’s explaining:
 
-You can optimize, test, and replace each agent independently. Need faster classification? Swap in a different rule set or a smaller model. Want better responses? Upgrade just the LLM responder without touching routing logic. Need to change escalation policy? Update one agent, not the entire system.
+You can optimize, test, and replace each agent independently. Need faster classification? Swap in a different rule set or a smaller model. Want better responses? Upgrade just the LLM responder without touching routing logic. Need to change escalation policy? Update one agent, not the entire system.
 
 This is the pattern that frameworks like Agno, CrewAI, and AutoGen actually enable. Not just “run multiple LLMs,” but architect systems with specialized, composable components.
 
@@ -351,7 +351,7 @@ The server exposes tools via HTTP endpoints. It implements the classification an
 
 ## MCP Client (Agent Consumer)
 
-The client doesn’t contain any classification or response logic. It just knows how to call remote tools via HTTP. It sends requests to the MCP server and gets back results:
+The client doesn’t contain any classification or response logic. It just knows how to call remote tools via HTTP. It sends requests to the MCP server and gets back results:
 
     # mcp_style_client.py
 
@@ -416,19 +416,19 @@ The client doesn’t contain any classification or response logic. It just knows
 
 ## What changed?
 
-Agentic System: Agents own the tool implementation code. If you need to update classification logic, you modify the agent.
+Agentic System: Agents own the tool implementation code. If you need to update classification logic, you modify the agent.
 
 With MCP: Tools live in external servers. Agents call them via protocol. Update tool logic without touching agent code. Deploy new tool versions independently.
 
-## Why MCP matters:
+## Why MCP matters:
 
 **Reusability.** One tool implementation, hundreds of agents can use it. Write the classification logic once, use it across your support system, your analytics pipeline, your reporting dashboard.
 
-**Decoupling.** Agents don’t care how tools work. Tools don’t care which agents call them. Change one without touching the other.
+**Decoupling.** Agents don’t care how tools work. Tools don’t care which agents call them. Change one without touching the other.
 
 **Language agnostic.** Tool written in Python. Agent written in TypeScript. Go. Rust. Doesn’t matter. Protocol handles the interface.
 
-**Centralized governance.** Security policies, rate limiting, access controls, observability — all applied at the tool layer. One place to audit. One place to monitor. One place to lock down.
+**Centralized governance.** Security policies, rate limiting, access controls, observability — all applied at the tool layer. One place to audit. One place to monitor. One place to lock down.
 
 ## The critical distinction:
 
@@ -436,50 +436,50 @@ MCP is not an agent. It’s infrastructure that agents use to access capabilitie
 
 ## The Real Progression
 
-This isn’t about choosing one over the others. It’s about understanding what each layer adds and when you actually need it.
+This isn’t about choosing one over the others. It’s about understanding what each layer adds and when you actually need it.
 
     Agent (deterministic rules)
       + LLM → AI Agent (language understanding)
         + Multiple specialists → Agentic System (orchestrated workflows)
           + External tools → MCP (shared infrastructure)
 
-Or think of it this way:
+Or think of it this way:
 
-- **Agent** = Script with decision logic
+- **Agent** = Script with decision logic
 - **AI Agent** = Script that understands language
 - **Agentic System** = Coordinated specialists
 - **MCP** = Shared tool infrastructure
 
-## Why This Actually Matters
+## Why This Actually Matters
 
 At KubeCon, Eddie’s question stopped the room because we’re conflating these terms in architecture discussions. When someone says “we need agents,” what do they actually mean? Rules-based automation? LLM-powered reasoning? Multi-agent orchestration? External tool infrastructure?
 
-Understanding the distinction helps you:
+Understanding the distinction helps you:
 
-**Architect correctly.** Stop building AI Agents when rules would work. Stop treating Agentic Systems like single AI Agents with more code.
+**Architect correctly.** Stop building AI Agents when rules would work. Stop treating Agentic Systems like single AI Agents with more code.
 
 **Communicate precisely.** When you tell your team “we need an agentic system,” everyone should picture the same architecture.
 
-**Scale appropriately.** Each layer adds complexity. Add it when it solves more problems than it creates.
+**Scale appropriately.** Each layer adds complexity. Add it when it solves more problems than it creates.
 
 **Evaluate frameworks.** When someone pitches you on Agno, CrewAI, AutoGen — know what architectural layer they’re actually addressing.
 
 ## Decision Framework
 
-Here’s how to think about what you actually need:
+Here’s how to think about what you actually need:
 
-**Need deterministic, debuggable behavior?** → Agent (rules). If you can write the logic in if/else statements, do that. It’s faster, cheaper, and easier to debug than anything else.
+**Need deterministic, debuggable behavior?** → Agent (rules). If you can write the logic in if/else statements, do that. It’s faster, cheaper, and easier to debug than anything else.
 
 **Need language understanding?** → AI Agent (single LLM). When rules fail because language is too flexible, bring in an LLM. But understand you’re trading determinism for flexibility.
 
 **Need complex workflows with specialized roles?** → Agentic System (orchestration). When one LLM doing everything becomes a bottleneck or a maintenance nightmare, split into specialists.
 
-**Need shared tools across systems?** → MCP (infrastructure). When multiple systems need the same capabilities, externalize them. Don’t duplicate tool code across agents.
+**Need shared tools across systems?** → MCP (infrastructure). When multiple systems need the same capabilities, externalize them. Don’t duplicate tool code across agents.
 
-## The Mistake Most Teams Make
+## The Mistake Most Teams Make
 
 They jump straight to AI Agents without trying rules. They conflate Agentic Systems with “multiple LLM calls.” They think MCP is just another agent framework.
 
-Start simple. Build with rules. See where rules break. Add AI only where language understanding matters. Split into specialized agents only when orchestration solves real problems. Externalize tools only when sharing capabilities across systems.
+Start simple. Build with rules. See where rules break. Add AI only where language understanding matters. Split into specialized agents only when orchestration solves real problems. Externalize tools only when sharing capabilities across systems.
 
-Each step up the stack adds latency, cost, complexity, and operational overhead. Only take that step when the current approach is actively failing.
+Each step up the stack adds latency, cost, complexity, and operational overhead. Only take that step when the current approach is actively failing.

@@ -23,11 +23,11 @@ Stackdriver provides tools for collecting logs, metrics, and alerts and provides
 
 ## What is Google cloud monitoring API?
 
-You can consume Stackdriver metrics programmatically with Google Cloud Monitoring API using its [REST & gRPC](https://cloud.google.com/monitoring/api/v3) interface. Google also provide [client libraries](https://cloud.google.com/monitoring/docs/reference/libraries#installing_the_client_library) for different languages to easily integrate with the API.
+You can consume Stackdriver metrics programmatically with Google Cloud Monitoring API using its [REST & gRPC](https://cloud.google.com/monitoring/api/v3) interface. Google also provide [client libraries](https://cloud.google.com/monitoring/docs/reference/libraries#installing_the_client_library) for different languages to easily integrate with the API.
 
-### How to use this API?
+### How to use this API?
 
-We can use metric names and labels to query for time series or we can use Metric Query Language ([MQL](https://cloud.google.com/monitoring/api/v3#mql)) for advance querying in our code. Let’s discuss some terminologies before getting deep dive into our demo.
+We can use metric names and labels to query for time series or we can use Metric Query Language ([MQL](https://cloud.google.com/monitoring/api/v3#mql)) for advance querying in our code. Let’s discuss some terminologies before getting deep dive into our demo.
 
 **Metrics:** Collection of measurements that determines the performance of your application and system services. There are [1500 metrics](https://cloud.google.com/monitoring/api/metrics_gcp) that Stackdriver provides.
 
@@ -35,17 +35,17 @@ We can use metric names and labels to query for time series or we can use Metric
 
 **Timeseries**: Metrics and resource tags describe a timeseries. It contains measurements of the resource for time intervals.
 
-Using operators and [aggregations](https://cloud.google.com/monitoring/api/v3/aggregation) we can transform the raw timeseries data into a form suitable for our use case. For example, we might be interested in calculating the average CPU usage of Compute instances over a period of the day.
+Using operators and [aggregations](https://cloud.google.com/monitoring/api/v3/aggregation) we can transform the raw timeseries data into a form suitable for our use case. For example, we might be interested in calculating the average CPU usage of Compute instances over a period of the day.
 
-## Let’s build it 🔨
+## Let’s build it 🔨
 
-We are going to develop a Java application that reads a number of messages in a Pub/Sub topic. The illustration below describes what we are trying to achieve.
+We are going to develop a Java application that reads a number of messages in a Pub/Sub topic. The illustration below describes what we are trying to achieve.
 
 ![](/blog/stackdriver-metrics-observability/1-k3Re5DX9-yhCxVMIoo_Q4w.png)
 
 *Get metrics!*
 
-I have built the project and pushed the code on Github. Let’s understand how it works!
+I have built the project and pushed the code on Github. Let’s understand how it works!
 
 [GitHub - Nancy-Chauhan/stackdriver-example](https://github.com/Nancy-Chauhan/stackdriver-example)
 
@@ -55,17 +55,17 @@ Here we are querying the published messages to multiple Pub/Sub topics that matc
 
 ![](/blog/stackdriver-metrics-observability/1-w2O-7paryFiuFFlI5rBEpg.png)
 
-This will print the message count for each topic that matches the query.
+This will print the message count for each topic that matches the query.
 
-### Here is the output 💻:
+### Here is the output 💻:
 
 ![](/blog/stackdriver-metrics-observability/1-XIIxXlsEqJPYRkSwRbrOFg.png)
 
-## What can we do with it?
+## What can we do with it?
 
-Once you have the raw values we can use them to :
+Once you have the raw values we can use them to :
 
 - Building Kubernetes operator that auto-scales pods based on publish rate of messages.
 - Autoscaling VMs based on publish rate of messages.
-- Consuming metrics directly to show in a reporting dashboard to your clients, laying the foundation for more transparency/observability for your clients. ✨
-- Building custom alerting tooling.
+- Consuming metrics directly to show in a reporting dashboard to your clients, laying the foundation for more transparency/observability for your clients. ✨
+- Building custom alerting tooling.
