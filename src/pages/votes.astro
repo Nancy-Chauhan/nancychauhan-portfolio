@@ -1,0 +1,100 @@
+---
+// Private: thumbs up/down results for every post. Open with /votes?key=<VOTES_KEY set in Vercel>.
+// Anyone without the key gets a plain "not found", so the page doesn't reveal that it exists.
+import { timingSafeEqual } from "node:crypto";
+import { getCollection } from "astro:content";
+import { createClient } from "redis";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = false;
+
+const expected = process.env.VOTES_KEY ?? "";
+const given = Astro.url.searchParams.get("key") ?? "";
+const ok =
+  expected.length > 0 &&
+  given.length === expected.length &&
+  timingSafeEqual(Buffer.from(given), Buffer.from(expected));
+if (!ok) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } });
+
+Astro.response.headers.set("cache-control", "no-store");
+Astro.response.headers.set("x-robots-tag", "noindex, nofollow");
+
+type Row = { slug: string; title: string; up: number; down: number };
+let rows: Row[] = [];
+let error = "";
+
+const posts = await getCollection("blog");
+const titles = new Map(posts.map((p) => [p.id, p.data.title]));
+
+if (!process.env.REDIS_URL) {
+  error = "REDIS_URL isn't set in Vercel.";
+} else {
+  const client = createClient({ url: process.env.REDIS_URL, socket: { connectTimeout: 5000 } });
+  client.on("error", () => {});
+  try {
+    await client.connect();
+    const keys: string[] = [];
+    for await (const batch of client.scanIterator({ MATCH: "votes:*", COUNT: 200 })) keys.push(...batch);
+    for (const key of keys) {
+      const h = await client.hGetAll(key);
+      const slug = key.slice("votes:".length);
+      rows.push({ slug, title: titles.get(slug) ?? slug, up: Number(h.up ?? 0), down: Number(h.down ?? 0) });
+    }
+  } catch {
+    error = "Couldn't reach the Redis database.";
+  } finally {
+    try { client.destroy(); } catch {}
+  }
+}
+
+rows = rows.filter((r) => r.up + r.down > 0).sort((a, b) => b.up + b.down - (a.up + a.down) || b.up - a.up);
+const totalUp = rows.reduce((n, r) => n + r.up, 0);
+const totalDown = rows.reduce((n, r) => n + r.down, 0);
+---
+
+<BaseLayout title="Votes | Nancy Chauhan" description="Private" noindex>
+  <header class="page-header">
+    <h1>Votes</h1>
+    <p>{totalUp} 👍 · {totalDown} 👎 across {rows.length} {rows.length === 1 ? "post" : "posts"}</p>
+  </header>
+
+  <section class="section wrap-narrow votes">
+    {error && <p class="note">{error}</p>}
+    {!error && rows.length === 0 && <p class="note">No votes yet.</p>}
+    {rows.length > 0 && (
+      <table>
+        <thead>
+          <tr><th scope="col">Post</th><th scope="col">👍</th><th scope="col">👎</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td><a href={`/blog/${r.slug}`}>{r.title}</a></td>
+              <td>{r.up}</td>
+              <td>{r.down}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .votes table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .votes th {
+    padding: 0 0 0.8rem;
+    color: var(--text-light);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  .votes td { padding: 0.9rem 0; border-top: 1px solid var(--border); color: var(--text-muted); vertical-align: top; }
+  .votes th:not(:first-child),
+  .votes td:not(:first-child) { width: 3.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .votes td a { color: var(--text); overflow-wrap: anywhere; }
+  .votes td a:hover { opacity: 0.65; }
+  .note { color: var(--text-muted); text-align: center; }
+</style>
