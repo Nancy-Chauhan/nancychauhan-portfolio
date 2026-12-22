@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { readingMinutes } from "../lib/readingTime";
 
 interface Props {
   posts: CollectionEntry<"blog">[];
@@ -17,6 +18,7 @@ const source = (url?: string) =>
   {posts.map((post) => {
     const external = post.data.externalUrl;
     const where = source(external);
+    const minutes = external ? null : readingMinutes(post.body);
     return (
       <li>
         <a href={external || `/blog/${post.id}`} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} class="card">
@@ -30,6 +32,7 @@ const source = (url?: string) =>
           <div class="body">
             <span class="label">
               <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
+              {minutes && <> · {minutes} min read</>}
               {where && <> · {where} ↗</>}
             </span>
             <h3 class="serif">{post.data.title}</h3>
