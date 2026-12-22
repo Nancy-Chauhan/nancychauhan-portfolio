@@ -3,334 +3,196 @@ title: "Monitoring Java Web Applications with Prometheus"
 description: "A practical guide to monitoring Java web applications using Prometheus, covering JMX metrics, Micrometer integration, custom metrics, alerting rules, and dashboard best practices."
 pubDate: 2020-04-21
 tags: ["observability", "java", "monitoring"]
-externalUrl: "https://dev.to/_nancychauhan/monitoring-java-web-apps-using-prometheus-and-grafana-37ik"
+canonicalUrl: "https://dev.to/_nancychauhan/monitoring-java-web-apps-using-prometheus-and-grafana-37ik"
 ---
 
-Java web applications have a rich ecosystem of monitoring tools, but integrating them with modern observability platforms like Prometheus requires some thought. The JVM provides a wealth of metrics through JMX, frameworks like Spring Boot have built-in actuator endpoints, and Micrometer provides a vendor-neutral metrics facade. In this post, I will walk through how to tie these pieces together to build comprehensive monitoring for your Java applications.
+*Originally published on [DEV](https://dev.to/_nancychauhan/monitoring-java-web-apps-using-prometheus-and-grafana-37ik).*
 
-## JVM Metrics via JMX
+Recently, I have been exploring ways to make systems as monitorable as possible, which means minimizing the number of unknown-unknowns!
 
-The Java Virtual Machine exposes a set of management interfaces through JMX (Java Management Extensions). These cover:
+![Monitoring](/blog/monitoring-java-web-apps/0-dbQt8H-2_SBrqBvB.png)
 
-- **Memory:** Heap and non-heap memory usage, garbage collection statistics
-- **Threads:** Thread counts, deadlock detection
-- **Class loading:** Number of loaded and unloaded classes
-- **CPU:** Process CPU time and system load
-- **Garbage Collection:** Collection counts, durations, and memory pool sizes
+The four pillars of the Observability Engineering team’s charter are :
 
-Traditionally, JMX metrics are accessed through tools like JConsole or VisualVM. To expose them to Prometheus, you have two main options:
+(Source: [Twitter’s tech blog](https://blog.twitter.com/engineering/en_us/a/2016/observability-at-twitter-technical-overview-part-i.html) )
 
-### JMX Exporter (Agent)
+* Monitoring
+* Alerting/visualization
+* Distributed systems tracing infrastructure
+* Log aggregation/analytics
 
-The Prometheus JMX Exporter is a Java agent that runs alongside your application and exposes JMX beans as Prometheus metrics:
+Monitoring an application’s health and metrics makes it possible to manage it in a better way and notice unoptimized behavior. I will be giving you a walkthrough on monitoring and visualizing metrics of a Java application in this blog.
+We will be using the following tools to achieve this:
 
-```bash
-java -javaagent:jmx_prometheus_javaagent.jar=9191:config.yaml -jar myapp.jar
+* [Micrometer](https://micrometer.io/): Exposes the metrics from our application
+* [Prometheus](https://prometheus.io/): Stores our metric data
+* [Grafana](https://grafana.com/): Visualizes our data in graphs
+
+It’s straightforward to implement all of them with just a few lines of code. We will be performing this on my project, which is a simple KV (key-value) store web service that has been developed in Java. You can find the code [here](https://github.com/Nancy-Chauhan/keystore).
+To make things even easier, we’ll be using Docker to run Prometheus and Grafana. Later we will provision Grafana Data Sources and Dashboards from the configuration. Let’s get started!
+
+## Configuring Java application with Micrometer
+
+Adding Prometheus support to any Java application becomes a lot easier with Micrometer. It provides a clean facade to many monitoring platforms, including Prometheus.
+
+### Installing
+
+We need to add the following dependency :
+
+_In Gradle:_
+
+```
+compile 'io.micrometer:micrometer-registry-prometheus:latest.release'
 ```
 
-The configuration file maps JMX beans to Prometheus metrics:
+### Configuring
+
+In Micrometer, we need a “Meter,” which is the interface for collecting a set of measurements (which we individually call metrics) about our application.
+
+```
+final PrometheusMeterRegistry prometheusRegistry = new PrometheusMeterRegistry(PrometheusConfig.DEFAULT);
+```
+
+Micrometer packs several `Meter` primitives including: `Timer`, `Counter`, `Gauge`, `DistributionSummary`, `LongTaskTimer`, `FunctionCounter`, `FunctionTimerand` and `TimeGauge`. We will be modifying our code to report various metrics using the above set of meters. You can read more about them from [the official documentation](https://micrometer.io/docs/concepts).
+For instance, the following code defines a counter that can be used to count some events over a short window. Here this counter is used to count the number of getAll requests.
+
+```
+Counter getAllRequestCounter= prometheusRegistry.counter("http.request",
+        "uri", "/keyvalue",
+        "operation", "getAll");
+```
+        
+Secondly, and most importantly, Prometheus expects to scrape app instances for metrics. In addition to creating a Prometheus registry, we will also need to expose an HTTP endpoint to Prometheus’ scraper.
+get("/metrics", (request, response) -> prometheusRegistry.scrape());
+
+_Note: The above configuration is for Spark Framework in Java. In a Spring environment, a Prometheus actuator endpoint is autoconfigured in the presence of the Spring Boot Actuator._
+To record an event, we call the increment method on the counter that we just created :
+
+```
+get("/keyvalue", (request, response) -> {
+    getAllRequestCounter.increment();
+    response.type("application/json");return new Gson().toJson(keyValueStoreService.getAll());
+});
+```
+
+After we are done with configuring our code, let’s proceed towards setting up graphs.
+
+## Setting up Prometheus and Grafana
+
+Prometheus is a time-series database that stores our metric data by pulling it using a built-in data scraper periodically over HTTP. It also has a simple user interface where we can query and visualize the collected metrics.
+
+While Prometheus provides some basic visualization, Grafana offers a rich UI where you can build custom graphs quickly and create a dashboard out of many graphs in no time. Grafana can pull data from various data sources like Prometheus, Elasticsearch, InfluxDB, etc.
+Here we build docker-compose.yml to install Prometheus and Grafana from Docker:
 
 ```yaml
-# config.yaml
-startDelaySeconds: 0
-lowercaseOutputName: true
-lowercaseOutputLabelNames: true
+version: "3"
 
-rules:
-  # Standard JVM metrics
-  - pattern: 'java.lang<type=Memory><HeapMemoryUsage>(\w+)'
-    name: jvm_memory_heap_$1_bytes
-    type: GAUGE
-
-  - pattern: 'java.lang<type=GarbageCollector, name=(.+)><>CollectionCount'
-    name: jvm_gc_collection_count_total
-    labels:
-      gc: '$1'
-    type: COUNTER
-
-  - pattern: 'java.lang<type=Threading><>ThreadCount'
-    name: jvm_threads_current
-    type: GAUGE
-
-  # Application-specific MBeans
-  - pattern: 'com.example<type=ConnectionPool, name=(.+)><>ActiveConnections'
-    name: app_connection_pool_active
-    labels:
-      pool: '$1'
-    type: GAUGE
+services:
+  app:
+    build: .
+    ports:
+      - 4567:4567
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - 9090:9090
+    volumes:
+      - "./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml"
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - 3000:3000 
+    depends_on:
+      - prometheus
 ```
 
-The JMX Exporter is useful when you cannot modify the application code — for example, monitoring a third-party application or a legacy system.
-
-### Micrometer (In-Application)
-
-For applications you control, Micrometer is the better choice. Micrometer is a metrics instrumentation library for JVM-based applications that acts as a facade — you write your instrumentation code once, and Micrometer can export to Prometheus, Datadog, CloudWatch, or any other supported backend.
-
-Spring Boot 2.x and later include Micrometer by default through the Actuator module.
-
-## Setting Up Spring Boot with Prometheus
-
-Add the dependencies to your `build.gradle`:
-
-```gradle
-dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-actuator'
-    implementation 'io.micrometer:micrometer-registry-prometheus'
-}
-```
-
-Configure the actuator in `application.yml`:
+Let’s now configure Prometheus by setting the scrape interval, the targets, and define the endpoints. To do that, we’ll be using the prometheus.yml file:
 
 ```yaml
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health, info, prometheus, metrics
-  metrics:
-    tags:
-      application: ${spring.application.name}
-    export:
-      prometheus:
-        enabled: true
-  endpoint:
-    prometheus:
-      enabled: true
-```
+global:
+  scrape_interval: 5s
 
-Now, hitting `/actuator/prometheus` returns all metrics in Prometheus exposition format. Out of the box, you get:
-
-- JVM memory and GC metrics
-- Thread pool metrics
-- HTTP request metrics (count, duration, error rate)
-- Database connection pool metrics (if using HikariCP)
-- Logback metrics (log events by level)
-- Tomcat/Jetty server metrics
-
-## Custom Application Metrics
-
-Beyond the built-in metrics, you should instrument your application's business logic. Micrometer makes this straightforward.
-
-### Counters
-
-Track events that only increase:
-
-```java
-@Service
-public class OrderService {
-
-    private final Counter ordersPlaced;
-    private final Counter ordersFailed;
-
-    public OrderService(MeterRegistry registry) {
-        this.ordersPlaced = Counter.builder("orders.placed.total")
-            .description("Total number of orders placed")
-            .tag("type", "standard")
-            .register(registry);
-
-        this.ordersFailed = Counter.builder("orders.failed.total")
-            .description("Total number of failed orders")
-            .register(registry);
-    }
-
-    public Order placeOrder(OrderRequest request) {
-        try {
-            Order order = processOrder(request);
-            ordersPlaced.increment();
-            return order;
-        } catch (Exception e) {
-            ordersFailed.increment();
-            throw e;
-        }
-    }
-}
-```
-
-### Timers
-
-Measure duration and count of operations:
-
-```java
-@Service
-public class PaymentService {
-
-    private final Timer paymentTimer;
-
-    public PaymentService(MeterRegistry registry) {
-        this.paymentTimer = Timer.builder("payment.processing.duration")
-            .description("Payment processing time")
-            .publishPercentiles(0.5, 0.95, 0.99)
-            .publishPercentileHistogram()
-            .register(registry);
-    }
-
-    public PaymentResult processPayment(PaymentRequest request) {
-        return paymentTimer.record(() -> {
-            // actual payment processing logic
-            return gateway.charge(request);
-        });
-    }
-}
-```
-
-### Gauges
-
-Track values that can go up and down:
-
-```java
-@Component
-public class QueueMetrics {
-
-    public QueueMetrics(MeterRegistry registry, TaskQueue taskQueue) {
-        Gauge.builder("task.queue.size", taskQueue, TaskQueue::size)
-            .description("Current number of tasks in the queue")
-            .register(registry);
-
-        Gauge.builder("task.queue.workers.active", taskQueue, TaskQueue::activeWorkers)
-            .description("Number of active workers processing tasks")
-            .register(registry);
-    }
-}
-```
-
-### Using @Timed Annotation
-
-For simpler cases, the `@Timed` annotation provides automatic timing:
-
-```java
-@RestController
-public class UserController {
-
-    @Timed(value = "users.search.duration", description = "User search time")
-    @GetMapping("/api/users/search")
-    public List<User> searchUsers(@RequestParam String query) {
-        return userService.search(query);
-    }
-}
-```
-
-Note: You need to register a `TimedAspect` bean for `@Timed` to work outside of Spring MVC handlers:
-
-```java
-@Bean
-public TimedAspect timedAspect(MeterRegistry registry) {
-    return new TimedAspect(registry);
-}
-```
-
-## Prometheus Configuration
-
-Add your application as a scrape target:
-
-```yaml
 scrape_configs:
-  - job_name: 'spring-boot-app'
-    metrics_path: /actuator/prometheus
-    scrape_interval: 15s
+  - job_name: "prometheus"
     static_configs:
-      - targets: ['localhost:8080']
+      - targets: ["localhost:9090"]
+  - job_name: "key-value"
+    static_configs:
+      - targets: ['app:4567']
 ```
 
-In Kubernetes, you can use annotations for automatic discovery:
+You can read more about Prometheus configurations, at [the official documentation](https://prometheus.io/docs/prometheus/latest/configuration/configuration/).
+
+## Bringing up everything
+
+Run `docker-compose up` to start the app, Prometheus and Grafana. Open http://localhost:9090 for Prometheus and http://localhost:3000 for Grafana.
+
+![Prometheus](/blog/monitoring-java-web-apps/0-MMoAFpMmqr0avISJ.png)
+
+To check if Prometheus is pulling metrics from the web app, open “Status”> “Targets.”
+
+![Target](/blog/monitoring-java-web-apps/0-fD8WxOJPzfWmxrhE.png)
+
+## Setting up Grafana
+
+While docker-compose started Grafana, it doesn’t do much yet.
+
+We need to configure Grafana to connect with Prometheus by manually setting up the data source.
+
+![Grafan](/blog/monitoring-java-web-apps/0-phvEr1EeAd2CBt2Y.png)
+
+Then create a dashboard, add a “Query” and select your Prometheus data source, which you just configured.
+
+In the “Metrics” field, add a PromQL query such as:
+
+```
+http_request_total{application="KeyValue",instance="app:4567",job="key-value",operation="getAll",uri="/keyvalue"}
+```
+![grafan](/blog/monitoring-java-web-apps/0-7R0iKQ40zSS-XoMx.png)
+
+You can read more about PromQL in [the official documentation](https://prometheus.io/docs/prometheus/latest/querying/basics/).
+
+## Configure Grafana Provisioning
+
+Instead of manually creating dashboards and data sources, we can utilize Grafana provisioning. You can read more about Grafana Provisioning in the official documentation.
+Add two new volumes to docker-compose to read our provisioning configs and dashboards. You can see the completed docker-compose file here.
+volumes:
+
+```
+  - "./grafana/provisioning:/etc/grafana/provisioning"
+  - "./grafana/dashboards:/var/lib/grafana/dashboards"
+```
+Create a new file, `datasource.yml` under `provisioning/datasources`
 
 ```yaml
-apiVersion: v1
-kind: Pod
-metadata:
-  annotations:
-    prometheus.io/scrape: "true"
-    prometheus.io/port: "8080"
-    prometheus.io/path: "/actuator/prometheus"
+apiVersion: 1
+
+datasources:
+  - version: 1
+    name: prometheus
+    type: prometheus
+    access: proxy
+    isDefault: true
+    url: http://prometheus:9090
 ```
 
-## Essential Alerting Rules
-
-Once metrics are flowing, set up alerts for critical conditions:
+Create another file, `dashboard.yml` under `provisioning/dashboards`
 
 ```yaml
-groups:
-  - name: java-application
-    rules:
-      # High error rate
-      - alert: HighHttpErrorRate
-        expr: |
-          sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
-          / sum(rate(http_server_requests_seconds_count[5m])) > 0.05
-        for: 5m
-        labels:
-          severity: critical
-        annotations:
-          summary: "High HTTP error rate (> 5%)"
+apiVersion: 1
 
-      # High response latency
-      - alert: HighResponseLatency
-        expr: |
-          histogram_quantile(0.95, rate(http_server_requests_seconds_bucket[5m])) > 2
-        for: 5m
-        labels:
-          severity: warning
-        annotations:
-          summary: "95th percentile response time > 2 seconds"
-
-      # JVM heap pressure
-      - alert: HighHeapUsage
-        expr: |
-          jvm_memory_used_bytes{area="heap"}
-          / jvm_memory_max_bytes{area="heap"} > 0.85
-        for: 10m
-        labels:
-          severity: warning
-        annotations:
-          summary: "JVM heap usage above 85% for 10 minutes"
-
-      # Frequent GC
-      - alert: HighGCPause
-        expr: |
-          rate(jvm_gc_pause_seconds_sum[5m])
-          / rate(jvm_gc_pause_seconds_count[5m]) > 0.5
-        for: 5m
-        labels:
-          severity: warning
-        annotations:
-          summary: "Average GC pause time above 500ms"
-
-      # Connection pool exhaustion
-      - alert: ConnectionPoolExhaustion
-        expr: |
-          hikaricp_connections_active
-          / hikaricp_connections_max > 0.9
-        for: 5m
-        labels:
-          severity: critical
-        annotations:
-          summary: "Database connection pool > 90% utilized"
+providers:
+  - name: 'KeyValue'
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
 ```
 
-## Dashboard Best Practices
+Export the dashboard you created earlier and put it under folder. You can find the dashboard [here as well](https://github.com/Nancy-Chauhan/keystore/blob/master/grafana/dashboards/KeyValue.json).
 
-A well-organized Grafana dashboard for a Java application should have these sections:
+Bring docker-compose up, and you should be able to see Grafana with your dashboard and data source set.
 
-**Request metrics (RED method):**
-- Request rate: `rate(http_server_requests_seconds_count[5m])`
-- Error rate: `rate(http_server_requests_seconds_count{status=~"5.."}[5m])`
-- Duration: `histogram_quantile(0.95, rate(http_server_requests_seconds_bucket[5m]))`
+![graph](/blog/monitoring-java-web-apps/0-wbzKtK9XQkX-_fre.png)
 
-**JVM metrics:**
-- Heap used vs max
-- Non-heap memory
-- GC pause frequency and duration
-- Thread count (daemon vs non-daemon)
-
-**Infrastructure metrics:**
-- Database connection pool (active, idle, pending)
-- HTTP client connection pool
-- Cache hit/miss ratios
-
-**Business metrics:**
-- Orders processed per minute
-- Payment success/failure rates
-- Active users
-
-The key principle is to organize dashboards from high-level health indicators at the top to detailed debugging information at the bottom. A developer responding to an alert should be able to start at the top and drill down to identify the root cause.
-
-Monitoring is not a one-time setup but an ongoing practice. As your application evolves, your metrics and alerts should evolve with it. Start with the essentials, and expand your coverage as you learn what matters most for your system's reliability.
+Here we saw how to configure a Java application to monitor it with Prometheus. You can explore JMX exporter and Micrometer JVM extras to report several metrics about the JVM and many other java libraries.
+Let me know about your experiences in the comments!

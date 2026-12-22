@@ -3,164 +3,189 @@ title: "How DNS Resolution Works"
 description: "A comprehensive walkthrough of the DNS resolution process, from recursive resolvers to root servers, TLD servers, authoritative servers, caching, and TTL behavior."
 pubDate: 2020-05-07
 tags: ["networking", "infrastructure"]
-externalUrl: "https://dev.to/_nancychauhan/dns-resolution-3pbg"
+canonicalUrl: "https://dev.to/_nancychauhan/dns-resolution-3pbg"
 ---
 
-Every time you type a URL in your browser or your application makes an API call, a DNS resolution happens behind the scenes. DNS (Domain Name System) translates human-readable domain names like `example.com` into IP addresses like `93.184.216.34` that computers use to route traffic. Despite being one of the most fundamental pieces of internet infrastructure, DNS is often treated as a black box. In this post, I want to open that box and explain exactly what happens during a DNS resolution.
+*Originally published on [DEV](https://dev.to/_nancychauhan/dns-resolution-3pbg).*
 
-## The Big Picture
+Recently was working around DNS and thought to put it here!
 
-When your browser needs to resolve `www.example.com`, the query passes through several layers:
+Computers work with numbers. Computers talk to another computer using a numeric address called IP address. Though structured and thus great for computers, it is tough for humans to remember.
 
-1. **Browser cache** — Has the browser resolved this domain recently?
-2. **Operating system cache** — Has any application on this machine resolved it?
-3. **Recursive resolver** — Usually provided by your ISP or a public resolver like Google (8.8.8.8) or Cloudflare (1.1.1.1)
-4. **Root name servers** — The starting point for resolving any domain
-5. **TLD name servers** — Responsible for top-level domains (.com, .org, .io)
-6. **Authoritative name servers** — The definitive source for a specific domain's records
+DNS acts as the phonebook of the internet 🌐. It converts a web address such as "example.com" to an IP address, which computers use to connect. As a result, we don't have to remember complicated IP addresses 🤩.
 
-Each layer can short-circuit the process if it has a cached answer. In practice, most DNS queries are answered from cache within the first few layers. But let us trace a full resolution from scratch.
+We are trying to open example.com on a browser. A Typical DNS lookup goes like this:
 
-## Step-by-Step Resolution
+1. The browser first looks up "example.com" in its DNS cache. If it is present, the browser uses the cached IP address and connects to "example.com". If not, then the browser goes to the next step.
+2. Browser issues a `gethostbyname (3)` and passes the responsibility of name resolution to the operating system (OS). The OS    now becomes the resolver.
+3. OS looks for the domain name in the system DNS cache. If found then it
+   returns the IP address to the browser else the OS goes to the next step.
+4. The OS looks into `\etc\hosts`, known as the hosts file. The hosts file is a method of maintaining hostname to IP address mapping from the ARPANET days. If an entry exists, the OS returns the IP address else it goes to the next step.
+5. The OS tries to connect to your configured DNS Servers and sends a DNS query for "example.com". You can manually set your      DNS Servers, or your connected networks can configure it for you. The DNS server now becomes the resolver and has to return a response to the OS of the machine that has sent the DNS query.
+6. The DNS server (resolver) looks into its DNS cache for the hostname. If it finds an entry, it returns the same to the calling machine. Else it goes to the next step.
+7. The DNS server tries to connect to root nameserver (.) You can do `dig .` to find root nameserver your DNS server is trying to connect. At present, there are 13 root nameservers named with the letters "a" to "m" &mdash; `a.root-servers.net.`
+    ```
+    ➜ dig -t NS .
 
-Imagine you are visiting `blog.example.com` for the first time, and no cache exists anywhere in the chain.
+    ; <<>> DiG 9.10.6 <<>> -t NS .
+    ;; global options: +cmd
+    ;; Got answer:
+    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 45206
+    ;; flags: qr rd ra; QUERY: 1, ANSWER: 13, AUTHORITY: 0, ADDITIONAL: 1
 
-### Step 1: The Stub Resolver
+    ;; OPT PSEUDOSECTION:
+    ; EDNS: version: 0, flags:; udp: 4096
+    ;; QUESTION SECTION:
+    ;.              IN  NS
 
-Your application calls a system function like `getaddrinfo()`, which delegates to the operating system's stub resolver. The stub resolver is a lightweight client that does not resolve names itself — it forwards the query to a configured recursive resolver.
+    ;; ANSWER SECTION:
+    .           48  IN  NS  a.root-servers.net.
+    .           48  IN  NS  d.root-servers.net.
+    .           48  IN  NS  k.root-servers.net.
+    .           48  IN  NS  g.root-servers.net.
+    .           48  IN  NS  j.root-servers.net.
+    .           48  IN  NS  c.root-servers.net.
+    .           48  IN  NS  b.root-servers.net.
+    .           48  IN  NS  m.root-servers.net.
+    .           48  IN  NS  f.root-servers.net.
+    .           48  IN  NS  h.root-servers.net.
+    .           48  IN  NS  l.root-servers.net.
+    .           48  IN  NS  e.root-servers.net.
+    .           48  IN  NS  i.root-servers.net.
 
-On Linux, the recursive resolver address is configured in `/etc/resolv.conf`:
+    ;; Query time: 80 msec
+    ;; SERVER: 10.254.254.210#53(10.254.254.210)
+    ;; WHEN: Wed May 06 22:51:43 IST 2020
+    ;; MSG SIZE  rcvd: 239
+
+    ```
+8. Now the DNS server requests on of the above root nameserver for the TLD
+   level root nameserver for TLD for ".com".
+    ```
+    ➜ dig @d.root-servers.net. -t NS com.
+
+    ; <<>> DiG 9.10.6 <<>> @d.root-servers.net. -t NS com.
+    ; (1 server found)
+    ;; global options: +cmd
+    ;; Got answer:
+    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 106
+    ;; flags: qr rd; QUERY: 1, ANSWER: 0, AUTHORITY: 13, ADDITIONAL: 27
+    ;; WARNING: recursion requested but not available
+
+    ;; OPT PSEUDOSECTION:
+    ; EDNS: version: 0, flags:; udp: 1450
+    ;; QUESTION SECTION:
+    ;com.               IN  NS
+
+    ;; AUTHORITY SECTION:
+    com.            172800  IN  NS  a.gtld-servers.net.
+    com.            172800  IN  NS  b.gtld-servers.net.
+    com.            172800  IN  NS  c.gtld-servers.net.
+    com.            172800  IN  NS  d.gtld-servers.net.
+    com.            172800  IN  NS  e.gtld-servers.net.
+    com.            172800  IN  NS  f.gtld-servers.net.
+    com.            172800  IN  NS  g.gtld-servers.net.
+    com.            172800  IN  NS  h.gtld-servers.net.
+    com.            172800  IN  NS  i.gtld-servers.net.
+    com.            172800  IN  NS  j.gtld-servers.net.
+    com.            172800  IN  NS  k.gtld-servers.net.
+    com.            172800  IN  NS  l.gtld-servers.net.
+    com.            172800  IN  NS  m.gtld-servers.net.
+
+    ;; ADDITIONAL SECTION:
+    a.gtld-servers.net. 172800  IN  A   192.5.6.30
+    b.gtld-servers.net. 172800  IN  A   192.33.14.30
+    c.gtld-servers.net. 172800  IN  A   192.26.92.30
+    d.gtld-servers.net. 172800  IN  A   192.31.80.30
+    e.gtld-servers.net. 172800  IN  A   192.12.94.30
+    f.gtld-servers.net. 172800  IN  A   192.35.51.30
+    g.gtld-servers.net. 172800  IN  A   192.42.93.30
+    h.gtld-servers.net. 172800  IN  A   192.54.112.30
+    i.gtld-servers.net. 172800  IN  A   192.43.172.30
+    j.gtld-servers.net. 172800  IN  A   192.48.79.30
+    k.gtld-servers.net. 172800  IN  A   192.52.178.30
+    l.gtld-servers.net. 172800  IN  A   192.41.162.30
+    m.gtld-servers.net. 172800  IN  A   192.55.83.30
+    a.gtld-servers.net. 172800  IN  AAAA    2001:503:a83e::2:30
+    b.gtld-servers.net. 172800  IN  AAAA    2001:503:231d::2:30
+    c.gtld-servers.net. 172800  IN  AAAA    2001:503:83eb::30
+    d.gtld-servers.net. 172800  IN  AAAA    2001:500:856e::30
+    e.gtld-servers.net. 172800  IN  AAAA    2001:502:1ca1::30
+    f.gtld-servers.net. 172800  IN  AAAA    2001:503:d414::30
+    g.gtld-servers.net. 172800  IN  AAAA    2001:503:eea3::30
+    h.gtld-servers.net. 172800  IN  AAAA    2001:502:8cc::30
+    i.gtld-servers.net. 172800  IN  AAAA    2001:503:39c1::30
+    j.gtld-servers.net. 172800  IN  AAAA    2001:502:7094::30
+    k.gtld-servers.net. 172800  IN  AAAA    2001:503:d2d::30
+    l.gtld-servers.net. 172800  IN  AAAA    2001:500:d937::30
+    m.gtld-servers.net. 172800  IN  AAAA    2001:501:b1f9::30
+
+    ;; Query time: 259 msec
+    ;; SERVER: 199.7.91.13#53(199.7.91.13)
+    ;; WHEN: Wed May 06 22:54:16 IST 2020
+    ;; MSG SIZE  rcvd: 828
+
+    ```
+9. DNS server then requests one of the above root nameservers for the authoritative nameserver for the domain `example.com`. This set of nameservers host the addresses of the domain as well as any subdomains it may have.
+    ```
+    ➜ dig @a.gtld-servers.net. -t NS example.com
+
+    ; <<>> DiG 9.10.6 <<>> @a.gtld-servers.net. -t NS example.com
+    ; (1 server found)
+    ;; global options: +cmd
+    ;; Got answer:
+    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1127
+    ;; flags: qr rd; QUERY: 1, ANSWER: 0, AUTHORITY: 2, ADDITIONAL: 1
+    ;; WARNING: recursion requested but not available
+
+    ;; OPT PSEUDOSECTION:
+    ; EDNS: version: 0, flags:; udp: 4096
+    ;; QUESTION SECTION:
+    ;example.com.           IN  NS
+
+    ;; AUTHORITY SECTION:
+    example.com.        172800  IN  NS  a.iana-servers.net.
+    example.com.        172800  IN  NS  b.iana-servers.net.
+
+    ;; Query time: 66 msec
+    ;; SERVER: 192.5.6.30#53(192.5.6.30)
+    ;; WHEN: Wed May 06 22:55:10 IST 2020
+    ;; MSG SIZE  rcvd: 88
+    ```
+10. The DNS server requests the authoritative nameservers for IP addresses of the domain and returns the result to the system that sent it the DNS query.
+    ```
+    ➜ dig @a.iana-servers.net. -t A example.com
+
+    ; <<>> DiG 9.10.6 <<>> @a.iana-servers.net. -t A example.com
+    ; (1 server found)
+    ;; global options: +cmd
+    ;; Got answer:
+    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 5682
+    ;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+    ;; WARNING: recursion requested but not available
+
+    ;; OPT PSEUDOSECTION:
+    ; EDNS: version: 0, flags:; udp: 4096
+    ;; QUESTION SECTION:
+    ;example.com.           IN  A
+
+    ;; ANSWER SECTION:
+    example.com.        86400   IN  A   93.184.216.34
+
+    ;; Query time: 281 msec
+    ;; SERVER: 199.43.135.53#53(199.43.135.53)
+    ;; WHEN: Wed May 06 22:58:40 IST 2020
+    ;; MSG SIZE  rcvd: 56
+    ```
+
+Using the IP address `93.184.216.34`, the web browser connects to the host.
+
+Every stage maintains a cache for some number of seconds based on the `TTL` that every query returns. In the following DNS query result, the TTL is `86400` seconds
+
 ```
-nameserver 1.1.1.1
-nameserver 8.8.8.8
+example.com.        86400   IN  A   93.184.216.34
 ```
 
-On macOS, it is configured in System Preferences under Network, and managed by `mDNSResponder`.
+A resolver can thus cache the contents of the query for 86400 seconds. This caching helps to speed up the process and reduces the load on DNS servers.
 
-### Step 2: The Recursive Resolver
-
-The recursive resolver (also called a caching resolver) does the heavy lifting. It receives your query for `blog.example.com` and resolves it by iterating through the DNS hierarchy.
-
-First, it checks its own cache. If it has a recent answer, it returns it immediately. If not, it starts the iterative resolution process.
-
-### Step 3: Root Name Servers
-
-The recursive resolver sends a query to one of the 13 root name server clusters (labeled a.root-servers.net through m.root-servers.net). Despite there being only 13 logical root servers, anycast routing means there are hundreds of physical servers distributed globally.
-
-The root server does not know the IP address of `blog.example.com`. What it does know is which servers are authoritative for the `.com` TLD. It responds with a referral:
-
-```
-;; AUTHORITY SECTION:
-com.    172800  IN  NS  a.gtld-servers.net.
-com.    172800  IN  NS  b.gtld-servers.net.
-...
-
-;; ADDITIONAL SECTION:
-a.gtld-servers.net.  172800  IN  A  192.5.6.30
-```
-
-### Step 4: TLD Name Servers
-
-The recursive resolver now queries the `.com` TLD server (e.g., `a.gtld-servers.net`). The TLD server knows which name servers are authoritative for `example.com` and responds with another referral:
-
-```
-;; AUTHORITY SECTION:
-example.com.    172800  IN  NS  ns1.example.com.
-example.com.    172800  IN  NS  ns2.example.com.
-
-;; ADDITIONAL SECTION:
-ns1.example.com.  172800  IN  A  198.51.100.1
-ns2.example.com.  172800  IN  A  198.51.100.2
-```
-
-### Step 5: Authoritative Name Servers
-
-Finally, the recursive resolver queries the authoritative name server for `example.com` (e.g., `ns1.example.com`). This server has the actual DNS records for the domain and responds with the answer:
-
-```
-;; ANSWER SECTION:
-blog.example.com.  300  IN  A  203.0.113.50
-```
-
-The recursive resolver caches this result and returns it to the stub resolver, which returns it to your application. The entire process typically takes 20-120 milliseconds for an uncached query.
-
-## DNS Record Types
-
-While we focused on A records (IPv4 addresses) above, DNS supports many record types:
-
-- **A** — Maps a name to an IPv4 address
-- **AAAA** — Maps a name to an IPv6 address
-- **CNAME** — Creates an alias from one name to another. `www.example.com CNAME example.com` means `www.example.com` is an alias for `example.com`
-- **MX** — Specifies mail servers for the domain
-- **TXT** — Arbitrary text, commonly used for SPF, DKIM, domain verification
-- **NS** — Delegates a zone to specific name servers
-- **SOA** — Start of Authority, contains zone metadata (serial number, refresh intervals)
-- **SRV** — Service location records, used by some protocols for service discovery
-- **PTR** — Reverse DNS, maps IP addresses back to names
-
-## Caching and TTL
-
-DNS caching is what makes the system performant. Without caching, every DNS query would require traversing the full hierarchy, adding significant latency.
-
-Every DNS record has a **TTL (Time To Live)** value expressed in seconds. When a resolver caches a record, it respects the TTL:
-
-```
-blog.example.com.  300  IN  A  203.0.113.50
-```
-
-The `300` here means this record can be cached for 300 seconds (5 minutes). After that, the resolver must query the authoritative server again to get a fresh answer.
-
-### TTL Trade-offs
-
-- **Short TTL (60-300 seconds):** Changes propagate quickly. Useful during migrations or when using DNS-based failover. Increases query volume to authoritative servers.
-- **Long TTL (3600-86400 seconds):** Reduces load on authoritative servers and speeds up resolution. Changes take longer to propagate. Good for stable records that rarely change.
-- **Very low TTL (1-10 seconds):** Used by some CDNs and load balancers for real-time traffic steering. Puts significant load on the DNS infrastructure.
-
-A common pattern is to lower TTL before a planned migration (say, from 86400 to 300) and wait for the old TTL to expire before making the change. After the migration is complete and verified, raise the TTL back up.
-
-### Negative Caching
-
-DNS also caches negative results. If a domain does not exist (NXDOMAIN), the resolver caches that fact according to the SOA record's minimum TTL field. This prevents repeated queries for nonexistent domains.
-
-## DNS Tools
-
-Several command-line tools help you inspect and troubleshoot DNS:
-
-**dig** is the most comprehensive tool:
-```bash
-# Full resolution trace
-dig +trace blog.example.com
-
-# Query a specific resolver
-dig @1.1.1.1 blog.example.com
-
-# Query for specific record type
-dig MX example.com
-
-# Short output
-dig +short example.com
-```
-
-**nslookup** is simpler but available on all platforms:
-```bash
-nslookup blog.example.com
-nslookup -type=MX example.com
-```
-
-**host** provides clean output:
-```bash
-host blog.example.com
-host -t AAAA example.com
-```
-
-## Common DNS Issues
-
-**Propagation delays:** When you update a DNS record, the change is not instant. Cached copies of the old record persist until their TTL expires. "DNS propagation" is really just cache expiration across the world's resolvers.
-
-**CNAME at zone apex:** You cannot create a CNAME record at the zone apex (`example.com` without a subdomain). This is a limitation of the DNS specification because CNAME records conflict with other record types (SOA, NS) that must exist at the apex. Some DNS providers offer workarounds (Cloudflare's CNAME flattening, Route 53's alias records).
-
-**DNS over HTTPS/TLS:** Traditional DNS queries are unencrypted, meaning anyone on the network path can see what domains you are resolving. DNS over HTTPS (DoH) and DNS over TLS (DoT) encrypt these queries. Major browsers and operating systems now support these protocols.
-
-**DNS rebinding attacks:** An attacker sets up a domain with a very short TTL. The first resolution returns the attacker's server IP, and after the client has passed CORS checks, the TTL expires and the next resolution returns an internal IP address (like 192.168.1.1). Browsers and resolvers have mitigations, but it is good to be aware of this attack vector.
-
-Understanding DNS is fundamental to operating any internet-facing system. The next time something breaks and someone says "it is always DNS," you will be equipped to investigate and confirm (or refute) that claim.
+Originally posted at https://todayilearnt.xyz/posts/nancy/dns_resolution/

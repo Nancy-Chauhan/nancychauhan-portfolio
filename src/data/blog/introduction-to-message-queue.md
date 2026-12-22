@@ -3,182 +3,262 @@ title: "Introduction to Message Queues"
 description: "An overview of message queuing patterns including pub/sub and point-to-point, with a comparison of RabbitMQ and Apache Kafka and guidance on choosing the right tool."
 pubDate: 2021-04-28
 tags: ["distributed-systems", "messaging"]
-externalUrl: "https://dev.to/_nancychauhan/introduction-to-message-queue-build-a-newsletter-app-using-django-celery-and-rabbitmq-in-30-min-60p"
+canonicalUrl: "https://dev.to/_nancychauhan/introduction-to-message-queue-build-a-newsletter-app-using-django-celery-and-rabbitmq-in-30-min-60p"
 ---
 
-Message queues are one of the most important building blocks in distributed systems. They decouple services, absorb traffic spikes, and enable asynchronous processing. If you have ever wondered why companies like LinkedIn, Netflix, and Uber rely so heavily on messaging infrastructure, this post is for you.
+*Originally published on [DEV](https://dev.to/_nancychauhan/introduction-to-message-queue-build-a-newsletter-app-using-django-celery-and-rabbitmq-in-30-min-60p).*
 
-I want to cover the foundational concepts of message queuing, walk through the two primary messaging patterns, compare two of the most popular systems (RabbitMQ and Apache Kafka), and help you decide which one fits your use case.
+Messaging Queues are widely used in asynchronous systems. In a data-intensive application using queues makes sure users have a fast experience while still completing complicated tasks. For instance, you can show a progress bar in your UI while your task is being completed in the background. This allows the user to relieve themselves from waiting for a task to complete and, hence, can do other jobs during that time.
 
-## Why Message Queues?
+A typical request-response architecture doesn’t cut where response time is unpredictable because you have many long-running requests coming. If you are sure that your systems request will exponentially or polynomially go large, a queue could be very beneficial.
 
-Consider a simple e-commerce system. When a user places an order, the system needs to:
+Messaging queues provide useful features such as persistence, routing, and task management. Message queues are typical ‘brokers’ that facilitate message passing by providing an interface that other services can access. This interface connects producers who create messages and the consumers who then process them.
 
-1. Save the order to the database
-2. Send a confirmation email
-3. Update inventory
-4. Notify the shipping service
-5. Update analytics
+We will build a newsletter app, where users can subscribe to various newsletters and they will receive the issues regularly on their emails. But before we proceed let’s understand the working of workers + message queues.
 
-Without a message queue, the order service would need to call each of these downstream services synchronously. This creates several problems:
+![Message Queue](/blog/introduction-to-message-queue/0-T2hl9WirMLj8Hv2u.png)
 
-- **Tight coupling:** The order service needs to know about every downstream service.
-- **Cascading failures:** If the email service is down, the entire order placement fails.
-- **Latency accumulation:** The user waits while all downstream operations complete.
-- **No buffering:** If the shipping service is slow, it directly slows down order placement.
+## Workers & Message Queues
+Workers are “background task servers”. While your web server is responding to user requests, the worker servers can process tasks in the background. These workers can be used for sending emails, making large changes in the database, processing files, etc.
 
-A message queue solves all of these problems. The order service publishes an "order placed" event to the queue and returns immediately. Each downstream service consumes the event independently and at its own pace.
+Workers are assigned tasks via a message queue. For instance, consider a queue storing a lot of messages. It will be processed in a first-in, first-out (FIFO) fashion. When a worker becomes available, it takes the first task from the front of the queue and begins processing. If we have many workers, each one takes a task in order. The queue ensures that each worker only gets one task at a time and that each task is only being processed by one worker.
 
-## Messaging Patterns
+We will use Celery which is a task queue implementation for Python web applications used to asynchronously execute work outside the HTTP request-response cycle. We will also use RabbitMQ, which is the most widely deployed open-source message broker. It supports multiple messaging protocols.
 
-### Point-to-Point (Queue)
+## Build Newsletter App
 
-In the point-to-point pattern, a message is sent to a queue and consumed by exactly one consumer. If multiple consumers are listening on the same queue, the messages are distributed among them (competing consumers). Once a message is consumed and acknowledged, it is removed from the queue.
+We will build a newsletter app where a user can subscribe to various newsletters simultaneously and will receive the issues over their emails regularly.
 
-```
-Producer → [Queue] → Consumer A
-                   → Consumer B  (each message goes to only one consumer)
-                   → Consumer C
-```
+![Product](/blog/introduction-to-message-queue/1-HTLkTq7wcYkQuxpdGORYVw.png)
 
-**Use cases:**
-- Task distribution (worker queues)
-- Request-reply patterns
-- Job processing where each job should execute exactly once
+We will have our newsletter app running as a Django app with celery. Whenever authors publish a new issue the Django app will publish a message to email the issue to the subscribers using celery. Celery workers will receive the task from the broker and start sending emails.
 
-This pattern is natural for work distribution. For example, if you have a queue of image processing jobs, you want each image processed by exactly one worker.
+![Infra](/blog/introduction-to-message-queue/1-UrWTsL6WirrwbLHmxxPURg.png)
 
-### Publish/Subscribe (Pub/Sub)
+### Requirements
+- Python 3+ version
+- Pipenv
 
-In the pub/sub pattern, a message is published to a topic and delivered to all subscribers. Each subscriber receives a copy of every message.
+### Setup Django
+Create a folder `newsletter` locally and install Django in a virtual environment. Inside folder run:
 
 ```
-Publisher → [Topic] → Subscriber A (gets all messages)
-                   → Subscriber B (gets all messages)
-                   → Subscriber C (gets all messages)
+pipenv shell
+pipenv install django
 ```
 
-**Use cases:**
-- Event broadcasting
-- Fan-out scenarios (one event triggers multiple independent actions)
-- Real-time notifications
-- Event sourcing
+Create an app:
 
-Going back to our e-commerce example, when an order is placed, the email service, inventory service, and shipping service all need to know about it. Pub/sub lets each service independently subscribe to order events.
+`django-admin startproject newsletter_site .`
 
-## RabbitMQ
+Setup the models: 
 
-RabbitMQ is a traditional message broker that implements the AMQP (Advanced Message Queuing Protocol). It is one of the most widely deployed message brokers and supports both point-to-point and pub/sub patterns.
+`python manage.py migrate`
 
-### Core Concepts
+Make sure it works and visit http://127.0.0.1:8000/ :
 
-- **Producer:** Sends messages to an exchange
-- **Exchange:** Routes messages to queues based on rules (bindings)
-- **Queue:** Stores messages until consumed
-- **Consumer:** Receives messages from a queue
-- **Binding:** Rules that determine how exchanges route messages to queues
+`python manage.py runserver 8000`
 
-### Exchange Types
+Create the newsletter app:
 
-RabbitMQ's exchange types provide flexible routing:
+`python manage.py startapp newsletter`
 
-- **Direct exchange:** Routes messages to queues whose binding key matches the message's routing key exactly.
-- **Fanout exchange:** Routes messages to all bound queues, ignoring routing keys. This is pure pub/sub.
-- **Topic exchange:** Routes messages based on pattern matching between the routing key and the binding pattern. Supports wildcards (`*` for one word, `#` for zero or more words).
-- **Headers exchange:** Routes based on message header attributes rather than routing keys.
+### Installation
+- Install celery
+- Install dotenv for reading settings from the environment.
+- Install psycopg2-binary for connecting with Postgres.
 
-### Strengths
+```
+pipenv install celery
+pipenv install python-dotenv
+pipenv install psycopg2-binary
+```
 
-- Mature and battle-tested with excellent documentation
-- Rich routing capabilities through exchange types
-- Supports message acknowledgments and delivery guarantees
-- Built-in support for message priorities and TTL
-- Plugin ecosystem (management UI, MQTT adapter, STOMP support)
-- Good fit for complex routing scenarios
+### Setup Postgres and RabbitMQ
 
-## Apache Kafka
+Create a `docker-compose.yaml` to run Postgres and Rabbitmq in the background.
 
-Kafka is a distributed event streaming platform originally built at LinkedIn. While often called a "message queue," it is architecturally quite different from traditional brokers.
+```
+version: '3'
+services:
+  db:
+    image: postgres:13
+    env_file:
+      - .env
+    ports:
+      - 5432:5432
+  rabbitmq:
+    image: rabbitmq
+    ports:
+      - 5672:5672
+```
+### Configuring settings.py
 
-### Core Concepts
+- To include the app in our project, we need to add a reference to its configuration class in the INSTALLED_APPS setting in `newsletter_site/settings.py`.
 
-- **Producer:** Publishes records to topics
-- **Topic:** A category or feed name to which records are published
-- **Partition:** Topics are divided into partitions for parallelism and ordering
-- **Consumer Group:** A group of consumers that collectively consume a topic, with each partition assigned to one consumer in the group
-- **Offset:** A sequential ID that identifies each record within a partition
-- **Broker:** A Kafka server that stores data and serves clients
+```
+INSTALLED_APPS = [
+    'newsletter.apps.NewsletterConfig',
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+]
+```
 
-### How Kafka Differs
+- We need to tell Celery how to find RabbitMQ. So, open `settings.py` and add this line:
+`CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL') `
 
-The fundamental difference is that Kafka is a **distributed log**. Messages are appended to an immutable, ordered log and retained for a configurable period (hours, days, or indefinitely). Consumers track their position (offset) in the log and can rewind to re-process old messages.
+- We need to configure database settings: 
 
-This design has profound implications:
+```
+uri = os.getenv('DATABASE_URL')
 
-1. **Replay capability:** New consumers can start from the beginning and process the entire history. This is impossible with traditional queues where messages are deleted after consumption.
-2. **Multiple consumer groups:** Each consumer group maintains its own offset, so multiple applications can independently consume the same topic without interfering with each other.
-3. **Ordering guarantees:** Messages within a partition are strictly ordered. By using keys to determine partition assignment, you can ensure that all events for a given entity are processed in order.
-4. **High throughput:** Kafka achieves very high throughput through sequential disk I/O, zero-copy transfers, and batching.
+result = urlparse(uri)
 
-### Strengths
+database = result.path[1:]
+user = result.username
+password = result.password
+host = result.hostname
+port = result.port
 
-- Extremely high throughput (millions of messages per second)
-- Durable message retention with replay capability
-- Strong ordering guarantees within partitions
-- Built-in support for stream processing (Kafka Streams, ksqlDB)
-- Excellent for event sourcing and CQRS patterns
-- Scales horizontally by adding partitions and brokers
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': database,
+        'USER': user,
+        'PASSWORD': password,
+        'HOST': host,
+        'PORT': port,
+    }
+}
+```
 
-## RabbitMQ vs Kafka: When to Use Each
+- We need to configure the SMTP server in settings.py . SMTP server is the mail server responsible to deliver emails to the users. For development, you may use a Gmail SMTP server, but this has limits and will not work if you have 2 FA. You can refer to this [article](https://dev.to/abderrahmanemustapha/how-to-send-email-with-django-and-gmail-in-production-the-right-way-24ab). For production, you can use commercial services such as sendgrid.
 
-| Criteria | RabbitMQ | Kafka |
-|----------|----------|-------|
-| Throughput | Moderate (tens of thousands/sec) | Very high (millions/sec) |
-| Message retention | Until consumed | Configurable (time or size based) |
-| Ordering | Per queue | Per partition |
-| Routing | Flexible (exchanges) | Topic-based only |
-| Replay | Not supported | Supported |
-| Protocol | AMQP, MQTT, STOMP | Custom binary protocol |
-| Complexity | Moderate | Higher operational complexity |
+```
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = os.getenv('EMAIL_HOST')
+EMAIL_USE_TLS = bool(os.getenv('EMAIL_USE_TLS'))
+EMAIL_PORT = os.getenv('EMAIL_PORT')
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
+```
+For your reference, you can see the settings.py [here](https://github.com/Nancy-Chauhan/newsletter/blob/main/newsletter_site/settings.py). 
 
-### Choose RabbitMQ when:
+### Create `.env` file
 
-- You need complex routing logic (routing keys, headers, priorities)
-- You want traditional task queues with competing consumers
-- Your messages should be consumed once and discarded
-- You need request-reply patterns
-- You want a lower operational overhead for smaller deployments
-- You need protocol flexibility (AMQP, MQTT for IoT)
+- Create a `.env` file and assign the secrets.
+```
+EMAIL_USE_TLS=True
+EMAIL_PORT={EMAIL_PORT}
+EMAIL_HOST_USER={EMAIL_HOST_USER}
+EMAIL_HOST_PASSWORD={EMAIL_HOST_PASSWORD}
+CELERY_BROKER_URL="pyamqp://localhost:5672"
+SECRET_KEY={SECRET_KEY}
+DATABASE_URL=postgres://postgres:password@localhost:5432/postgres
+POSTGRES_PASSWORD=password
+APP_DOMAIN=*
+DEBUG=True
+```
 
-### Choose Kafka when:
+### Celery
 
-- You need very high throughput
-- You want to replay messages or maintain an event log
-- You are building event-driven architectures or event sourcing
-- Multiple independent applications need to consume the same events
-- You need strong ordering guarantees for related messages
-- You want to build stream processing pipelines
+We need to set up Celery with some config options. Create a new file called `celery.py` inside `newseletter_site` directory :
 
-## Other Options Worth Knowing
+```
+import os
 
-**Amazon SQS** is a fully managed queue service. It removes all operational burden but offers limited features compared to RabbitMQ or Kafka. Great for simple queue use cases in AWS.
+from celery import Celery
 
-**Amazon SNS + SQS** together provide a managed pub/sub plus queue combination that covers many use cases without managing brokers.
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'newsletter_site.settings')
 
-**NATS** is a lightweight, high-performance messaging system popular in cloud native environments. NATS JetStream adds persistence and streaming capabilities.
+app = Celery('newsletter_site')
 
-**Redis Streams** provide a Kafka-like log data structure in Redis. Good for lighter streaming use cases where you already have Redis in your stack.
+app.config_from_object('django.conf:settings', namespace='CELERY')
 
-## Practical Advice
+app.autodiscover_tasks()
+```
 
-1. **Start simple.** If you just need a task queue, even a Redis list with LPUSH/BRPOP might be enough. Do not reach for Kafka if a simple queue will do.
+### Design and Implement Models & Configure Admin
+This is the schema we are trying to build. The schema is implemented [here](https://github.com/Nancy-Chauhan/newsletter/blob/main/newsletter/models.py). Create a `newsletter/models.py` with the same content.
 
-2. **Think about failure modes.** What happens when a consumer crashes mid-processing? Both RabbitMQ and Kafka support acknowledgment mechanisms, but they work differently. Understand them before going to production.
+![Schema design](/blog/introduction-to-message-queue/1-1SYrd7LgJ-nonMft0TBJ4g.png)
 
-3. **Consider ordering requirements carefully.** If order matters, you need to understand how your chosen system handles it. In Kafka, ordering is per-partition. In RabbitMQ, ordering is per-queue but only with a single consumer.
+We need a UI to manage the newsletter. We will be using Django Admin for this purpose. Create a `newsletter/admin.py` with the contents of this file.
 
-4. **Monitor your queues.** Queue depth is one of the most important metrics in a distributed system. A growing queue means consumers cannot keep up, and you need to investigate.
+Register URL for admin in `newsletter_site/urls.py`:
 
-5. **Plan for schema evolution.** Messages will change over time. Use a schema registry (like Confluent Schema Registry for Kafka) or version your message formats to handle evolution gracefully.
+```
+urlpatterns = [
+    path('admin/', admin.site.urls),
+]
+```
 
-Message queues are foundational infrastructure, and understanding them well will make you a better distributed systems engineer.
+## Run the app
+
+Run docker-compose to start the dependencies:
+`docker-compose up`
+
+Generate migrations for our models:
+`python manage.py makemigrations`
+
+To apply generated migrations to database run:
+`python manage.py migrate `
+
+To create a user for login run the following command and provide your details:
+`python manage.py createsuperuser`
+
+Run the following command to run the app and open http://127.0.0.1:8000/admin to open Django Admin :
+`python manage.py runserver`
+
+![Django Admin](/blog/introduction-to-message-queue/1-H4Vbp888k0K-4S5cImov6Q.png)
+
+Run celery:
+`celery -A newsletter_site worker --loglevel=INFO`
+Add a newsletter and a subscriber and subscribe them to it. Create an issue and send it. If everything is fine you will see an issue arriving in your email.
+
+#How does it work?
+
+When we click send the following action gets executed:
+```
+def send(modeladmin, request, queryset):
+    for issue in queryset:
+        tasks.send_issue.delay(issue.id)
+
+send.short_description = "send"
+```
+
+This code is responsible to queue up a new task to send an issue using celery. It publishes the task to RabbitMQ.
+```
+@shared_task()
+def send_issue(issue_id):
+    issue = Issue.objects.get(pk=issue_id)
+    for subscription in Subscription.objects.filter(newsletter=issue.newsletter):
+        send_email.delay(subscription.subscriber.email, issue.title, issue.content)
+
+@shared_task()
+def send_email(email, title, content):
+    send_mail(
+        title,
+        content,
+        'newsletters@nancychauhan.in',
+        [email],
+        fail_silently=False,
+    )
+```
+
+The Celery worker uses these tasks. When the producer publishes a task the worker runs the corresponding task.
+When we publish the send_issue task we determine the subscriber for the newsletter and publish sub-tasks to send the actual email. This strategy is called fan-out. Fan out is useful as it allows us to retry sending emails to a single user in case of a failure.
+
+## Conclusion
+
+In this post, we saw how to use RabbitMQ as a message queue with Celery and Django to send bulk emails. This is a good fit where message queues are appropriate. Use message queue if the request is indeterministic or the process is long-running and resource-intensive.
+
+You can find the finished project [here](https://github.com/Nancy-Chauhan/newsletter):
+
+Originally published [here](https://medium.com/@_nancychauhan/introduction-to-message-queue-build-a-newsletter-app-using-django-celery-and-rabbitmq-in-30-min-6d484162391d)
+
+Thank you for reading! Share your feedback in the comment box.
