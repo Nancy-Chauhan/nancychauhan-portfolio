@@ -141,6 +141,10 @@ const formattedDate = post.data.pubDate.toLocaleDateString("en-US", {
             <span class="pf-thanks pf-copied" data-share-status aria-live="polite"></span>
           </div>
         </footer>
+        <section class="comments" id="comments" aria-label="Comments">
+          <p class="pf-label">Comments</p>
+          <div class="giscus" data-giscus data-term={post.id}></div>
+        </section>
       </div>
     </div>
   </article>
@@ -158,6 +162,47 @@ const formattedDate = post.data.pubDate.toLocaleDateString("en-US", {
 </BaseLayout>
 
 <script>
+  // Comments: Giscus, stored as GitHub Discussions in the site repo (one thread per post, keyed by its slug).
+  // Loaded when the reader gets near it, in the site's light or dark theme, and kept in step with the toggle.
+  const giscusHost = document.querySelector<HTMLElement>("[data-giscus]");
+  if (giscusHost) {
+    const giscusTheme = () => (document.documentElement.dataset.theme === "dark" ? "transparent_dark" : "light");
+    const load = () => {
+      const script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      Object.entries({
+        repo: "Nancy-Chauhan/nancychauhan-portfolio",
+        "repo-id": "R_kgDORWh_Ow",
+        category: "Announcements",
+        "category-id": "DIC_kwDORWh_O84DOEVo",
+        mapping: "specific",
+        term: giscusHost.dataset.term!,
+        strict: "1",
+        "reactions-enabled": "0",
+        "emit-metadata": "0",
+        "input-position": "top",
+        theme: giscusTheme(),
+        lang: "en",
+        loading: "lazy",
+      }).forEach(([k, v]) => script.setAttribute(`data-${k}`, v));
+      giscusHost.appendChild(script);
+    };
+    new IntersectionObserver((entries, observer) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        observer.disconnect();
+        load();
+      }
+    }, { rootMargin: "600px" }).observe(giscusHost);
+    new MutationObserver(() => {
+      giscusHost.querySelector<HTMLIFrameElement>("iframe.giscus-frame")?.contentWindow?.postMessage(
+        { giscus: { setConfig: { theme: giscusTheme() } } },
+        "https://giscus.app",
+      );
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }
+
   // Copy link; on phones, open the phone's own share menu instead.
   const copy = document.querySelector<HTMLButtonElement>("[data-share-copy]");
   const status = document.querySelector<HTMLElement>("[data-share-status]");
@@ -310,6 +355,8 @@ const formattedDate = post.data.pubDate.toLocaleDateString("en-US", {
   .pf-thanks { margin-left: 0.4rem; color: var(--text-light); font-size: 0.8rem; }
   .pf-copied { display: block; min-height: 1.2em; margin: 0.6rem 0 0; }
   .keep-reading { border-top: 1px solid var(--border); }
+  .comments { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+  .giscus { min-height: 8rem; }
 
   /* ---------- Contents ---------- */
   .toc-label {
