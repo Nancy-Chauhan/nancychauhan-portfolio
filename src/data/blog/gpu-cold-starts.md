@@ -3,7 +3,7 @@ title: "GPU cold starts: the bill before the first token"
 description: "The tests themselves only need the GPU for about 10 minutes, but I was paying for at least 12. This setup time is the cold start, and I was paying for it every time, before the model had produced a single token."
 pubDate: 2026-12-21
 tags: ["llm-cost", "infrastructure"]
-image: "/blog/delete-the-instance-not-the-disk/cover.jpg"
+image: "/blog/gpu-cold-starts/cover.jpg"
 ---
 
 I’ve recently been experimenting with running various OSS models on rented GPUs. The tests themselves only need the GPU for about 10 minutes, but I was paying for at least 12.
@@ -14,7 +14,7 @@ The next day, I’d spin up another instance, install vLLM (the software that ru
 
 The fix turned out to be simple, but it took me a while to see what was actually causing the problem.
 
-![A 10-minute GPU test costs 12 minutes. Before: start GPU pod, pip install vllm, hf download my-model and vllm serve (2 min), python test.py (10 min), delete pod and the disk is gone too: 17% setup. After: start GPU pod, vllm serve /workspace/my-model from a network volume holding the model and tools (~1 min), python test.py (10 min), delete pod and the volume stays: ~9% setup. Delete the pod. Keep the volume.](/blog/delete-the-instance-not-the-disk/gpu-pod-volume.jpg)
+![A 10-minute GPU test costs 12 minutes. Before: start GPU pod, pip install vllm, hf download my-model and vllm serve (2 min), python test.py (10 min), delete pod and the disk is gone too: 17% setup. After: start GPU pod, vllm serve /workspace/my-model from a network volume holding the model and tools (~1 min), python test.py (10 min), delete pod and the volume stays: ~9% setup. Delete the pod. Keep the volume.](/blog/gpu-cold-starts/gpu-pod-volume.jpg)
 
 ## Deleting the instance deletes the disk too
 
