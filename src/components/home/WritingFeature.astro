@@ -29,7 +29,8 @@ const ext = (post: (typeof posts)[number]) =>
       <a href={href(lead)} {...ext(lead)} class="lead">
         {lead.data.image && (
           <div class="media lead-image duo">
-            <img src={lead.data.image} alt="" loading="lazy" decoding="async" />
+            <img src={lead.data.image} alt="" loading="lazy" decoding="async" class:list={{ "on-light": lead.data.imageDark }} />
+            {lead.data.imageDark && <img src={lead.data.imageDark} alt="" loading="lazy" decoding="async" class="on-dark" />}
           </div>
         )}
         <span class="label">Latest · {fmt(lead.data.pubDate)}</span>

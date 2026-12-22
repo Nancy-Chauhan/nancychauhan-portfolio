@@ -317,8 +317,13 @@ button:hover .media img,
 /* Two or more photos written on one line: a small gap between them instead of one glued block. */
 .prose p:has(> img + img) img { display: block; }
 .prose p:has(> img + img) img + img { margin-top: 0.75rem; }
+/* Images that come in a light and a dark version: show the one that matches the theme. */
+img.on-dark { display: none; }
+[data-theme="dark"] img.on-light { display: none; }
+[data-theme="dark"] img.on-dark { display: block; }
+.prose .theme-pair img { margin-inline: auto; }
 /* An italic line right under an image or video is its caption: small, muted and tucked under it. */
-.prose :is(p:has(> img), p:has(> video), p:has(> a > img), .video-embed, video) + p:has(> em:only-child) {
+.prose :is(p:has(> img), p:has(> video), p:has(> a > img), .video-embed, video, .theme-pair) + p:has(> em:only-child) {
   margin-top: 0.6rem;
   color: var(--text-light);
   font-size: 0.85rem;

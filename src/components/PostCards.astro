@@ -24,7 +24,10 @@ const source = (url?: string) =>
         <a href={external || `/blog/${post.id}`} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} class="card">
           <div class="cover duo">
             {post.data.image ? (
-              <img src={post.data.image} alt="" loading="lazy" decoding="async" />
+              <>
+                <img src={post.data.image} alt="" loading="lazy" decoding="async" class:list={{ "on-light": post.data.imageDark }} />
+                {post.data.imageDark && <img src={post.data.imageDark} alt="" loading="lazy" decoding="async" class="on-dark" />}
+              </>
             ) : (
               <span class="type-cover serif" aria-hidden="true">{post.data.title}</span>
             )}
