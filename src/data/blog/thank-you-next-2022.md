@@ -25,15 +25,15 @@ I was unable to set work-life boundaries. **And when we talk about work-life bou
 
 I realized this year how important it is to set work-life boundaries. Your work is just a part of your life, not your whole life, and it does make sense to know when to stop and when to start.
 
-## Nancy Chauhan ☀️ on Twitter: "I have seen a significant improvement in myself. Earlier I used to feel bad if my colleague said something that might hurt me. I could not keep it separate from my personal life. But now I keep it separate ✨ And now I realise how imp it is to give importance to your close one 💜 / Twitter"
-
-I have seen a significant improvement in myself. Earlier I used to feel bad if my colleague said something that might hurt me. I could not keep it separate from my personal life.
+> I have seen a significant improvement in myself. Earlier I used to feel bad if my colleague said something that might hurt me. I could not keep it separate from my personal life.
+>
+> — Nancy Chauhan on Twitter
 
 ## Nemo Came into my life 🐈
 
-## Nancy Chauhan ☀️ on Twitter: "Went to Pet festival 🐕 I remember the days when I used to be super scared of animals 😅But now I realize how beautiful they are 💜 I feel stress-free around them .Giving us unconditional ❤️ loyalty & companionship. Always ready to welcome us ✨🐶😺 pic.twitter.com/y1rIzn2esx / Twitter"
-
-Went to Pet festival 🐕 I remember the days when I used to be super scared of animals 😅But now I realize how beautiful they are 💜 I feel stress-free around them .Giving us unconditional ❤️ loyalty & companionship. Always ready to welcome us ✨🐶😺 pic.twitter.com/y1rIzn2esx
+> Went to Pet festival 🐕 I remember the days when I used to be super scared of animals 😅But now I realize how beautiful they are 💜 I feel stress-free around them .Giving us unconditional ❤️ loyalty & companionship. Always ready to welcome us ✨🐶😺 pic.twitter.com/y1rIzn2esx
+>
+> — Nancy Chauhan on Twitter
 
 This year Nemo 🐱 came into my life. He changed my perception of a lot of things. I could talk about him for hours, and I would love to talk about some of them here:
 
@@ -61,17 +61,17 @@ This Year I started my journey with Gitpod. So how is it so far? Lots to brainst
 
 I met amazing folks, got to suggest new ideas and implemented them end-to-end with the team. One of the best think about DevRel is — You get to work and collaborate with amazing people ✨
 
-## Nancy Chauhan ☀️ on Twitter: "We also created a demo that will help you: 🧱 Develop quickly with @gitpod - Work on multiple features parallelly in multiple ephemeral workspaces🛠 Lets you test and deploy your cloud app, emulating the AWS cloud services with @\_localstack https://t.co/YklJZRtXAm / Twitter"
+> We also created a demo that will help you: 🧱 Develop quickly with @gitpod - Work on multiple features parallelly in multiple ephemeral workspaces🛠 Lets you test and deploy your cloud app, emulating the AWS cloud services with @\_localstack https://t.co/YklJZRtXAm
+>
+> — Nancy Chauhan on Twitter
 
-We also created a demo that will help you: 🧱 Develop quickly with @gitpod - Work on multiple features parallelly in multiple ephemeral workspaces🛠 Lets you test and deploy your cloud app, emulating the AWS cloud services with @\_localstack https://t.co/YklJZRtXAm
+> I learned a lot from @rophilogene about developing & deploying applications with @Qovery\_& @gitpod while recording this demo.Once I applied the wrong migrations & it messed up the DB 🤯Here, this demo could have helped me to ship the hotfix faster ⚡️https://t.co/G3eJgfUrlv
+>
+> — Nancy Chauhan on Twitter
 
-## Nancy Chauhan ☀️ on Twitter: "I learned a lot from @rophilogene about developing & deploying applications with @Qovery\_& @gitpod while recording this demo.Once I applied the wrong migrations & it messed up the DB 🤯Here, this demo could have helped me to ship the hotfix faster ⚡️https://t.co/G3eJgfUrlv / Twitter"
-
-I learned a lot from @rophilogene about developing & deploying applications with @Qovery\_& @gitpod while recording this demo.Once I applied the wrong migrations & it messed up the DB 🤯Here, this demo could have helped me to ship the hotfix faster ⚡️https://t.co/G3eJgfUrlv
-
-## Nancy Chauhan ☀️ on Twitter: "Excited about building ⚒️ Gitpod Samples 🎉🧱 If you have any demo, tutorials open an issue here 👉 https://t.co/hRMXqjAkdz😕 Stuck? Let's discuss at \#contribute here https://t.co/sm8O8wo3rV Would ❤️ to see this org grow 🪴 https://t.co/U4NAem8AE1 / Twitter"
-
-Excited about building ⚒️ Gitpod Samples 🎉🧱 If you have any demo, tutorials open an issue here 👉 https://t.co/hRMXqjAkdz😕 Stuck? Let's discuss at \#contribute here https://t.co/sm8O8wo3rV Would ❤️ to see this org grow 🪴 https://t.co/U4NAem8AE1
+> Excited about building ⚒️ Gitpod Samples 🎉🧱 If you have any demo, tutorials open an issue here 👉 https://t.co/hRMXqjAkdz😕 Stuck? Let's discuss at \#contribute here https://t.co/sm8O8wo3rV Would ❤️ to see this org grow 🪴 https://t.co/U4NAem8AE1
+>
+> — Nancy Chauhan on Twitter
 
 **What’s next 🤔 ?**
 
@@ -89,21 +89,21 @@ I made new friends and met amazing people at [DevRelCon Prague](https://prague-2
 
 This year I also got to speak at two conferences about my work 🎉 — “Observability In Data Ingestion” and ”Ensuring Security best practices Using CI.”
 
-## Nancy Chauhan ☀️ on Twitter: "Hey all 👋I will be speaking at @WomenTechNet again this June ! "Observability In Data Ingestion"It will be about something I have been working on for the past few months! \#WomenTech Global Conference \#womenintech \#womeninstem \#womenwhocode \#WITOnlineFestival \#WTGC2021 pic.twitter.com/X9DsPLaoVd / Twitter"
+> Hey all 👋I will be speaking at @WomenTechNet again this June ! "Observability In Data Ingestion"It will be about something I have been working on for the past few months! \#WomenTech Global Conference \#womenintech \#womeninstem \#womenwhocode \#WITOnlineFestival \#WTGC2021 pic.twitter.com/X9DsPLaoVd
+>
+> — Nancy Chauhan on Twitter
 
-Hey all 👋I will be speaking at @WomenTechNet again this June ! "Observability In Data Ingestion"It will be about something I have been working on for the past few months! \#WomenTech Global Conference \#womenintech \#womeninstem \#womenwhocode \#WITOnlineFestival \#WTGC2021 pic.twitter.com/X9DsPLaoVd
-
-## Nancy Chauhan ☀️ on Twitter: "It was great speaking at @DevOpsDaysIN on "Ensuring Security best practices Using CI" with @AseemShrey. My first in-person talk after a pandemic ✨🚀 \#DevOps \#DevSecOps \#devopsdays pic.twitter.com/WWTNAnd1yE / Twitter"
-
-It was great speaking at @DevOpsDaysIN on "Ensuring Security best practices Using CI" with @AseemShrey. My first in-person talk after a pandemic ✨🚀 \#DevOps \#DevSecOps \#devopsdays pic.twitter.com/WWTNAnd1yE
+> It was great speaking at @DevOpsDaysIN on "Ensuring Security best practices Using CI" with @AseemShrey. My first in-person talk after a pandemic ✨🚀 \#DevOps \#DevSecOps \#devopsdays pic.twitter.com/WWTNAnd1yE
+>
+> — Nancy Chauhan on Twitter
 
 ## Launched Women In Cloud Native Community 🚀
 
 I launched Women in Cloud Native Community this year with my friend [Vrukshali Torawane](https://medium.com/u/ee8cdfa6a405) 🎉 This has been one of the best things of 2022. I have always loved sharing and building together. So much lies ahead in the community, and I look forward to working on it in 2023.
 
-## Nancy Chauhan ☀️ on Twitter: "🎉 The 'Women in Cloud Native' community has launched! 🎉👩‍💻 For women interested in \#cloudnative space.We aim to learn and grow in Cloud Native space together ✨🌱 Join us today: https://t.co/BMeCt4sUNU👋 @SheCloudNative#WomeninTech \#CNCF \#K8s \#Devops pic.twitter.com/f0b17gJ7eA / Twitter"
-
-🎉 The 'Women in Cloud Native' community has launched! 🎉👩‍💻 For women interested in \#cloudnative space.We aim to learn and grow in Cloud Native space together ✨🌱 Join us today: https://t.co/BMeCt4sUNU👋 @SheCloudNative#WomeninTech \#CNCF \#K8s \#Devops pic.twitter.com/f0b17gJ7eA
+> 🎉 The 'Women in Cloud Native' community has launched! 🎉👩‍💻 For women interested in \#cloudnative space.We aim to learn and grow in Cloud Native space together ✨🌱 Join us today: https://t.co/BMeCt4sUNU👋 @SheCloudNative#WomeninTech \#CNCF \#K8s \#Devops pic.twitter.com/f0b17gJ7eA
+>
+> — Nancy Chauhan on Twitter
 
 ## Exploring South India ⛰ 🌊
 
@@ -115,9 +115,9 @@ This Year I explored South India, and wow, I was speechless. South India is beau
 
 I also did a solo trip to Kerala. Solo trips are fun 😄. You get to meet new people and explore new places. Every year I go on one solo trip to spend time with myself and nature.
 
-## Nancy Chauhan ☀️ on Twitter: "Solo Backpack to Kerala 🎒🌴Experiencing the rich culture 💜Beautiful dance Martial art - Kalaripayattu Hike pic.twitter.com/uhp9IAyuGQ / Twitter"
-
-Solo Backpack to Kerala 🎒🌴Experiencing the rich culture 💜Beautiful dance Martial art - Kalaripayattu Hike pic.twitter.com/uhp9IAyuGQ
+> Solo Backpack to Kerala 🎒🌴Experiencing the rich culture 💜Beautiful dance Martial art - Kalaripayattu Hike pic.twitter.com/uhp9IAyuGQ
+>
+> — Nancy Chauhan on Twitter
 
 ## Thank you, next (2023) 🚂
 

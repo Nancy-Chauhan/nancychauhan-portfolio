@@ -21,9 +21,9 @@ I overestimated. I planned a lot of things. I worked hard in the office on some 
 
 I lost my beloved uncle. He had been an important part of my childhood. I was seeking closure for a long time as I couldn’t bid bye to him. I always love him.
 
-## The Better India on Twitter: "Thread: (1/7) Swarup Sir loved history and storytelling. He spent his life serving in the Indian Army and began teaching after his retirement. I was one of his students but he was so much more than a tution teacher. pic.twitter.com/P1VHHidpMd / Twitter"
-
-Thread: (1/7) Swarup Sir loved history and storytelling. He spent his life serving in the Indian Army and began teaching after his retirement. I was one of his students but he was so much more than a tution teacher. pic.twitter.com/P1VHHidpMd
+> Thread: (1/7) Swarup Sir loved history and storytelling. He spent his life serving in the Indian Army and began teaching after his retirement. I was one of his students but he was so much more than a tution teacher. pic.twitter.com/P1VHHidpMd
+>
+> — The Better India on Twitter
 
 I believe each of us deserves a shoutout and lots of love for being so brave, humble and supportive. We are more than salary figures, followers or shiny things. We all are winners since we had been a part of a very challenging phase and were able to move on.
 
@@ -49,9 +49,9 @@ I am happy that I continued my tech blogging whenever I got the time. I also got
 
 [Practical Guide to SRE: Incident Severity Levels](https://rootly.com/blog/practical-guide-to-sre-incident-severity-levels)
 
-## Rootly on Twitter: "Come find us as the first post 😎. https://t.co/tHKQhSjQk1 / Twitter"
-
-Come find us as the first post 😎. https://t.co/tHKQhSjQk1
+> Come find us as the first post 😎. https://t.co/tHKQhSjQk1
+>
+> — Rootly on Twitter
 
 ## Exploration
 

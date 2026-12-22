@@ -265,6 +265,10 @@ button:hover .media img,
   font-size: 1.05rem;
   line-height: 1.8;
 }
+/* Long links and words written out in full wrap instead of running off a phone screen. */
+.prose p,
+.prose li,
+.prose blockquote { overflow-wrap: anywhere; }
 .prose > * + * { margin-top: 1.25em; }
 .prose h2,
 .prose h3,
