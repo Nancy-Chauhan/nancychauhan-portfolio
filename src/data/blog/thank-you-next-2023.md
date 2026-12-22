@@ -29,6 +29,7 @@ So finally, after the event, I gave myself flowers and carried on with my usual 
 > I gifted these to myself 💖
 >
 > — Nancy Chauhan ([@_nancychauhan](https://x.com/_nancychauhan/status/1618240629468966914)), Jan 25, 2023
+
 ## Open Source & Community ✨
 I did a lot around open source and the community. When I was reflecting, I thought, ‘Wow, how did you handle all of this?’ I won’t say that I’m not exhausted because, truly, I tried pushing my comfort zone in 2023. But that’s how I am; I love challenging myself and pushing my limits 💪
 
@@ -38,6 +39,7 @@ At the beginning of the year, I had the opportunity to work in the K8s 1.27 Rele
 > Meet the Kubernetes 1.27 Comms release team, lead by @harshitasao09. This release we have folks from India, New Zealand, US and Brasil! Welcome to the team @_nancychauhan Tony and João!
 >
 > — Brad McCoy ([@bradmccoydev](https://x.com/bradmccoydev/status/1618491842710102016)), Jan 26, 2023
+
 ### CNCF Ambassador
 I also got an opportunity to continue supporting the CNCF community as a [CNCF Ambassador](https://www.credly.com/badges/8419c53d-b068-4863-8fe5-f16bd92db8da/linked_in_profile). It has been amazing so far to work with other ambassadors and the community.
 
@@ -46,12 +48,14 @@ I also got an opportunity to continue supporting the CNCF community as a [CNCF A
 > Super excited about this 💙
 >
 > — Nancy Chauhan ([@_nancychauhan](https://x.com/_nancychauhan/status/1639129916506619908)), Mar 24, 2023
+
 ### Attended SREcon Singapore
 I traveled to Singapore to attend SREcon. I received a scholarship for this conference, which I learned about through the [Women in Cloud Native](https://community.cncf.io/women-in-cloud-native/) community Discord group, thanks to [Apurva](https://www.linkedin.com/in/apurvachaudhary/) and SREcon! It was lovely to meet people, attend great talks, and finally meet some individuals I had only interacted with online.
 
 > Let's go !  🚀 @SREcon
 >
 > — Nancy Chauhan ([@_nancychauhan](https://x.com/_nancychauhan/status/1668805095839117312)), Jun 14, 2023
+
 ### Women In Cloud Native Community
 I launched this community in December 2022, and it has now grown to almost 2000+ members across social media and Discord 🎉. Many people, including community builders, joined and supported the community in organizing various [workshops](https://community.cncf.io/women-in-cloud-native/), [podcasts,](https://www.youtube.com/playlist?list=PLx_dZWS2_8RAb1C0PkLcwH_0CaEQrSczV) and [more](https://www.youtube.com/playlist?list=PLx_dZWS2_8RAb1C0PkLcwH_0CaEQrSczV). A big thanks to [Bhavani](https://www.linkedin.com/in/bhavani-indukuri-994470114/) and [Sankita](https://www.linkedin.com/in/sankitamandal/), who have been super active within the community, always leading workshops, interviews, etc. They are the pillars indeed.
 
@@ -64,6 +68,7 @@ I launched this community in December 2022, and it has now grown to almost 2000+
 > Can't believe it is  already @SheCloudNative 1 year birthday 💖🎂  Super happy of being consistent here!!!
 >
 > — Nancy Chauhan ([@_nancychauhan](https://x.com/_nancychauhan/status/1737384127228178473)), Dec 20, 2023
+
 ### Co-Chair KubeDay India
 I loved working as co-chair for KubeDay India! [Kubeday India](https://events.linuxfoundation.org/kubeday-india/) happened for the first time in India and as [co-chair](https://www.credly.com/badges/054db7bf-9eb9-412b-ac3f-43b534f64de7/linked_in?t=s5ldzd), I was mainly responsible for reviewing and accepting talks, drafting out the agenda, and helping with other important tasks.
 
@@ -74,6 +79,7 @@ I loved working as co-chair for KubeDay India! [Kubeday India](https://events.li
 > Check it out- https://events.linuxfoundation.org/kubeday-india/
 >
 > — Bart Farrell ([@birthmarkbart](https://x.com/birthmarkbart/status/1731926076429865241)), Dec 5, 2023
+
 I also did new things like hosting [You Got this conference](https://www.linkedin.com/posts/nancy-chauhan_all-set-to-host-the-you-got-this-conference-activity-7020288605902307328-qDpe/?utm_source=share&utm_medium=member_desktop), reaching out to people to record podcasts for Women in Cloud Native, and honing my video-making and editing skills, etc.
 
 ## Organising & Speaking 💪
@@ -87,7 +93,7 @@ I must say there is a substantial amount of work and energy that goes into organ
 
 ![](/blog/thank-you-next-2023/0-BZ2mHOAjec-6ZlCz.jpg)![](/blog/thank-you-next-2023/0-fdLVAjvH6LnUQJ1.jpg)
 
-2\. [**Quinence meetup**](https://quinence.com/)** — **I organized and delivered a talk at SRM University along with [Ratul](https://www.linkedin.com/in/ratul-saha-4b693429/) (Founder of Quinence). It was refreshing to return to a university, talk to students and share insights about Open source.
+2\. [**Quinence meetup**](https://quinence.com/) — I organized and delivered a talk at SRM University along with [Ratul](https://www.linkedin.com/in/ratul-saha-4b693429/) (Founder of Quinence). It was refreshing to return to a university, talk to students and share insights about Open source.
 
 ![](/blog/thank-you-next-2023/1-e8-m1MBwg0hS0p3pVtH5WA.jpeg)![](/blog/thank-you-next-2023/1-GQ6hpS6E_7bCMm6Ju0s6UA.jpeg)
 
@@ -111,6 +117,7 @@ I have shared more about my experience in this [blog](/blog/cloud-native-sustai
 > #elastic #DevOps #localstack #CloudDevXchange
 >
 > — Nancy Chauhan ([@_nancychauhan](https://x.com/_nancychauhan/status/1705552786489008468)), Sep 23, 2023
+
 6\. **KubeDay India Keynote talk and Emcee the keynote stage**
 
 I was nervous because this was my second time speaking in front of 1000+ people (the first time was when I performed the role of Gandhari in a school dramatics event — Andha Yug)
@@ -120,6 +127,7 @@ You can also watch the [video here](https://youtu.be/6gl8Y9DO6fw?list=PLj6h78yzY
 > Stage was huge ! Audience was amazing ❤️ loved giving my first Keynote talk !!
 >
 > — Nancy Chauhan ([@_nancychauhan](https://x.com/_nancychauhan/status/1733154823388983732)), Dec 8, 2023
+
 ## Work — Developer Advocacy 💼
 
 This year, I joined LocalStack, and it’s been an incredible journey of continuous learning for me 👩🏽‍💻
@@ -137,6 +145,7 @@ This year, I joined LocalStack, and it’s been an incredible journey of continu
 > #cognito #aws #CDK
 >
 > — Nancy Chauhan ([@_nancychauhan](https://x.com/_nancychauhan/status/1642876386535952386)), Apr 3, 2023
+
 I’ve undertaken exciting projects such as launching an educational academy — LocalStack Academy, creating engaging technical videos and organizing meetups. These opportunities have enhanced my skills ⚒️
 
 [Nancy Chauhan on LinkedIn: \#localstackacademy \| 11 comments](https://www.linkedin.com/posts/nancy-chauhan_localstackacademy-activity-7100333412552462336-vX1o?utm_source=share&utm_medium=member_desktop)
@@ -189,6 +198,7 @@ This year, I explored various places — traveled to Thailand with friends, 
 > South India is incredibly beautiful. Recently, while traveling to Panaji, I encountered windmills in a random village, lush farms, numerous waterfalls, and delicious food. It was an amazing experience! 😍🌾
 >
 > — Nancy Chauhan ([@_nancychauhan](https://x.com/_nancychauhan/status/1712300222876205555)), Oct 12, 2023
+
 ## Struggle with balancing things well 😓
 
 In the end, I would like to mention one of the most important things. As I retrospect, I feel the need for rest, giving myself more time, and spending time with my family. However, that’s something I realized — I function well when I am busy. I like being busy. I struggled a lot last year with balancing things well. By the end of 2023, I had bad back pain and was not able to spend much quality time with myself and the people around me😅 This year, my goal is to prioritize what truly matters to me and learn to balance these priorities alongside my personal life.

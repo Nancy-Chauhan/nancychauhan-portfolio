@@ -45,13 +45,17 @@ Almost five talks at KubeCon this year (London and Atlanta), along with talks at
 1.  Here are my talks from **KubeCon London!** A huge thank you to my amazing co-speakers, [Adriana Villela](https://medium.com/u/c344887e2b15) and [Carol Valencia](https://medium.com/u/333bbac13cb3). I learned so much from both of you. And a big thank you to my co-speakers from the panel discussion as well, you all have been amazing.
 
 <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/ea2CKLX5vEs" title="Video: Thank You, Next — 2025" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
 <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/RgzyEc8pPa8" title="Video: Thank You, Next — 2025" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
 <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/pPKuJg_6A3k" title="Video: Thank You, Next — 2025" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
 2\. Gave my first talk related to developer advocacy at **DevRelCon NewYork** with the amazing and inspiring [Tiffany](https://x.com/tiffanyfayj)!
 
 > We just had our first talk together, definitely more to go 💪
 >
 > — Nancy Chauhan ([@_nancychauhan](https://x.com/_nancychauhan/status/1946034220637233211)), Jul 18, 2025
+
 3\. It was my first **KCD**, loved presenting my talk! ( missed you, Adriana Villela ) ✨️🎉 Here is the talk uploaded on[ YouTube](https://youtu.be/vWHeeV-a_YQ?si=cMsqG-ktKTFGoxlK)
 
 > It was my first KCD, loved presenting my talk!  ✨️🎉 Thank you @KcdNewyork organisers for amazing event.
@@ -59,6 +63,7 @@ Almost five talks at KubeCon this year (London and Atlanta), along with talks at
 > I loved meeting old friends & making connections 💙
 >
 > — Nancy Chauhan ([@_nancychauhan](https://x.com/_nancychauhan/status/1930487201634115589)), Jun 5, 2025
+
 **Talks on AI Observability, Context Engineering, and MCPs**
 
 4\. Gave two talks with amazing leaders [Ramiro](https://www.linkedin.com/in/ramiroberrelleza/) and [Colin](https://www.linkedin.com/in/colinjlacy/) on platform engineering and observability at **KubeCon Atlanta**, focusing on how AI is shaping the future of platform engineering and AI observability. Here are the talks uploaded on YouTube:
@@ -75,6 +80,7 @@ We explored agents as composable infrastructure and how MCP changes agent design
 > Talked about @AgnoAgi AgentOS at MCP Server Builder Series ! It was a great meetup . Thank you @hey_amandam @apollographql
 >
 > — Nancy Chauhan ([@_nancychauhan](https://x.com/_nancychauhan/status/1981573931720167551)), Oct 24, 2025
+
 ### Women in Cloud Native Community 💙
 
 This community started with a single tweet in December 2022 for women in the cloud native space, to help each other grow, and it has grown far beyond what we imagined. Today, there are women’s gatherings at almost every KubeCon across the globe.

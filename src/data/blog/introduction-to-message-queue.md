@@ -259,6 +259,5 @@ In this post, we saw how to use RabbitMQ as a message queue with Celery and Djan
 
 You can find the finished project [here](https://github.com/Nancy-Chauhan/newsletter):
 
-Originally published [here](https://medium.com/@_nancychauhan/introduction-to-message-queue-build-a-newsletter-app-using-django-celery-and-rabbitmq-in-30-min-6d484162391d)
 
 Thank you for reading! Share your feedback in the comment box.

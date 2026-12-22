@@ -312,6 +312,8 @@ button:hover .media img,
 }
 .prose hr { margin-block: 3em; border: 0; border-top: 1px solid var(--border); }
 .prose img { margin-inline: auto; border: 1px solid var(--border); }
+/* Tall portrait photos stay within the screen instead of running a full screen-height or more. */
+.prose img { max-height: 80vh; width: auto; }
 .prose video { width: 100%; margin-inline: auto; border: 1px solid var(--border); }
 .prose .video-embed { aspect-ratio: 16 / 9; border: 1px solid var(--border); }
 .prose .video-embed iframe { display: block; width: 100%; height: 100%; border: 0; }

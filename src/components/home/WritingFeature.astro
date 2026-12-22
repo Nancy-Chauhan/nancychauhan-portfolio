@@ -35,7 +35,7 @@ const ext = (post: (typeof posts)[number]) =>
         <span class="label">Latest · {fmt(lead.data.pubDate)}</span>
         <h3 class="serif">{lead.data.title}</h3>
         {lead.data.description && <p class="desc">{lead.data.description}</p>}
-        <span class="read">Read the post ↗</span>
+        <span class="read">Read the post {lead.data.externalUrl ? "↗" : "→"}</span>
       </a>
 
       <ol class="rows list">

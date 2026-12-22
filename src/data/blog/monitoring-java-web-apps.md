@@ -3,6 +3,7 @@ title: "Monitoring Java Web Applications with Prometheus"
 description: "A practical guide to monitoring Java web applications using Prometheus, covering JMX metrics, Micrometer integration, custom metrics, alerting rules, and dashboard best practices."
 pubDate: 2020-04-21
 tags: ["observability", "java", "monitoring"]
+image: "/blog/monitoring-java-web-apps/cover.jpg"
 canonicalUrl: "https://dev.to/_nancychauhan/monitoring-java-web-apps-using-prometheus-and-grafana-37ik"
 ---
 
