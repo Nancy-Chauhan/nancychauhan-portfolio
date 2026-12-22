@@ -6,7 +6,7 @@ tags: ["llm-cost", "infrastructure"]
 image: "/blog/delete-the-instance-not-the-disk/cover.jpg"
 ---
 
-I’ve recently been experimenting with running various FOSS models on rented GPUs. I would expect to use the GPU for perhaps 10 minutes, and pay for at least 12.
+I’ve recently been experimenting with running various OSS models on rented GPUs. I would expect to use the GPU for perhaps 10 minutes, and pay for at least 12.
 
 So each time I wanted to try something, I’d spin up an instance, perform whatever tasks and tests I needed to, and delete the instance. No point paying for idle time on an expensive GPU.
 
