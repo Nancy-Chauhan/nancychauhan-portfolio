@@ -1,12 +1,10 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { createClient } from "redis";
 
-// Thumbs up/down on blog posts. Counts live in Upstash Redis (free tier, connected in Vercel),
-// one hash per post: votes:<slug> → { up, down }. Only Nancy sees them, in the Upstash console.
+// Thumbs up/down on blog posts. Counts live in the free Redis database connected in Vercel
+// (REDIS_URL), one hash per post: votes:<slug> → { up, down }. Only Nancy sees them.
 export const prerender = false;
-
-const url = import.meta.env.KV_REST_API_URL ?? import.meta.env.UPSTASH_REDIS_REST_URL;
-const token = import.meta.env.KV_REST_API_TOKEN ?? import.meta.env.UPSTASH_REDIS_REST_TOKEN;
 
 const json = (body: object, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
@@ -27,14 +25,21 @@ export const POST: APIRoute = async ({ request }) => {
   if (!posts.some((p) => p.id === slug && !p.data.externalUrl)) return json({ ok: false }, 404);
   if (prev === vote) return json({ ok: true });
 
-  if (!url || !token) return json({ ok: false, reason: "storage not connected" }, 503);
+  // Read at request time, so the password never ends up in the built files.
+  const url = process.env.REDIS_URL;
+  if (!url) return json({ ok: false, reason: "storage not connected" }, 503);
 
-  const commands: (string | number)[][] = [["HINCRBY", `votes:${slug}`, vote, 1]];
-  if (prev) commands.push(["HINCRBY", `votes:${slug}`, prev, -1]);
-  const res = await fetch(`${url}/pipeline`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
-    body: JSON.stringify(commands),
-  });
-  return json({ ok: res.ok }, res.ok ? 200 : 502);
+  const client = createClient({ url, socket: { connectTimeout: 5000 } });
+  client.on("error", () => {});
+  try {
+    await client.connect();
+    const tx = client.multi().hIncrBy(`votes:${slug}`, vote, 1);
+    if (prev) tx.hIncrBy(`votes:${slug}`, prev, -1);
+    await tx.exec();
+    return json({ ok: true });
+  } catch {
+    return json({ ok: false }, 502);
+  } finally {
+    try { client.destroy(); } catch {}
+  }
 };
