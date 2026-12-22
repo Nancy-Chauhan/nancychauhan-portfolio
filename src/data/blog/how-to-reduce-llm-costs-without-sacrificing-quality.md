@@ -3,13 +3,13 @@ title: "How to reduce LLM costs without sacrificing quality"
 description: "Trace where your AI budget goes, identify the requests that do not justify their spend, and validate lower-cost alternatives with Arize AX."
 pubDate: 2026-08-31
 tags: ["llm-cost", "agent-observability"]
-image: "/blog/arize/how-to-reduce-llm-costs-without-sacrificing-quality/blog-graphic-llm-costs.jpg"
+image: "/blog/arize/how-to-reduce-llm-costs-without-sacrificing-quality/video-thumbnail.jpg"
 canonicalUrl: "https://arize.com/blog/how-to-reduce-llm-costs-without-sacrificing-quality/"
 ---
 
 *Originally published on the [Arize blog](https://arize.com/blog/how-to-reduce-llm-costs-without-sacrificing-quality/).*
 
-![](/blog/arize/how-to-reduce-llm-costs-without-sacrificing-quality/blog-graphic-llm-costs.jpg)
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/Pg5PaM7xa8o" title="Video: How to reduce LLM costs without sacrificing quality" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
 Trace where your AI budget goes, identify the requests that do not justify their spend, and validate lower-cost alternatives with Arize AX.
 

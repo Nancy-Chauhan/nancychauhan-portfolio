@@ -4,13 +4,13 @@ description: "Build a reproducible benchmark, compare tool use across agents, an
 pubDate: 2026-10-12
 updatedDate: 2026-10-15
 tags: ["ai-agents", "agent-evaluation"]
-image: "/blog/arize/how-to-test-agent-tool-descriptions-with-harbor-and-phoenix/harbor-phoenix-tool-descriptions-hero-v2-selection.png"
+image: "/blog/arize/how-to-test-agent-tool-descriptions-with-harbor-and-phoenix/video-thumbnail.jpg"
 canonicalUrl: "https://arize.com/blog/how-to-test-agent-tool-descriptions-with-harbor-and-phoenix/"
 ---
 
 *Originally published on the [Arize blog](https://arize.com/blog/how-to-test-agent-tool-descriptions-with-harbor-and-phoenix/).*
 
-![](/blog/arize/how-to-test-agent-tool-descriptions-with-harbor-and-phoenix/harbor-phoenix-tool-descriptions-hero-v2-selection.png)
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/OuGQ5zuWHuk" title="Video: How to test agent tool descriptions with Harbor and Phoenix" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
 Build a reproducible benchmark, compare tool use across agents, and test whether a description change reduces unnecessary work while preserving outcomes.
 

@@ -3,13 +3,13 @@ title: "AI agent regression testing with Agent Experiments in Arize AX"
 description: "A cancellation-policy fix raised action safety and dropped average task completion from 0.89 to 0.72. This walkthrough shows how to regression-test agent changes with Agent Experiments in Arize AX."
 pubDate: 2026-09-14
 tags: ["ai-agents", "agent-evaluation"]
-image: "/blog/arize/ai-agent-regression-testing-with-arize-ax/maxresdefault-2.jpg"
+image: "/blog/arize/ai-agent-regression-testing-with-arize-ax/video-thumbnail.jpg"
 canonicalUrl: "https://arize.com/blog/ai-agent-regression-testing-with-arize-ax/"
 ---
 
 *Originally published on the [Arize blog](https://arize.com/blog/ai-agent-regression-testing-with-arize-ax/), written with Fuad Ali.*
 
-![](/blog/arize/ai-agent-regression-testing-with-arize-ax/maxresdefault-2.jpg)
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/N8Smw22jjtE" title="Video: AI agent regression testing with Agent Experiments in Arize AX" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
 A cancellation-policy fix raised action safety and dropped average task completion from 0.89 to 0.72. This walkthrough shows how to regression-test agent changes with Agent Experiments in Arize AX.
 
